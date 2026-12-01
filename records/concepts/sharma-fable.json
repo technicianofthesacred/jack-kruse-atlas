@@ -1,0 +1,24 @@
+{
+  "id": "sharma-fable",
+  "title": "The Monk Who Sold His Ferrari",
+  "definition": "Robin Sharma’s fable follows a lawyer who reconsiders how he lives. Kruse remembers receiving the book alongside papers about leptin. It supplies a narrative frame for his account of discovering the hormone. The linked edition identifies the author and the book.",
+  "resources": [
+    {
+      "title": "Named in video · Robin Sharma, The Monk Who Sold His Ferrari",
+      "url": "https://books.google.com/books/about/The_Monk_Who_Sold_his_Ferrari.html?id=jeSQNXk4ug8C",
+      "referenceId": "f0d3a52f703b3721",
+      "role": "Named in video"
+    }
+  ],
+  "connections": [
+    {
+      "target": "leptin",
+      "reason": "Kruse recalls the leptin papers and Sharma’s fable in two consecutive parts of the same story.",
+      "passages": [
+        "jones-leptin",
+        "jones-sharma"
+      ]
+    }
+  ],
+  "group": "Referenced work"
+}

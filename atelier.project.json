@@ -1,0 +1,7 @@
+{
+  "schema": "mnstry.atelier-project-config@v1",
+  "name": "jack-kruse-video-atlas",
+  "roots": {"workspace": "."},
+  "repos": [{"name": "archive", "path": "records", "readBoundary": "public"}],
+  "graph": {"outputPath": "build/knowledge.graph.json"}
+}

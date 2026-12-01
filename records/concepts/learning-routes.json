@@ -1,0 +1,43 @@
+{
+  "id": "learning-routes",
+  "title": "Finding your way through the talks",
+  "definition": "The speakers offer two practical ways into this collection. Kruse points readers to a written index, while a guest describes finding recorded conversations easier to follow. Together these passages explain why this atlas links the transcript, the recording, and the works mentioned.",
+  "resources": [
+    {
+      "title": "Author’s guide · Getting Started",
+      "url": "https://jackkruse.com/getting-started/",
+      "referenceId": "0c3f98cb403505d2",
+      "role": "Author’s guide"
+    },
+    {
+      "title": "Author’s index · Podcasts featuring Dr. Jack Kruse",
+      "url": "https://jackkruse.com/podcasts-featuring-dr-jack-kruse/",
+      "referenceId": "8f01ef2907aedee4",
+      "role": "Author’s index"
+    }
+  ],
+  "connections": [
+    {
+      "target": "vermont-2017",
+      "reason": "The guest names this lecture as a useful way into the material.",
+      "passages": [
+        "guest-vermont"
+      ]
+    },
+    {
+      "target": "leptin",
+      "reason": "The leptin essay is Kruse’s first recommendation in his spoken reading list.",
+      "passages": [
+        "leptin-welcome"
+      ]
+    },
+    {
+      "target": "energy-epigenetics",
+      "reason": "Energy and Epigenetics 4 is the fifth recommendation in that list.",
+      "passages": [
+        "physics-welcome"
+      ]
+    }
+  ],
+  "group": "Reading guide"
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "hall-welcome.json",
+  "title": "A physical mechanism invoked in the talk",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:passages/hall-welcome",
+    "type": "evidence",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "belongs_to": [
+        "kruse:videos/58414553375774492d7330"
+      ],
+      "evidences": [
+        "kruse:concepts/thermogenesis",
+        "kruse:concepts/hall-effect"
+      ]
+    }
+  }
+}

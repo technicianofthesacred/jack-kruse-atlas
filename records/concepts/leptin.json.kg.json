@@ -1,0 +1,24 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "leptin.json",
+  "title": "Leptin",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:concepts/leptin",
+    "type": "research",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "related": [
+        "kruse:concepts/circadian-rhythms"
+      ],
+      "depends_on": [
+        "kruse:references/ce7fc33bdf38863f",
+        "kruse:references/433e6d3157159351"
+      ]
+    }
+  }
+}

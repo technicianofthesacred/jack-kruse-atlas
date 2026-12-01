@@ -1,0 +1,23 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "rubin-sharma.json",
+  "title": "Naming the fable before the research papers",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:passages/rubin-sharma",
+    "type": "evidence",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "belongs_to": [
+        "kruse:videos/6f4b395f6a366661325034"
+      ],
+      "evidences": [
+        "kruse:concepts/sharma-fable"
+      ]
+    }
+  }
+}

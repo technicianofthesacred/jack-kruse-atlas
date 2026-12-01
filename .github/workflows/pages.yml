@@ -1,0 +1,80 @@
+name: Build and publish atlas
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: atlas-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Verify committed graph matches the records
+        run: test -z "$(git status --porcelain -- site)"
+      - name: Record the candidate revision and public file digests
+        working-directory: site
+        run: |
+          echo "$GITHUB_SHA" > revision.txt
+          find . -type f -print0 | sort -z | xargs -0 sha256sum > ../site-digests.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-digests
+          path: site-digests.txt
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Publish exact build
+        id: publish
+        uses: actions/deploy-pages@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-digests
+      - name: Verify live bytes against the deployed revision
+        env:
+          SITE_URL: ${{ steps.publish.outputs.page_url }}
+        run: |
+          python - <<'PYTHON'
+          import hashlib, os, time, urllib.request
+          from concurrent.futures import ThreadPoolExecutor
+          from pathlib import Path
+          site = os.environ["SITE_URL"].rstrip("/")
+          revision = os.environ["GITHUB_SHA"]
+          expected = [line.split(maxsplit=1) for line in Path("site-digests.txt").read_text().splitlines()]
+          def verify(entry):
+              digest, filename = entry
+              url = site + "/" + filename.removeprefix("./") + "?rev=" + revision
+              with urllib.request.urlopen(url, timeout=20) as response:
+                  return hashlib.sha256(response.read()).hexdigest() == digest
+          for attempt in range(8):
+              try:
+                  with ThreadPoolExecutor(max_workers=4) as pool:
+                      if all(pool.map(verify, expected)):
+                          break
+              except OSError as error:
+                  print(error)
+              time.sleep(5)
+          else:
+              raise SystemExit("Live site differs from the deployed build")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print(f"Verified {len(expected)} public files at {site} for {revision}.", file=summary)
+          PYTHON

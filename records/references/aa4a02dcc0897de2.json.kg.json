@@ -1,0 +1,16 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "aa4a02dcc0897de2.json",
+  "title": "NIH primer on circadian rhythms",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:references/aa4a02dcc0897de2",
+    "type": "source",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {}
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "photoelectric-effect.json",
+  "title": "Photoelectric effect",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:concepts/photoelectric-effect",
+    "type": "research",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "depends_on": [
+        "kruse:references/01609331f0b85f4e"
+      ]
+    }
+  }
+}

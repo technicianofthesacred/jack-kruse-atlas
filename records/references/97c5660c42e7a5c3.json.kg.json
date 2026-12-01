@@ -1,0 +1,16 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "97c5660c42e7a5c3.json",
+  "title": "Cold-activated brown adipose tissue in healthy men (2009)",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:references/97c5660c42e7a5c3",
+    "type": "source",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {}
+  }
+}

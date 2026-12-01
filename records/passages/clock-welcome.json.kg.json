@@ -1,0 +1,24 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "clock-welcome.json",
+  "title": "Cold Thermogenesis 7 and the 24-hour day",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:passages/clock-welcome",
+    "type": "evidence",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "belongs_to": [
+        "kruse:videos/58414553375774492d7330"
+      ],
+      "evidences": [
+        "kruse:concepts/circadian-rhythms",
+        "kruse:concepts/thermogenesis"
+      ]
+    }
+  }
+}

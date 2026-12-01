@@ -1,0 +1,30 @@
+{
+  "id": "melatonin",
+  "title": "Melatonin and evening light",
+  "definition": "Melatonin is a hormone whose nightly rise helps mark biological night. In a controlled human study, evening room light delayed its rise compared with dim light. Kruse mentions melatonin while directing listeners to his essay on artificial light. The study addresses light exposure and hormone timing under specific conditions.",
+  "resources": [
+    {
+      "title": "Named in video · Brain Gut 11",
+      "url": "https://jackkruse.com/brain-gut-11-is-technology-your-achilles-heel/",
+      "referenceId": "809318be601f7495",
+      "role": "Named in video"
+    },
+    {
+      "title": "Background · Gooley et al., room light before bedtime (2011)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21193540/",
+      "referenceId": "783785d542112b0c",
+      "role": "Background"
+    }
+  ],
+  "connections": [
+    {
+      "target": "circadian-rhythms",
+      "reason": "Editorial connection: the nightly rise of melatonin provides a marker of circadian timing. See the light study in the melatonin entry.",
+      "passages": [
+        "light-welcome",
+        "leptin-welcome"
+      ]
+    }
+  ],
+  "group": "Concept"
+}

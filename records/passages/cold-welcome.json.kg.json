@@ -1,0 +1,23 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "cold-welcome.json",
+  "title": "The cold-exposure essay",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:passages/cold-welcome",
+    "type": "evidence",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "belongs_to": [
+        "kruse:videos/58414553375774492d7330"
+      ],
+      "evidences": [
+        "kruse:concepts/thermogenesis"
+      ]
+    }
+  }
+}

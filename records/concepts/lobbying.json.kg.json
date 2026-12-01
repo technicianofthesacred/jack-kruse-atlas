@@ -1,0 +1,20 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "lobbying.json",
+  "title": "Lobbying and public affairs",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:concepts/lobbying",
+    "type": "research",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "depends_on": [
+        "kruse:references/77dd426b99763144"
+      ]
+    }
+  }
+}

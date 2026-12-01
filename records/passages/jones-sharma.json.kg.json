@@ -1,0 +1,23 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "jones-sharma.json",
+  "title": "A fable on the reading list",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:passages/jones-sharma",
+    "type": "evidence",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "belongs_to": [
+        "kruse:videos/5369424674776279763434"
+      ],
+      "evidences": [
+        "kruse:concepts/sharma-fable"
+      ]
+    }
+  }
+}

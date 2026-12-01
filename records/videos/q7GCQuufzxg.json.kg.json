@@ -1,0 +1,16 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "q7GCQuufzxg.json",
+  "title": "PEscottTestimonial",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:videos/71374743517575667a7867",
+    "type": "source",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {}
+  }
+}

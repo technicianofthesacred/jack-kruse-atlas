@@ -1,0 +1,26 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "learning-routes.json",
+  "title": "Finding your way through the talks",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:concepts/learning-routes",
+    "type": "research",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "related": [
+        "kruse:concepts/vermont-2017",
+        "kruse:concepts/leptin",
+        "kruse:concepts/energy-epigenetics"
+      ],
+      "depends_on": [
+        "kruse:references/0c3f98cb403505d2",
+        "kruse:references/8f01ef2907aedee4"
+      ]
+    }
+  }
+}

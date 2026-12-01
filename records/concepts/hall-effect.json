@@ -1,0 +1,15 @@
+{
+  "id": "hall-effect",
+  "title": "Hall effect",
+  "definition": "A current flowing through a conductor can produce a voltage across it when a magnetic field is applied. That sideways voltage is the Hall effect. Kruse invokes it while discussing cold exposure. The NIST reference explains the physical measurement; the biological connection in the clip is Kruse’s interpretation.",
+  "resources": [
+    {
+      "title": "Background · NIST explanation of the Hall effect",
+      "url": "https://www.nist.gov/pml/nanoscale-device-characterization-division/popular-links/hall-effect/hall-effect",
+      "referenceId": "89ff043ed89841ab",
+      "role": "Background"
+    }
+  ],
+  "connections": [],
+  "group": "Concept"
+}

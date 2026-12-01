@@ -1,0 +1,20 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "rf-shielding.json",
+  "title": "Faraday cages and radio shielding",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:concepts/rf-shielding",
+    "type": "research",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "depends_on": [
+        "kruse:references/43828adbc6363125"
+      ]
+    }
+  }
+}

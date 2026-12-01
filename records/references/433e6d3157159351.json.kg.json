@@ -1,0 +1,16 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "433e6d3157159351.json",
+  "title": "Zhang et al., discovery of the ob gene (1994)",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:references/433e6d3157159351",
+    "type": "source",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {}
+  }
+}

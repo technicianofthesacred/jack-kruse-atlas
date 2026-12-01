@@ -1,0 +1,24 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "rubin-ct7.json",
+  "title": "Leptin and the Cold Thermogenesis 7 essay",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:passages/rubin-ct7",
+    "type": "evidence",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "belongs_to": [
+        "kruse:videos/6f4b395f6a366661325034"
+      ],
+      "evidences": [
+        "kruse:concepts/leptin",
+        "kruse:concepts/thermogenesis"
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "f0d3a52f703b3721.json",
+  "title": "Robin Sharma, The Monk Who Sold His Ferrari",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:references/f0d3a52f703b3721",
+    "type": "source",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {}
+  }
+}

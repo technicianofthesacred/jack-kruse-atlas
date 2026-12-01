@@ -1,0 +1,16 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "809318be601f7495.json",
+  "title": "Brain Gut 11: Is Technology Our Achilles Heel?",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:references/809318be601f7495",
+    "type": "source",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {}
+  }
+}

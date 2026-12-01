@@ -1,0 +1,24 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "quilt-welcome.json",
+  "title": "A map of the writing",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:passages/quilt-welcome",
+    "type": "evidence",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "belongs_to": [
+        "kruse:videos/58414553375774492d7330"
+      ],
+      "evidences": [
+        "kruse:concepts/quilt",
+        "kruse:concepts/learning-routes"
+      ]
+    }
+  }
+}

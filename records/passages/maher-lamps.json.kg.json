@@ -1,0 +1,23 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "maher-lamps.json",
+  "title": "Comparing light sources by spectrum",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:passages/maher-lamps",
+    "type": "evidence",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "belongs_to": [
+        "kruse:videos/6c754d4863475441684138"
+      ],
+      "evidences": [
+        "kruse:concepts/lamp-spectra"
+      ]
+    }
+  }
+}

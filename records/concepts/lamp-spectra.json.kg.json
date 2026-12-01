@@ -1,0 +1,23 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "lamp-spectra.json",
+  "title": "Lamp spectra and household lighting",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:concepts/lamp-spectra",
+    "type": "research",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "depends_on": [
+        "kruse:references/b4df25fe74d146fd"
+      ],
+      "related": [
+        "kruse:concepts/melatonin"
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "oK9_j6fa2P4.json",
+  "title": "Dr. Jack Kruse and Andrew Huberman, Ph.D (Part 1)",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:videos/6f4b395f6a366661325034",
+    "type": "source",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {}
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "return-flexner.json",
+  "title": "Identifying the Flexner Report",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:passages/return-flexner",
+    "type": "evidence",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "belongs_to": [
+        "kruse:videos/726358347a4c4e59324a34"
+      ],
+      "evidences": [
+        "kruse:concepts/flexner-report"
+      ]
+    }
+  }
+}

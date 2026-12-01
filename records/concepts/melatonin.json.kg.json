@@ -1,0 +1,24 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "melatonin.json",
+  "title": "Melatonin and evening light",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:concepts/melatonin",
+    "type": "research",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "related": [
+        "kruse:concepts/circadian-rhythms"
+      ],
+      "depends_on": [
+        "kruse:references/809318be601f7495",
+        "kruse:references/783785d542112b0c"
+      ]
+    }
+  }
+}

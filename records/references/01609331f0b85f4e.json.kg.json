@@ -1,0 +1,16 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "01609331f0b85f4e.json",
+  "title": "OpenStax, Photoelectric Effect",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:references/01609331f0b85f4e",
+    "type": "source",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {}
+  }
+}

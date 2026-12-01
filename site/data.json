@@ -1,0 +1,1863 @@
+{
+  "videos": [
+    {
+      "id": "XAES7WtI-s0",
+      "title": "Welcome to JackKruse.com",
+      "channel": "Jack Kruse",
+      "channelId": "UCeq8mYXlZx5ybMdHyeVQq3A",
+      "channelUrl": "https://www.youtube.com/channel/UCeq8mYXlZx5ybMdHyeVQq3A",
+      "url": "https://www.youtube.com/watch?v=XAES7WtI-s0",
+      "duration": 639,
+      "method": "YouTube auto-generated English captions (en-orig JSON3)",
+      "speaker": "Dr. Jack Kruse",
+      "description": "Kruse introduces his reading list and how he organizes his website. The Getting Started upload contains substantially the same talk with different timing.",
+      "order": 0,
+      "published": "20180410",
+      "transcript": "transcripts/XAES7WtI-s0.json",
+      "cueCount": 239
+    },
+    {
+      "id": "ucebefPfnNw",
+      "title": "JackKruse.com Getting Started",
+      "channel": "Jack Kruse",
+      "channelId": "UCeq8mYXlZx5ybMdHyeVQq3A",
+      "channelUrl": "https://www.youtube.com/channel/UCeq8mYXlZx5ybMdHyeVQq3A",
+      "url": "https://www.youtube.com/watch?v=ucebefPfnNw",
+      "duration": 648,
+      "method": "YouTube auto-generated English captions (en-orig JSON3)",
+      "speaker": "Dr. Jack Kruse",
+      "description": "An alternate cut of the Welcome talk. Its timestamps are specific to this upload. Shared passages represent the same discussion.",
+      "order": 1,
+      "published": "20171016",
+      "transcript": "transcripts/ucebefPfnNw.json",
+      "cueCount": 237
+    },
+    {
+      "id": "q7GCQuufzxg",
+      "title": "PEscottTestimonial",
+      "channel": "Jack Kruse",
+      "channelId": "UCeq8mYXlZx5ybMdHyeVQq3A",
+      "channelUrl": "https://www.youtube.com/channel/UCeq8mYXlZx5ybMdHyeVQq3A",
+      "url": "https://www.youtube.com/watch?v=q7GCQuufzxg",
+      "duration": 55,
+      "method": "YouTube auto-generated English captions (en-orig JSON3)",
+      "speaker": "P. Escott (guest)",
+      "description": "A guest testimonial credited in the upload title as P. Escott. The speaker recommends a lecture and describes his experience reading Kruse’s website.",
+      "order": 2,
+      "published": "20170818",
+      "transcript": "transcripts/q7GCQuufzxg.json",
+      "cueCount": 18
+    },
+    {
+      "id": "SiBFtwbyv44",
+      "title": "Exiled Brain Surgeon: DARPA Mind Control, Quantum Biology & Sunlight Medicine | Dr. Jack Kruse",
+      "channel": "Danny Jones",
+      "channelId": "UCbtV5L8TVB0zQ9khThGApLw",
+      "channelUrl": "https://www.youtube.com/channel/UCbtV5L8TVB0zQ9khThGApLw",
+      "url": "https://www.youtube.com/watch?v=SiBFtwbyv44",
+      "duration": 15398,
+      "method": "Editorial study notes timed to YouTube auto-generated English captions (en-orig JSON3)",
+      "description": "Jones asks Kruse about his medical career, Robert O. Becker’s work and how Kruse interprets research on light.",
+      "order": 3,
+      "speaker": "Danny Jones and Dr. Jack Kruse",
+      "published": "20240930",
+      "transcriptKind": "study-notes",
+      "viewCount": 1573348,
+      "interviewRank": 1,
+      "viewsAsOf": "2026-12-01",
+      "chapters": [
+        {
+          "start": 0,
+          "title": "Making America healthy"
+        },
+        {
+          "start": 1103,
+          "title": "Dr. Becker & the body's electric current"
+        },
+        {
+          "start": 1715,
+          "title": "who built Las Vegas"
+        },
+        {
+          "start": 2164,
+          "title": "MK-ULTRA's blue light weapon"
+        },
+        {
+          "start": 2618,
+          "title": "Marshmello experiment"
+        },
+        {
+          "start": 3611,
+          "title": "Mysterious nuclear medical device"
+        },
+        {
+          "start": 4329,
+          "title": "Unconventional weapons"
+        },
+        {
+          "start": 5137,
+          "title": "The NEW MK-Ultra"
+        },
+        {
+          "start": 5714,
+          "title": "Funding black operations"
+        },
+        {
+          "start": 6194,
+          "title": "Why the deep state hates Trump"
+        },
+        {
+          "start": 6558,
+          "title": "Follow the money"
+        },
+        {
+          "start": 6865,
+          "title": "Rick Rubin"
+        },
+        {
+          "start": 7148,
+          "title": "Allodial money"
+        },
+        {
+          "start": 7663,
+          "title": "Uniting America"
+        },
+        {
+          "start": 8144,
+          "title": "JFK"
+        },
+        {
+          "start": 8922,
+          "title": "Saving Rick Rubin's life"
+        },
+        {
+          "start": 9054,
+          "title": "Dealing w/ death as a neurosurgeon"
+        },
+        {
+          "start": 9763,
+          "title": "20-hour brain surgery"
+        },
+        {
+          "start": 9980,
+          "title": "Methylene blue"
+        },
+        {
+          "start": 10262,
+          "title": "Unconventional brain surgery techniques"
+        },
+        {
+          "start": 11030,
+          "title": "How the human body creates light"
+        },
+        {
+          "start": 11377,
+          "title": "Red light can repair vision"
+        },
+        {
+          "start": 11615,
+          "title": "Dom D'Agostino & ketosis"
+        },
+        {
+          "start": 12091,
+          "title": "Blue light & testosterone"
+        },
+        {
+          "start": 12642,
+          "title": "Debunking health trends"
+        },
+        {
+          "start": 12738,
+          "title": "Jack's personal health protocol"
+        },
+        {
+          "start": 13050,
+          "title": "Why the human body works better in cold"
+        },
+        {
+          "start": 13334,
+          "title": "How humans will survive on Mars"
+        },
+        {
+          "start": 13687,
+          "title": "Neuroplasticity"
+        },
+        {
+          "start": 14500,
+          "title": "Making skin invisible"
+        },
+        {
+          "start": 14877,
+          "title": "Muscle is bad for longevity"
+        }
+      ],
+      "transcript": "transcripts/SiBFtwbyv44.json",
+      "cueCount": 8
+    },
+    {
+      "id": "qa3FaUXZFSc",
+      "title": "The War on Sunlight Is Real (And It’s Not an Accident) | Dr. Jack Kruse",
+      "channel": "Aaron Alexander",
+      "channelId": "UC6egNlsOB3AfgLsvNR4zXCA",
+      "channelUrl": "https://www.youtube.com/channel/UC6egNlsOB3AfgLsvNR4zXCA",
+      "url": "https://www.youtube.com/watch?v=qa3FaUXZFSc",
+      "duration": 5364,
+      "method": "Editorial study notes timed to YouTube auto-generated English captions (en-orig JSON3)",
+      "description": "Alexander interviews Kruse about light exposure, circadian timing and the role Kruse assigns to sunlight in health.",
+      "order": 4,
+      "speaker": "Aaron Alexander and Dr. Jack Kruse",
+      "published": "20260114",
+      "transcriptKind": "study-notes",
+      "viewCount": 538881,
+      "interviewRank": 2,
+      "viewsAsOf": "2026-12-01",
+      "chapters": [
+        {
+          "start": 0,
+          "title": "Intro"
+        },
+        {
+          "start": 39,
+          "title": "The Biggest Lie Ever Told About the Sun"
+        },
+        {
+          "start": 77,
+          "title": "Why Food and Exercise Don’t Power You"
+        },
+        {
+          "start": 134,
+          "title": "The Truth About Enlightenment and Artificial Light"
+        },
+        {
+          "start": 253,
+          "title": "Inside MK Ultra: The Program That Never Ended"
+        },
+        {
+          "start": 432,
+          "title": "Why Blue Light Was Chosen for Mind Control"
+        },
+        {
+          "start": 517,
+          "title": "Hidden Experiments in New Orleans You’ve Never Heard Of"
+        },
+        {
+          "start": 636,
+          "title": "Are You Being Controlled Without Knowing It?"
+        },
+        {
+          "start": 746,
+          "title": "What Is the Directive of Blue Light Mind Control?"
+        },
+        {
+          "start": 1713,
+          "title": "Who Was Lee Harvey Oswald?"
+        },
+        {
+          "start": 1878,
+          "title": "SV40, Weaponized Science, and the Jab They Don’t Want You to Question"
+        },
+        {
+          "start": 2070,
+          "title": "Why Destroying Melanin Makes You Easier to Control"
+        },
+        {
+          "start": 2248,
+          "title": "Are Joe Rogan and Elon Musk Being Used for Mass Influence?"
+        },
+        {
+          "start": 2492,
+          "title": "Synthetic Melanin in Space: What They’re Not Telling You"
+        },
+        {
+          "start": 3167,
+          "title": "The Plan to Replace the Constitution Through Chaos"
+        },
+        {
+          "start": 3321,
+          "title": "Why the War on Incandescent Bulbs Was Never About Energy"
+        },
+        {
+          "start": 3381,
+          "title": "Step-by-Step: How to Protect Yourself from EMF Exposure"
+        },
+        {
+          "start": 3480,
+          "title": "Grounding: The Overlooked Key to Blocking Mind Control"
+        },
+        {
+          "start": 3545,
+          "title": "Satoshi, Bitcoin, and the Hidden War on Your Money"
+        },
+        {
+          "start": 4976,
+          "title": "Final Wake-Up Call: What Happens If You Do Nothing"
+        }
+      ],
+      "transcript": "transcripts/qa3FaUXZFSc.json",
+      "cueCount": 9
+    },
+    {
+      "id": "gXjj2EoElFg",
+      "title": "Brain Surgeon vs Pharma Lobbyist: What's REALLY Making You Sick | Jack Kruse vs Calley Means",
+      "channel": "Danny Jones",
+      "channelId": "UCbtV5L8TVB0zQ9khThGApLw",
+      "channelUrl": "https://www.youtube.com/channel/UCbtV5L8TVB0zQ9khThGApLw",
+      "url": "https://www.youtube.com/watch?v=gXjj2EoElFg",
+      "duration": 11274,
+      "method": "Editorial study notes timed to YouTube auto-generated English captions (en-orig JSON3)",
+      "description": "Jones moderates a discussion with Kruse, Means and Bowden about public health priorities, medical practice and the food industry.",
+      "order": 5,
+      "speaker": "Danny Jones, Dr. Jack Kruse, Calley Means and Dr. Mary Talley Bowden",
+      "published": "20241226",
+      "transcriptKind": "study-notes",
+      "viewCount": 415626,
+      "interviewRank": 3,
+      "viewsAsOf": "2026-12-01",
+      "chapters": [
+        {
+          "start": 0,
+          "title": "Public health crisis"
+        },
+        {
+          "start": 599,
+          "title": "Calling for a ban on pharma products"
+        },
+        {
+          "start": 1313,
+          "title": "Jack's medical freedom law"
+        },
+        {
+          "start": 1831,
+          "title": "Calley Means work history"
+        },
+        {
+          "start": 2774,
+          "title": "Food vs Pharma"
+        },
+        {
+          "start": 2975,
+          "title": "Mary Bowden's medical background"
+        },
+        {
+          "start": 3560,
+          "title": "Jack's experience with ICU patients"
+        },
+        {
+          "start": 3628,
+          "title": "Jack on Calley's mom & pancreatic cancer"
+        },
+        {
+          "start": 4289,
+          "title": "Missing death certificate"
+        },
+        {
+          "start": 4667,
+          "title": "Bobby Kennedy & his threat to biotechnology"
+        },
+        {
+          "start": 5126,
+          "title": "Hidden Agendas"
+        },
+        {
+          "start": 5372,
+          "title": "Censorship"
+        },
+        {
+          "start": 5506,
+          "title": "Council of Foreign Relations"
+        },
+        {
+          "start": 5621,
+          "title": "MK-ULTRA & WEF"
+        },
+        {
+          "start": 6290,
+          "title": "Jack's problem w/ Joe Rogan, Andrew Huberman & Tucker Carlson"
+        },
+        {
+          "start": 6460,
+          "title": "Trump, Kennedy & the health state of emergency"
+        },
+        {
+          "start": 6743,
+          "title": "Why Jack no longer supports RFK Jr."
+        },
+        {
+          "start": 7168,
+          "title": "Health propaganda"
+        },
+        {
+          "start": 7396,
+          "title": "How Jack would reform health in the US"
+        },
+        {
+          "start": 8395,
+          "title": "Calley's link to Trump & Kennedy"
+        },
+        {
+          "start": 8542,
+          "title": "Lobbyists are already subverting RFK Jr."
+        },
+        {
+          "start": 8963,
+          "title": "Calley's personal opinion on mandates"
+        },
+        {
+          "start": 9651,
+          "title": "Strategy for making change"
+        },
+        {
+          "start": 10434,
+          "title": "Jacks problem with Calley"
+        },
+        {
+          "start": 10786,
+          "title": "DNA plasmids & SV40 promoter"
+        },
+        {
+          "start": 11026,
+          "title": "Calley's commitment"
+        }
+      ],
+      "transcript": "transcripts/gXjj2EoElFg.json",
+      "cueCount": 7
+    },
+    {
+      "id": "oK9_j6fa2P4",
+      "title": "Dr. Jack Kruse and Andrew Huberman, Ph.D (Part 1)",
+      "channel": "Tetragrammaton with Rick Rubin",
+      "channelId": "UC5Gat6FdyiG5ydUUHqPTAEQ",
+      "channelUrl": "https://www.youtube.com/channel/UC5Gat6FdyiG5ydUUHqPTAEQ",
+      "url": "https://www.youtube.com/watch?v=oK9_j6fa2P4",
+      "duration": 14094,
+      "method": "Editorial study notes timed to local Whisper speech recognition on the YouTube audio (small and base models, estimated boundaries)",
+      "description": "Rubin hosts Kruse and Huberman for a discussion of light, the eye and mitochondria. This is the first part of the conversation.",
+      "order": 6,
+      "speaker": "Rick Rubin, Dr. Jack Kruse and Dr. Andrew Huberman",
+      "published": "20230428",
+      "transcriptKind": "study-notes",
+      "viewCount": 396953,
+      "interviewRank": 4,
+      "viewsAsOf": "2026-12-01",
+      "chapters": [
+        {
+          "start": 0,
+          "title": "Introduction to light"
+        },
+        {
+          "start": 235,
+          "title": "The orthopedic injury"
+        },
+        {
+          "start": 515,
+          "title": "Books and papers"
+        },
+        {
+          "start": 725,
+          "title": "The Florence epiphany"
+        },
+        {
+          "start": 1000,
+          "title": "Redefining the eye"
+        },
+        {
+          "start": 1233,
+          "title": "Mitochondria and light"
+        },
+        {
+          "start": 1433,
+          "title": "Quantum biology history"
+        },
+        {
+          "start": 1603,
+          "title": "Cells and entropy"
+        },
+        {
+          "start": 1855,
+          "title": "Generating light within"
+        },
+        {
+          "start": 2052,
+          "title": "Atomic organization"
+        },
+        {
+          "start": 2223,
+          "title": "The KT event and mammals"
+        },
+        {
+          "start": 2553,
+          "title": "Evolutionary conveyor belt"
+        },
+        {
+          "start": 2771,
+          "title": "Regeneration and diodes"
+        },
+        {
+          "start": 3156,
+          "title": "Melanin as a semiconductor"
+        },
+        {
+          "start": 3416,
+          "title": "Inconvenient science"
+        },
+        {
+          "start": 3728,
+          "title": "Metastasis and survival"
+        },
+        {
+          "start": 3964,
+          "title": "Controlling the narrative"
+        },
+        {
+          "start": 4203,
+          "title": "Silos in medical science"
+        },
+        {
+          "start": 4581,
+          "title": "Water as a conductor"
+        },
+        {
+          "start": 4919,
+          "title": "Methylene blue therapy"
+        },
+        {
+          "start": 5533,
+          "title": "Methylene blue practicalities"
+        },
+        {
+          "start": 5991,
+          "title": "Regenerating melanin"
+        },
+        {
+          "start": 6337,
+          "title": "Circadian rhythm disruption"
+        },
+        {
+          "start": 6605,
+          "title": "Supplement misuse"
+        },
+        {
+          "start": 7078,
+          "title": "Red light and power"
+        },
+        {
+          "start": 7431,
+          "title": "Consilience of ideas"
+        },
+        {
+          "start": 7838,
+          "title": "Inconvenient papers"
+        },
+        {
+          "start": 8200,
+          "title": "Information transfer"
+        },
+        {
+          "start": 8632,
+          "title": "Siloed education"
+        },
+        {
+          "start": 8900,
+          "title": "Iodine and thyroid"
+        },
+        {
+          "start": 9231,
+          "title": "Obesity epidemic"
+        },
+        {
+          "start": 9663,
+          "title": "Myopia and dopamine"
+        },
+        {
+          "start": 9976,
+          "title": "Regeneration of memories"
+        },
+        {
+          "start": 10321,
+          "title": "Brain injury and talent"
+        },
+        {
+          "start": 10803,
+          "title": "Entanglement of people"
+        },
+        {
+          "start": 11116,
+          "title": "Quantum coherence"
+        },
+        {
+          "start": 11280,
+          "title": "Regeneration and talent"
+        },
+        {
+          "start": 11556,
+          "title": "The importance of faces"
+        },
+        {
+          "start": 11996,
+          "title": "Final thoughts"
+        }
+      ],
+      "transcript": "transcripts/oK9_j6fa2P4.json",
+      "cueCount": 7
+    },
+    {
+      "id": "luMHcGTAhA8",
+      "title": "Exiled Neurosurgeon: Health is about Light NOT Food | Dr Jack Kruse",
+      "channel": "Mike Maher | TAKE A DEEP BREATH",
+      "channelId": "UCWOqu6Q-gWkkRqO-8PTshmA",
+      "channelUrl": "https://www.youtube.com/channel/UCWOqu6Q-gWkkRqO-8PTshmA",
+      "url": "https://www.youtube.com/watch?v=luMHcGTAhA8",
+      "duration": 5571,
+      "method": "Editorial study notes timed to YouTube auto-generated English captions (en-orig JSON3)",
+      "description": "Maher asks Kruse about indoor lighting, sleep timing and his own routines.",
+      "order": 7,
+      "speaker": "Mike Maher and Dr. Jack Kruse",
+      "published": "20250307",
+      "transcriptKind": "study-notes",
+      "viewCount": 390787,
+      "interviewRank": 5,
+      "viewsAsOf": "2026-12-01",
+      "chapters": [
+        {
+          "start": 0,
+          "title": "The impact of blue light"
+        },
+        {
+          "start": 118,
+          "title": "Blue light and health risks"
+        },
+        {
+          "start": 266,
+          "title": "Reclaiming time and health"
+        },
+        {
+          "start": 370,
+          "title": "Protecting skin and eyes"
+        },
+        {
+          "start": 503,
+          "title": "Technology versus nature"
+        },
+        {
+          "start": 621,
+          "title": "Managing light at home"
+        },
+        {
+          "start": 725,
+          "title": "Embracing cold and sun"
+        },
+        {
+          "start": 858,
+          "title": "Light stability benefits"
+        },
+        {
+          "start": 982,
+          "title": "Sunlight and hormones"
+        },
+        {
+          "start": 1123,
+          "title": "Latitude and disease"
+        },
+        {
+          "start": 1282,
+          "title": "Sunlight for disease prevention"
+        },
+        {
+          "start": 1455,
+          "title": "Artificial light hazards"
+        },
+        {
+          "start": 1583,
+          "title": "Nature as the best medicine"
+        },
+        {
+          "start": 1743,
+          "title": "Saunas and EMF issues"
+        },
+        {
+          "start": 1940,
+          "title": "Reconnecting with nature"
+        },
+        {
+          "start": 2106,
+          "title": "Grounding and electrons"
+        },
+        {
+          "start": 2235,
+          "title": "The science of grounding"
+        },
+        {
+          "start": 2346,
+          "title": "Grounding and disease"
+        },
+        {
+          "start": 2491,
+          "title": "City life and health risks"
+        },
+        {
+          "start": 2681,
+          "title": "EMF protection strategies"
+        },
+        {
+          "start": 2853,
+          "title": "Sovereignty and location"
+        },
+        {
+          "start": 3024,
+          "title": "Living at high latitudes"
+        },
+        {
+          "start": 3201,
+          "title": "Protecting family health"
+        },
+        {
+          "start": 3416,
+          "title": "Sunlight and cancer myths"
+        },
+        {
+          "start": 3550,
+          "title": "Sovereignty and control"
+        },
+        {
+          "start": 3720,
+          "title": "Nature and survival"
+        },
+        {
+          "start": 3934,
+          "title": "Vitamin D misconceptions"
+        },
+        {
+          "start": 4060,
+          "title": "The risk of supplements"
+        },
+        {
+          "start": 4208,
+          "title": "Skin protection and callus"
+        },
+        {
+          "start": 4350,
+          "title": "Natural sunscreen"
+        },
+        {
+          "start": 4519,
+          "title": "Grounding and breathing"
+        },
+        {
+          "start": 4641,
+          "title": "Respiration and nature"
+        },
+        {
+          "start": 4811,
+          "title": "The power of sunrise"
+        }
+      ],
+      "transcript": "transcripts/luMHcGTAhA8.json",
+      "cueCount": 8
+    },
+    {
+      "id": "rcX4zLNY2J4",
+      "title": "\"They Don't Want This Information Public\" Dr. Jack Kruse Unloads",
+      "channel": "Danny Jones",
+      "channelId": "UCbtV5L8TVB0zQ9khThGApLw",
+      "channelUrl": "https://www.youtube.com/channel/UCbtV5L8TVB0zQ9khThGApLw",
+      "url": "https://www.youtube.com/watch?v=rcX4zLNY2J4",
+      "duration": 11867,
+      "method": "Editorial study notes timed to YouTube auto-generated English captions (en-orig JSON3)",
+      "description": "Jones invites Kruse back to revisit his earlier debate with Calley Means and discuss medical practice, technology and public policy.",
+      "order": 8,
+      "speaker": "Danny Jones and Dr. Jack Kruse",
+      "published": "20261130",
+      "transcriptKind": "study-notes",
+      "viewCount": 363107,
+      "interviewRank": 6,
+      "viewsAsOf": "2026-12-01",
+      "chapters": [
+        {
+          "start": 0,
+          "title": "Jack Kruse was right about Calley Means"
+        },
+        {
+          "start": 293,
+          "title": "Where Jack disagrees with Simon Dixon"
+        },
+        {
+          "start": 610,
+          "title": "Henrik Svensmark is right about the climate grift"
+        },
+        {
+          "start": 1078,
+          "title": "Money, control & the glyphosate problem"
+        },
+        {
+          "start": 1338,
+          "title": "Jack Kruse’s claims about GLP-1s"
+        },
+        {
+          "start": 1826,
+          "title": "E Lots & why everyone should get spike protein measured"
+        },
+        {
+          "start": 2150,
+          "title": "The grift of Bobby Kennedy, Calley & Casey Means"
+        },
+        {
+          "start": 2427,
+          "title": "The Abraham Flexner Report & the rise of Big Pharma"
+        },
+        {
+          "start": 2858,
+          "title": "Methylene blue & Jack's pivotal 1998 brain surgery"
+        },
+        {
+          "start": 3220,
+          "title": "Why you only get 5-10 minutes with your doctor"
+        },
+        {
+          "start": 3693,
+          "title": "Jack Kruse’s El Salvador practice & patient refunds"
+        },
+        {
+          "start": 4193,
+          "title": "Jack Kruse gets real"
+        },
+        {
+          "start": 4931,
+          "title": "Susie Wiles & Byron Donalds' election"
+        },
+        {
+          "start": 5302,
+          "title": "AI surveillance & Trump's control mechanism"
+        },
+        {
+          "start": 5491,
+          "title": "Why we're talking about Jensen Huang and not Howard Lutnick"
+        },
+        {
+          "start": 5618,
+          "title": "Bitcoin citadels & MK Ultra 6.0"
+        },
+        {
+          "start": 5901,
+          "title": "Martin Picard, David Sabatini & mitochondrial health"
+        },
+        {
+          "start": 6609,
+          "title": "How they centralized Bitcoin & took down BTC miners"
+        },
+        {
+          "start": 7189,
+          "title": "Catherine Austin Fitts & Jack Kruse’s claims about the Bush family"
+        },
+        {
+          "start": 7919,
+          "title": "American Revolution 3.0 will be an electromagnetic war"
+        },
+        {
+          "start": 8284,
+          "title": "Jack & Danny revisit the Calley Means debate"
+        },
+        {
+          "start": 8705,
+          "title": "Jack Kruse on psychedelics & biophysics"
+        },
+        {
+          "start": 9459,
+          "title": "The Oura Ring discussion"
+        },
+        {
+          "start": 9679,
+          "title": "The calcification of pineal glands & how to defry your brain"
+        },
+        {
+          "start": 10016,
+          "title": "Why Jack Kruse defends body fat & revisits GLP-1s"
+        },
+        {
+          "start": 10187,
+          "title": "Microtubules are a pseudoscience"
+        },
+        {
+          "start": 10544,
+          "title": "Jack Kruse on declining magnetic fields & Earth’s dynamo"
+        },
+        {
+          "start": 11241,
+          "title": "Jack Kruse’s theory about the effects of a weakening dynamo"
+        },
+        {
+          "start": 11650,
+          "title": "We need to reconnect with nature"
+        }
+      ],
+      "transcript": "transcripts/rcX4zLNY2J4.json",
+      "cueCount": 8
+    }
+  ],
+  "concepts": [
+    {
+      "id": "brain-gut-11",
+      "title": "Brain Gut 11",
+      "definition": "The third entry in Kruse’s recommended reading sequence is an essay about technology and artificial light. The automatic captions render its title as “brain got 11.” The title on his website resolves that transcription error and gives the reader the work he meant. Snippets retain YouTube’s original wording.",
+      "resources": [
+        {
+          "title": "Named in video · Brain Gut 11: Is Technology Our Achilles Heel?",
+          "url": "https://jackkruse.com/brain-gut-11-is-technology-your-achilles-heel/",
+          "referenceId": "809318be601f7495",
+          "role": "Named in video"
+        }
+      ],
+      "connections": [
+        {
+          "target": "melatonin",
+          "reason": "Kruse invokes melatonin while recommending this essay on artificial light.",
+          "passages": [
+            "light-welcome"
+          ]
+        }
+      ],
+      "group": "Referenced work",
+      "moments": [
+        {
+          "videoId": "ucebefPfnNw",
+          "start": 201.019,
+          "end": 221.359,
+          "note": "Kruse names Brain Gut 11 and discusses artificial light, melatonin, cortisol, and sleep.",
+          "id": "light-getting-started"
+        },
+        {
+          "videoId": "XAES7WtI-s0",
+          "start": 195.95,
+          "end": 216.29,
+          "note": "Kruse names Brain Gut 11 and discusses artificial light, melatonin, cortisol, and sleep.",
+          "id": "light-welcome"
+        }
+      ]
+    },
+    {
+      "id": "circadian-rhythms",
+      "title": "Circadian rhythms",
+      "definition": "Many processes in the body follow an approximately 24-hour cycle. Light helps align the internal clock with the outside world. Kruse brings up that clock while explaining why he pays attention to when meals happen.",
+      "resources": [
+        {
+          "title": "Background · NIH primer on circadian rhythms",
+          "url": "https://www.nigms.nih.gov/education/fact-sheets/Pages/circadian-rhythms",
+          "referenceId": "aa4a02dcc0897de2",
+          "role": "Background"
+        },
+        {
+          "title": "Named in video · Cold Thermogenesis 7",
+          "url": "https://jackkruse.com/cold-thermogenesis-7/",
+          "referenceId": "a40990d63dafb87e",
+          "role": "Named in video"
+        }
+      ],
+      "connections": [
+        {
+          "target": "thermogenesis",
+          "reason": "Kruse describes Cold Thermogenesis 7 as a guide to a 24-hour day.",
+          "passages": [
+            "clock-welcome"
+          ]
+        }
+      ],
+      "group": "Concept",
+      "moments": [
+        {
+          "videoId": "ucebefPfnNw",
+          "start": 145.37,
+          "end": 162.11,
+          "note": "Kruse recommends his leptin essay, then explicitly connects his interest in timing to circadian biology.",
+          "id": "leptin-getting-started"
+        },
+        {
+          "videoId": "ucebefPfnNw",
+          "start": 226.28,
+          "end": 242.12,
+          "note": "Kruse introduces the seventh essay in his Cold Thermogenesis series as a guide to timing across a day.",
+          "id": "clock-getting-started"
+        },
+        {
+          "videoId": "XAES7WtI-s0",
+          "start": 139.85,
+          "end": 157.04,
+          "note": "Kruse recommends his leptin essay, then explicitly connects his interest in timing to circadian biology.",
+          "id": "leptin-welcome"
+        },
+        {
+          "videoId": "XAES7WtI-s0",
+          "start": 221.21,
+          "end": 237.05,
+          "note": "Kruse introduces the seventh essay in his Cold Thermogenesis series as a guide to timing across a day.",
+          "id": "clock-welcome"
+        }
+      ]
+    },
+    {
+      "id": "thermogenesis",
+      "title": "Cold thermogenesis",
+      "definition": "Thermogenesis means heat production. In cold conditions, the body can generate heat by shivering and through tissues such as brown fat. Kruse uses the term for a wider protocol. A human imaging study below addresses the narrower question of whether cold activates brown fat.",
+      "resources": [
+        {
+          "title": "Named in video · Cold Thermogenesis 7",
+          "url": "https://jackkruse.com/cold-thermogenesis-7/",
+          "referenceId": "a40990d63dafb87e",
+          "role": "Named in video"
+        },
+        {
+          "title": "Background · Cold-activated brown adipose tissue in healthy men (2009)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19357405/",
+          "referenceId": "97c5660c42e7a5c3",
+          "role": "Background"
+        }
+      ],
+      "connections": [
+        {
+          "target": "hall-effect",
+          "reason": "Kruse proposes the Hall effect as an explanation during his discussion of cold exposure.",
+          "passages": [
+            "hall-welcome"
+          ]
+        },
+        {
+          "target": "leptin",
+          "reason": "In the conversation with Rubin and Huberman, Kruse introduces the leptin pathway immediately before naming his Cold Thermogenesis 7 essay.",
+          "passages": [
+            "rubin-ct7"
+          ]
+        }
+      ],
+      "group": "Concept",
+      "moments": [
+        {
+          "videoId": "oK9_j6fa2P4",
+          "start": 173.92,
+          "end": 185.32,
+          "note": "Kruse names the leptin–melanocortin pathway and then identifies Cold Thermogenesis 7 as one of his essays. This passage documents his connection between the topics.",
+          "id": "rubin-ct7"
+        },
+        {
+          "videoId": "ucebefPfnNw",
+          "start": 174.739,
+          "end": 183.53,
+          "note": "Kruse names the second item in his reading sequence.",
+          "id": "cold-getting-started"
+        },
+        {
+          "videoId": "ucebefPfnNw",
+          "start": 177.11,
+          "end": 199.25,
+          "note": "Kruse invokes the Hall effect as his explanation for cold exposure. This records his proposed connection.",
+          "id": "hall-getting-started"
+        },
+        {
+          "videoId": "ucebefPfnNw",
+          "start": 226.28,
+          "end": 242.12,
+          "note": "Kruse introduces the seventh essay in his Cold Thermogenesis series as a guide to timing across a day.",
+          "id": "clock-getting-started"
+        },
+        {
+          "videoId": "XAES7WtI-s0",
+          "start": 169.64,
+          "end": 178.46,
+          "note": "Kruse names the second item in his reading sequence.",
+          "id": "cold-welcome"
+        },
+        {
+          "videoId": "XAES7WtI-s0",
+          "start": 172.04,
+          "end": 194.18,
+          "note": "Kruse invokes the Hall effect as his explanation for cold exposure. This records his proposed connection.",
+          "id": "hall-welcome"
+        },
+        {
+          "videoId": "XAES7WtI-s0",
+          "start": 221.21,
+          "end": 237.05,
+          "note": "Kruse introduces the seventh essay in his Cold Thermogenesis series as a guide to timing across a day.",
+          "id": "clock-welcome"
+        }
+      ]
+    },
+    {
+      "id": "energy-epigenetics",
+      "title": "Energy and Epigenetics 4",
+      "definition": "Kruse’s fifth reading recommendation is an essay that groups light, water, and magnetism. He names the photoelectric effect in the recording. Readers can use the essay to follow how he connects the subjects and the physics entry to study one term separately.",
+      "resources": [
+        {
+          "title": "Named in video · Energy and Epigenetics 4: Light, Water, Magnetism",
+          "url": "https://jackkruse.com/energy-and-epigenetics-4-light-water-magnetism/",
+          "referenceId": "134fb9987f01dc5d",
+          "role": "Named in video"
+        }
+      ],
+      "connections": [
+        {
+          "target": "photoelectric-effect",
+          "reason": "Kruse explicitly names this effect when introducing the essay.",
+          "passages": [
+            "physics-welcome"
+          ]
+        }
+      ],
+      "group": "Referenced work",
+      "moments": [
+        {
+          "videoId": "ucebefPfnNw",
+          "start": 242.12,
+          "end": 258.949,
+          "note": "Kruse names the essay, then lists magnetism, the photoelectric effect, and water chemistry.",
+          "id": "physics-getting-started"
+        },
+        {
+          "videoId": "XAES7WtI-s0",
+          "start": 238.25,
+          "end": 253.4,
+          "note": "Kruse names the essay, then lists magnetism, the photoelectric effect, and water chemistry.",
+          "id": "physics-welcome"
+        }
+      ]
+    },
+    {
+      "id": "rf-shielding",
+      "title": "Faraday cages and radio shielding",
+      "definition": "A conductive enclosure can attenuate an electromagnetic field. How much gets through depends on the enclosure, the frequency and the measurement setup. The two interviews discuss shielding in everyday settings. The NIST measurement paper provides an engineering benchmark for the term. Its measurements concern enclosures, while the speakers also express views about health.",
+      "resources": [
+        {
+          "title": "Background · NIST, Measurement of Shielding Effectiveness of Electrically-Small Enclosures",
+          "url": "https://www.nist.gov/publications/measurement-shielding-effectiveness-electrically-small-enclosures",
+          "referenceId": "43828adbc6363125",
+          "role": "Background"
+        }
+      ],
+      "connections": [],
+      "group": "Concept",
+      "moments": [
+        {
+          "videoId": "luMHcGTAhA8",
+          "start": 2744.079,
+          "end": 2759.359,
+          "note": "The exchange moves from a proposed experiment to the practical question of shielding radio signals in a city. The speaker weighs perceived benefits and drawbacks.",
+          "id": "maher-shielding"
+        },
+        {
+          "videoId": "qa3FaUXZFSc",
+          "start": 3514.64,
+          "end": 3529.68,
+          "note": "The speaker names a Faraday cage while discussing phones, homes and clothing. An enclosure’s measured performance is specific to its construction and the frequencies tested.",
+          "id": "align-shielding"
+        }
+      ]
+    },
+    {
+      "id": "learning-routes",
+      "title": "Finding your way through the talks",
+      "definition": "The speakers offer two practical ways into this collection. Kruse points readers to a written index, while a guest describes finding recorded conversations easier to follow. Together these passages explain why this atlas links the transcript, the recording, and the works mentioned.",
+      "resources": [
+        {
+          "title": "Author’s guide · Getting Started",
+          "url": "https://jackkruse.com/getting-started/",
+          "referenceId": "0c3f98cb403505d2",
+          "role": "Author’s guide"
+        },
+        {
+          "title": "Author’s index · Podcasts featuring Dr. Jack Kruse",
+          "url": "https://jackkruse.com/podcasts-featuring-dr-jack-kruse/",
+          "referenceId": "8f01ef2907aedee4",
+          "role": "Author’s index"
+        }
+      ],
+      "connections": [
+        {
+          "target": "vermont-2017",
+          "reason": "The guest names this lecture as a useful way into the material.",
+          "passages": [
+            "guest-vermont"
+          ]
+        },
+        {
+          "target": "leptin",
+          "reason": "The leptin essay is Kruse’s first recommendation in his spoken reading list.",
+          "passages": [
+            "leptin-welcome"
+          ]
+        },
+        {
+          "target": "energy-epigenetics",
+          "reason": "Energy and Epigenetics 4 is the fifth recommendation in that list.",
+          "passages": [
+            "physics-welcome"
+          ]
+        }
+      ],
+      "group": "Reading guide",
+      "moments": [
+        {
+          "videoId": "q7GCQuufzxg",
+          "start": 32.369,
+          "end": 37.739,
+          "note": "P. Escott describes which formats he finds easier to follow.",
+          "id": "guest-formats"
+        },
+        {
+          "videoId": "q7GCQuufzxg",
+          "start": 37.739,
+          "end": 45.36,
+          "note": "P. Escott names the Vermont 2017 talk and recommends watching it.",
+          "id": "guest-vermont"
+        },
+        {
+          "videoId": "ucebefPfnNw",
+          "start": 104.38,
+          "end": 116.96,
+          "note": "Kruse names the Quilt and describes its sequence of topics.",
+          "id": "quilt-getting-started"
+        },
+        {
+          "videoId": "ucebefPfnNw",
+          "start": 145.37,
+          "end": 162.11,
+          "note": "Kruse recommends his leptin essay, then explicitly connects his interest in timing to circadian biology.",
+          "id": "leptin-getting-started"
+        },
+        {
+          "videoId": "ucebefPfnNw",
+          "start": 242.12,
+          "end": 258.949,
+          "note": "Kruse names the essay, then lists magnetism, the photoelectric effect, and water chemistry.",
+          "id": "physics-getting-started"
+        },
+        {
+          "videoId": "XAES7WtI-s0",
+          "start": 99.29,
+          "end": 111.9,
+          "note": "Kruse names the Quilt and describes its sequence of topics.",
+          "id": "quilt-welcome"
+        },
+        {
+          "videoId": "XAES7WtI-s0",
+          "start": 139.85,
+          "end": 157.04,
+          "note": "Kruse recommends his leptin essay, then explicitly connects his interest in timing to circadian biology.",
+          "id": "leptin-welcome"
+        },
+        {
+          "videoId": "XAES7WtI-s0",
+          "start": 238.25,
+          "end": 253.4,
+          "note": "Kruse names the essay, then lists magnetism, the photoelectric effect, and water chemistry.",
+          "id": "physics-welcome"
+        }
+      ]
+    },
+    {
+      "id": "hall-effect",
+      "title": "Hall effect",
+      "definition": "A current flowing through a conductor can produce a voltage across it when a magnetic field is applied. That sideways voltage is the Hall effect. Kruse invokes it while discussing cold exposure. The NIST reference explains the physical measurement; the biological connection in the clip is Kruse’s interpretation.",
+      "resources": [
+        {
+          "title": "Background · NIST explanation of the Hall effect",
+          "url": "https://www.nist.gov/pml/nanoscale-device-characterization-division/popular-links/hall-effect/hall-effect",
+          "referenceId": "89ff043ed89841ab",
+          "role": "Background"
+        }
+      ],
+      "connections": [],
+      "group": "Concept",
+      "moments": [
+        {
+          "videoId": "ucebefPfnNw",
+          "start": 177.11,
+          "end": 199.25,
+          "note": "Kruse invokes the Hall effect as his explanation for cold exposure. This records his proposed connection.",
+          "id": "hall-getting-started"
+        },
+        {
+          "videoId": "XAES7WtI-s0",
+          "start": 172.04,
+          "end": 194.18,
+          "note": "Kruse invokes the Hall effect as his explanation for cold exposure. This records his proposed connection.",
+          "id": "hall-welcome"
+        }
+      ]
+    },
+    {
+      "id": "lamp-spectra",
+      "title": "Lamp spectra and household lighting",
+      "definition": "A lamp’s spectral power distribution shows how much light it emits at each wavelength. Two sources that look white can have different distributions. The U.S. Department of Energy plots examples from incandescent and LED technologies. In these conversations Kruse discusses color, perceived effects and the trade-offs he sees in changing bulbs.",
+      "resources": [
+        {
+          "title": "Background · U.S. Department of Energy, LED Color Characteristics",
+          "url": "https://www1.eere.energy.gov/buildings/publications/pdfs/ssl/led-color-characteristics-factsheet.pdf",
+          "referenceId": "b4df25fe74d146fd",
+          "role": "Background"
+        }
+      ],
+      "connections": [
+        {
+          "target": "melatonin",
+          "reason": "In the Maher interview, Kruse moves from the spectrum of household lamps to his choice of evening light and an argument about melatonin.",
+          "passages": [
+            "maher-lamps",
+            "maher-evening"
+          ]
+        }
+      ],
+      "group": "Concept",
+      "moments": [
+        {
+          "videoId": "luMHcGTAhA8",
+          "start": 566.44,
+          "end": 581.12,
+          "note": "Kruse compares incandescent bulbs with newer lamps and claims that the newer sources lose purple and red light. The engineering reference plots examples with different spectral distributions.",
+          "id": "maher-lamps"
+        },
+        {
+          "videoId": "qa3FaUXZFSc",
+          "start": 3308.16,
+          "end": 3331.599,
+          "note": "Kruse raises objections to LED lighting and asks the host about household energy bills. This is a conversation about experience and perceived costs.",
+          "id": "align-lamps"
+        }
+      ]
+    },
+    {
+      "id": "leptin",
+      "title": "Leptin",
+      "definition": "Leptin is a hormone made largely by fat tissue. It signals information about stored energy to the brain. Kruse uses the name in the title of his own essay about meal timing. The original gene-discovery paper helps explain the hormone; Kruse’s essay explains his interpretation.",
+      "resources": [
+        {
+          "title": "Named in video · My Leptin Prescription",
+          "url": "https://jackkruse.com/my-leptin-prescription/",
+          "referenceId": "ce7fc33bdf38863f",
+          "role": "Named in video"
+        },
+        {
+          "title": "Background · Zhang et al., discovery of the ob gene (1994)",
+          "url": "https://www.nature.com/articles/372425a0",
+          "referenceId": "433e6d3157159351",
+          "role": "Background"
+        }
+      ],
+      "connections": [
+        {
+          "target": "circadian-rhythms",
+          "reason": "Kruse links the timing of meals to circadian biology in his leptin reading recommendation.",
+          "passages": [
+            "leptin-welcome"
+          ]
+        }
+      ],
+      "group": "Concept",
+      "moments": [
+        {
+          "videoId": "oK9_j6fa2P4",
+          "start": 173.92,
+          "end": 185.32,
+          "note": "Kruse names the leptin–melanocortin pathway and then identifies Cold Thermogenesis 7 as one of his essays. This passage documents his connection between the topics.",
+          "id": "rubin-ct7"
+        },
+        {
+          "videoId": "oK9_j6fa2P4",
+          "start": 499.76,
+          "end": 510.64,
+          "note": "In his account of receiving a reading list, Kruse identifies leptin biology as the subject of the papers. His account of receiving a fable follows shortly afterward.",
+          "id": "rubin-leptin"
+        },
+        {
+          "videoId": "rcX4zLNY2J4",
+          "start": 1387.36,
+          "end": 1401.2,
+          "note": "Kruse refers back to his earlier Danny Jones appearance and dates the discovery of leptin to 1994.",
+          "id": "return-leptin"
+        },
+        {
+          "videoId": "SiBFtwbyv44",
+          "start": 139.44,
+          "end": 150.04,
+          "note": "Kruse recalls that he first heard about leptin after finishing medical school. The linked 1994 paper dates the discovery he describes.",
+          "id": "jones-leptin"
+        },
+        {
+          "videoId": "ucebefPfnNw",
+          "start": 145.37,
+          "end": 162.11,
+          "note": "Kruse recommends his leptin essay, then explicitly connects his interest in timing to circadian biology.",
+          "id": "leptin-getting-started"
+        },
+        {
+          "videoId": "XAES7WtI-s0",
+          "start": 139.85,
+          "end": 157.04,
+          "note": "Kruse recommends his leptin essay, then explicitly connects his interest in timing to circadian biology.",
+          "id": "leptin-welcome"
+        }
+      ]
+    },
+    {
+      "id": "lobbying",
+      "title": "Lobbying and public affairs",
+      "definition": "Calley Means discusses his own work in political campaigns and public affairs. For a separate documentary record, federal lobbying filings identify registrants, clients and reported issues. A speaker’s recollection and a filed disclosure answer different questions about an individual or firm.",
+      "resources": [
+        {
+          "title": "Background · U.S. Senate and House, Lobbying Disclosure Act public filings",
+          "url": "https://lda.gov/system/public/",
+          "referenceId": "77dd426b99763144",
+          "role": "Background"
+        }
+      ],
+      "connections": [],
+      "group": "Concept",
+      "moments": [
+        {
+          "videoId": "gXjj2EoElFg",
+          "start": 2419.96,
+          "end": 2445.64,
+          "note": "Calley Means describes moving from political campaigns into public affairs, lobbying and consulting. He gives his interpretation of messaging about food and pharmaceuticals.",
+          "id": "debate-lobbying"
+        }
+      ]
+    },
+    {
+      "id": "melatonin",
+      "title": "Melatonin and evening light",
+      "definition": "Melatonin is a hormone whose nightly rise helps mark biological night. In a controlled human study, evening room light delayed its rise compared with dim light. Kruse mentions melatonin while directing listeners to his essay on artificial light. The study addresses light exposure and hormone timing under specific conditions.",
+      "resources": [
+        {
+          "title": "Named in video · Brain Gut 11",
+          "url": "https://jackkruse.com/brain-gut-11-is-technology-your-achilles-heel/",
+          "referenceId": "809318be601f7495",
+          "role": "Named in video"
+        },
+        {
+          "title": "Background · Gooley et al., room light before bedtime (2011)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21193540/",
+          "referenceId": "783785d542112b0c",
+          "role": "Background"
+        }
+      ],
+      "connections": [
+        {
+          "target": "circadian-rhythms",
+          "reason": "Editorial connection: the nightly rise of melatonin provides a marker of circadian timing. See the light study in the melatonin entry.",
+          "passages": [
+            "light-welcome",
+            "leptin-welcome"
+          ]
+        }
+      ],
+      "group": "Concept",
+      "moments": [
+        {
+          "videoId": "luMHcGTAhA8",
+          "start": 829.24,
+          "end": 843.079,
+          "note": "In a discussion about household lighting in the UK, Kruse explains his personal preference for candles by invoking melatonin. The study in the melatonin entry tested room light against dim light.",
+          "id": "maher-evening"
+        },
+        {
+          "videoId": "ucebefPfnNw",
+          "start": 201.019,
+          "end": 221.359,
+          "note": "Kruse names Brain Gut 11 and discusses artificial light, melatonin, cortisol, and sleep.",
+          "id": "light-getting-started"
+        },
+        {
+          "videoId": "XAES7WtI-s0",
+          "start": 195.95,
+          "end": 216.29,
+          "note": "Kruse names Brain Gut 11 and discusses artificial light, melatonin, cortisol, and sleep.",
+          "id": "light-welcome"
+        }
+      ]
+    },
+    {
+      "id": "vermont-2017",
+      "title": "Nourish Vermont 2017",
+      "definition": "In his testimonial, P. Escott recommends a long talk in Vermont in 2017. The linked recording is titled “Dr. Jack Kruse – Nourish Vermont – June 3, 2017.” The timestamp below marks the recommendation in the testimonial. The lecture is a separate source for further viewing.",
+      "resources": [
+        {
+          "title": "Referenced lecture · Nourish Vermont, June 3, 2017",
+          "url": "https://www.youtube.com/watch?v=oWwUXEAx_sQ",
+          "referenceId": "9859ecea1db172b1",
+          "role": "Referenced lecture"
+        }
+      ],
+      "connections": [],
+      "group": "Referenced work",
+      "moments": [
+        {
+          "videoId": "q7GCQuufzxg",
+          "start": 37.739,
+          "end": 45.36,
+          "note": "P. Escott names the Vermont 2017 talk and recommends watching it.",
+          "id": "guest-vermont"
+        }
+      ]
+    },
+    {
+      "id": "photoelectric-effect",
+      "title": "Photoelectric effect",
+      "definition": "Light of sufficiently high frequency can eject electrons from a material. Frequency helps determine the energy available to each emitted electron. Kruse names this effect in a list alongside magnetism and water chemistry. The physics reference explains the term itself.",
+      "resources": [
+        {
+          "title": "Background · OpenStax, Photoelectric Effect",
+          "url": "https://openstax.org/books/university-physics-volume-3/pages/6-2-photoelectric-effect",
+          "referenceId": "01609331f0b85f4e",
+          "role": "Background"
+        }
+      ],
+      "connections": [],
+      "group": "Concept",
+      "moments": [
+        {
+          "videoId": "ucebefPfnNw",
+          "start": 242.12,
+          "end": 258.949,
+          "note": "Kruse names the essay, then lists magnetism, the photoelectric effect, and water chemistry.",
+          "id": "physics-getting-started"
+        },
+        {
+          "videoId": "XAES7WtI-s0",
+          "start": 238.25,
+          "end": 253.4,
+          "note": "Kruse names the essay, then lists magnetism, the photoelectric effect, and water chemistry.",
+          "id": "physics-welcome"
+        }
+      ]
+    },
+    {
+      "id": "polarization",
+      "title": "Polarization of light",
+      "definition": "Polarization describes the direction in which the electric field of a light wave oscillates. A polarizing filter selects a direction, and reflection from a surface can partly polarize light. These optical properties give readers a way to test Kruse’s distinction between sunlight and manufactured light. His health interpretation is a separate claim.",
+      "resources": [
+        {
+          "title": "Background · OpenStax, Polarization",
+          "url": "https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization",
+          "referenceId": "171d292ca3409570",
+          "role": "Background"
+        }
+      ],
+      "connections": [
+        {
+          "target": "lamp-spectra",
+          "reason": "Kruse compares light sources using two distinct properties across these interviews. Polarization concerns field direction. A spectrum describes how much light falls at each wavelength.",
+          "passages": [
+            "align-polarization",
+            "maher-lamps"
+          ]
+        }
+      ],
+      "group": "Concept",
+      "moments": [
+        {
+          "videoId": "qa3FaUXZFSc",
+          "start": 166.56,
+          "end": 187.159,
+          "note": "Kruse makes a categorical distinction between sunlight and artificial light based on polarization and draws a health inference. The optics reference explains how polarization can change as light travels.",
+          "id": "align-polarization"
+        }
+      ]
+    },
+    {
+      "id": "flexner-report",
+      "title": "The Flexner Report",
+      "definition": "Abraham Flexner surveyed medical education in the United States and Canada for the Carnegie Foundation for the Advancement of Teaching. Its 1910 report describes admissions, laboratories, hospitals and individual medical schools. The original is available here to compare Flexner’s documented recommendations with Kruse’s account of their motives.",
+      "resources": [
+        {
+          "title": "Named in video · Abraham Flexner, Medical Education in the United States and Canada (1910)",
+          "url": "https://archive.carnegiefoundation.org/publications/pdfs/elibrary/Carnegie_Flexner_Report.pdf",
+          "referenceId": "1918b5edaa683765",
+          "role": "Named in video"
+        }
+      ],
+      "connections": [],
+      "group": "Referenced work",
+      "moments": [
+        {
+          "videoId": "rcX4zLNY2J4",
+          "start": 2428.079,
+          "end": 2444.4,
+          "note": "A question about Abraham Flexner’s report opens a discussion of its funding. Kruse names Andrew Carnegie. The report itself identifies the organization that published it.",
+          "id": "return-flexner"
+        }
+      ]
+    },
+    {
+      "id": "sharma-fable",
+      "title": "The Monk Who Sold His Ferrari",
+      "definition": "Robin Sharma’s fable follows a lawyer who reconsiders how he lives. Kruse remembers receiving the book alongside papers about leptin. It supplies a narrative frame for his account of discovering the hormone. The linked edition identifies the author and the book.",
+      "resources": [
+        {
+          "title": "Named in video · Robin Sharma, The Monk Who Sold His Ferrari",
+          "url": "https://books.google.com/books/about/The_Monk_Who_Sold_his_Ferrari.html?id=jeSQNXk4ug8C",
+          "referenceId": "f0d3a52f703b3721",
+          "role": "Named in video"
+        }
+      ],
+      "connections": [
+        {
+          "target": "leptin",
+          "reason": "Kruse recalls the leptin papers and Sharma’s fable in two consecutive parts of the same story.",
+          "passages": [
+            "jones-leptin",
+            "jones-sharma"
+          ]
+        }
+      ],
+      "group": "Referenced work",
+      "moments": [
+        {
+          "videoId": "oK9_j6fa2P4",
+          "start": 546.68,
+          "end": 575.12,
+          "note": "Kruse identifies Robin Sharma’s The Monk Who Sold His Ferrari, calls it a fable and explains that he was asked to read it before the scientific papers. Compare his account on Danny Jones.",
+          "id": "rubin-sharma"
+        },
+        {
+          "videoId": "SiBFtwbyv44",
+          "start": 185.36,
+          "end": 207,
+          "note": "Kruse names Robin Sharma’s fable, remembers receiving it with research papers, and explains why he read the story first.",
+          "id": "jones-sharma"
+        }
+      ]
+    },
+    {
+      "id": "quilt",
+      "title": "The Quilt",
+      "definition": "Kruse calls this document an anchor for navigating his writing. Its numbered topics supply an order in which he suggests readers approach his material. It is a useful starting point when a blog post assumes knowledge of an earlier one.",
+      "resources": [
+        {
+          "title": "Named in video · The Quilt",
+          "url": "https://jackkruse.com/quilt/",
+          "referenceId": "a46d880cedca846f",
+          "role": "Named in video"
+        },
+        {
+          "title": "Author’s guide · Getting Started",
+          "url": "https://jackkruse.com/getting-started/",
+          "referenceId": "0c3f98cb403505d2",
+          "role": "Author’s guide"
+        }
+      ],
+      "connections": [
+        {
+          "target": "learning-routes",
+          "reason": "Kruse presents the Quilt as a guide to the order of his topics.",
+          "passages": [
+            "quilt-welcome"
+          ]
+        }
+      ],
+      "group": "Referenced work",
+      "moments": [
+        {
+          "videoId": "ucebefPfnNw",
+          "start": 104.38,
+          "end": 116.96,
+          "note": "Kruse names the Quilt and describes its sequence of topics.",
+          "id": "quilt-getting-started"
+        },
+        {
+          "videoId": "XAES7WtI-s0",
+          "start": 99.29,
+          "end": 111.9,
+          "note": "Kruse names the Quilt and describes its sequence of topics.",
+          "id": "quilt-welcome"
+        }
+      ]
+    },
+    {
+      "id": "industry-documents",
+      "title": "Tracing industry public relations",
+      "definition": "The UCSF Industry Documents Library preserves internal company records, including material made public in tobacco litigation. Company correspondence, advertisements and campaign plans can date a specific practice. Means argues that public-relations strategies moved between industries. The archive offers a way to investigate examples of that claim.",
+      "resources": [
+        {
+          "title": "Background · UCSF Industry Documents Library, tobacco collection",
+          "url": "https://www.industrydocuments.ucsf.edu/tobacco/about/overview/",
+          "referenceId": "b45ccd206caff25d",
+          "role": "Background"
+        }
+      ],
+      "connections": [
+        {
+          "target": "lobbying",
+          "reason": "Means compares clients in different industries and later describes his own career in lobbying and public affairs. The two passages distinguish the historical analogy from his personal account.",
+          "passages": [
+            "debate-public-relations",
+            "debate-lobbying"
+          ]
+        }
+      ],
+      "group": "Concept",
+      "moments": [
+        {
+          "videoId": "gXjj2EoElFg",
+          "start": 2109.04,
+          "end": 2132.92,
+          "note": "Means compares public-relations work for cigarette companies with later work for food and other industries. His historical interpretation can be examined against specific company records.",
+          "id": "debate-public-relations"
+        }
+      ]
+    },
+    {
+      "id": "patriot-act",
+      "title": "USA PATRIOT Act of 2001",
+      "definition": "The USA PATRIOT Act became Public Law 107-56 on October 26, 2001. The Danny Jones and Aaron Alexander conversations invoke it in different historical arguments. The official record identifies what Congress enacted and when. Claims about earlier drafts or the relocation of research require separate documentary evidence.",
+      "resources": [
+        {
+          "title": "Named in video · U.S. Government Publishing Office, Public Law 107-56",
+          "url": "https://www.govinfo.gov/app/details/PLAW-107publ56",
+          "referenceId": "1e175b846562b5cc",
+          "role": "Named in video"
+        }
+      ],
+      "connections": [],
+      "group": "Referenced work",
+      "moments": [
+        {
+          "videoId": "qa3FaUXZFSc",
+          "start": 523.599,
+          "end": 541.279,
+          "note": "The USA PATRIOT Act is mentioned as part of a claim about research moving abroad. No section of the law or contemporaneous record is cited in this passage.",
+          "id": "align-patriot-act"
+        },
+        {
+          "videoId": "SiBFtwbyv44",
+          "start": 8458.04,
+          "end": 8472,
+          "note": "The conversation names the USA PATRIOT Act and claims that versions circulated before 2001. The linked public law documents its enactment date. Establishing the history of any earlier draft would require a dated record of that draft.",
+          "id": "jones-patriot-act"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "brain-gut-11",
+      "target": "melatonin",
+      "reason": "Kruse invokes melatonin while recommending this essay on artificial light.",
+      "passages": [
+        "light-welcome"
+      ]
+    },
+    {
+      "source": "circadian-rhythms",
+      "target": "thermogenesis",
+      "reason": "Kruse describes Cold Thermogenesis 7 as a guide to a 24-hour day.",
+      "passages": [
+        "clock-welcome"
+      ]
+    },
+    {
+      "source": "energy-epigenetics",
+      "target": "photoelectric-effect",
+      "reason": "Kruse explicitly names this effect when introducing the essay.",
+      "passages": [
+        "physics-welcome"
+      ]
+    },
+    {
+      "source": "industry-documents",
+      "target": "lobbying",
+      "reason": "Means compares clients in different industries and later describes his own career in lobbying and public affairs. The two passages distinguish the historical analogy from his personal account.",
+      "passages": [
+        "debate-public-relations",
+        "debate-lobbying"
+      ]
+    },
+    {
+      "source": "lamp-spectra",
+      "target": "melatonin",
+      "reason": "In the Maher interview, Kruse moves from the spectrum of household lamps to his choice of evening light and an argument about melatonin.",
+      "passages": [
+        "maher-lamps",
+        "maher-evening"
+      ]
+    },
+    {
+      "source": "learning-routes",
+      "target": "vermont-2017",
+      "reason": "The guest names this lecture as a useful way into the material.",
+      "passages": [
+        "guest-vermont"
+      ]
+    },
+    {
+      "source": "learning-routes",
+      "target": "leptin",
+      "reason": "The leptin essay is Kruse’s first recommendation in his spoken reading list.",
+      "passages": [
+        "leptin-welcome"
+      ]
+    },
+    {
+      "source": "learning-routes",
+      "target": "energy-epigenetics",
+      "reason": "Energy and Epigenetics 4 is the fifth recommendation in that list.",
+      "passages": [
+        "physics-welcome"
+      ]
+    },
+    {
+      "source": "leptin",
+      "target": "circadian-rhythms",
+      "reason": "Kruse links the timing of meals to circadian biology in his leptin reading recommendation.",
+      "passages": [
+        "leptin-welcome"
+      ]
+    },
+    {
+      "source": "melatonin",
+      "target": "circadian-rhythms",
+      "reason": "Editorial connection: the nightly rise of melatonin provides a marker of circadian timing. See the light study in the melatonin entry.",
+      "passages": [
+        "light-welcome",
+        "leptin-welcome"
+      ]
+    },
+    {
+      "source": "polarization",
+      "target": "lamp-spectra",
+      "reason": "Kruse compares light sources using two distinct properties across these interviews. Polarization concerns field direction. A spectrum describes how much light falls at each wavelength.",
+      "passages": [
+        "align-polarization",
+        "maher-lamps"
+      ]
+    },
+    {
+      "source": "quilt",
+      "target": "learning-routes",
+      "reason": "Kruse presents the Quilt as a guide to the order of his topics.",
+      "passages": [
+        "quilt-welcome"
+      ]
+    },
+    {
+      "source": "sharma-fable",
+      "target": "leptin",
+      "reason": "Kruse recalls the leptin papers and Sharma’s fable in two consecutive parts of the same story.",
+      "passages": [
+        "jones-leptin",
+        "jones-sharma"
+      ]
+    },
+    {
+      "source": "thermogenesis",
+      "target": "hall-effect",
+      "reason": "Kruse proposes the Hall effect as an explanation during his discussion of cold exposure.",
+      "passages": [
+        "hall-welcome"
+      ]
+    },
+    {
+      "source": "thermogenesis",
+      "target": "leptin",
+      "reason": "In the conversation with Rubin and Huberman, Kruse introduces the leptin pathway immediately before naming his Cold Thermogenesis 7 essay.",
+      "passages": [
+        "rubin-ct7"
+      ]
+    }
+  ]
+}

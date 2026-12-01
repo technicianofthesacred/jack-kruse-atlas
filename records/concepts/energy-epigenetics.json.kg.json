@@ -1,0 +1,23 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "energy-epigenetics.json",
+  "title": "Energy and Epigenetics 4",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:concepts/energy-epigenetics",
+    "type": "research",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "related": [
+        "kruse:concepts/photoelectric-effect"
+      ],
+      "depends_on": [
+        "kruse:references/134fb9987f01dc5d"
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "circadian-rhythms.json",
+  "title": "Circadian rhythms",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:concepts/circadian-rhythms",
+    "type": "research",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "related": [
+        "kruse:concepts/thermogenesis"
+      ],
+      "depends_on": [
+        "kruse:references/aa4a02dcc0897de2",
+        "kruse:references/a40990d63dafb87e"
+      ]
+    }
+  }
+}

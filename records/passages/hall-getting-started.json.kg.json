@@ -1,0 +1,24 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "hall-getting-started.json",
+  "title": "A physical mechanism invoked in the talk",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:passages/hall-getting-started",
+    "type": "evidence",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "belongs_to": [
+        "kruse:videos/75636562656650666e4e77"
+      ],
+      "evidences": [
+        "kruse:concepts/thermogenesis",
+        "kruse:concepts/hall-effect"
+      ]
+    }
+  }
+}

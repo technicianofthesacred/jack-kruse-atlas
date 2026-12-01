@@ -1,0 +1,16 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "a40990d63dafb87e.json",
+  "title": "Cold Thermogenesis 7",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:references/a40990d63dafb87e",
+    "type": "source",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {}
+  }
+}

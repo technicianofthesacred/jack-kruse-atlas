@@ -1,0 +1,24 @@
+{
+  "id": "industry-documents",
+  "title": "Tracing industry public relations",
+  "definition": "The UCSF Industry Documents Library preserves internal company records, including material made public in tobacco litigation. Company correspondence, advertisements and campaign plans can date a specific practice. Means argues that public-relations strategies moved between industries. The archive offers a way to investigate examples of that claim.",
+  "resources": [
+    {
+      "title": "Background · UCSF Industry Documents Library, tobacco collection",
+      "url": "https://www.industrydocuments.ucsf.edu/tobacco/about/overview/",
+      "referenceId": "b45ccd206caff25d",
+      "role": "Background"
+    }
+  ],
+  "connections": [
+    {
+      "target": "lobbying",
+      "reason": "Means compares clients in different industries and later describes his own career in lobbying and public affairs. The two passages distinguish the historical analogy from his personal account.",
+      "passages": [
+        "debate-public-relations",
+        "debate-lobbying"
+      ]
+    }
+  ],
+  "group": "Concept"
+}

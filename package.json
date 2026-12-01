@@ -1,0 +1,9 @@
+{
+  "name": "jack-kruse-video-atlas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22.18 <23 || >=24.13.1 <25"},
+  "scripts": {"build": "node scripts/build.mjs", "start": "python3 -m http.server 4190 --bind 127.0.0.1 --directory site"},
+  "dependencies": {"@mnstry/atelier": "0.4.0"}
+}

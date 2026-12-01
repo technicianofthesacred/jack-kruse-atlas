@@ -1,0 +1,24 @@
+{
+  "id": "lamp-spectra",
+  "title": "Lamp spectra and household lighting",
+  "definition": "A lamp’s spectral power distribution shows how much light it emits at each wavelength. Two sources that look white can have different distributions. The U.S. Department of Energy plots examples from incandescent and LED technologies. In these conversations Kruse discusses color, perceived effects and the trade-offs he sees in changing bulbs.",
+  "resources": [
+    {
+      "title": "Background · U.S. Department of Energy, LED Color Characteristics",
+      "url": "https://www1.eere.energy.gov/buildings/publications/pdfs/ssl/led-color-characteristics-factsheet.pdf",
+      "referenceId": "b4df25fe74d146fd",
+      "role": "Background"
+    }
+  ],
+  "connections": [
+    {
+      "target": "melatonin",
+      "reason": "In the Maher interview, Kruse moves from the spectrum of household lamps to his choice of evening light and an argument about melatonin.",
+      "passages": [
+        "maher-lamps",
+        "maher-evening"
+      ]
+    }
+  ],
+  "group": "Concept"
+}

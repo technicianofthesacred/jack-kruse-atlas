@@ -1,0 +1,16 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "8f01ef2907aedee4.json",
+  "title": "Podcasts featuring Dr. Jack Kruse",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:references/8f01ef2907aedee4",
+    "type": "source",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {}
+  }
+}

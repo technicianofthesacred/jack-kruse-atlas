@@ -1,0 +1,23 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "align-shielding.json",
+  "title": "Faraday cages and shielding products",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:passages/align-shielding",
+    "type": "evidence",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "belongs_to": [
+        "kruse:videos/716133466155585a465363"
+      ],
+      "evidences": [
+        "kruse:concepts/rf-shielding"
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "1e175b846562b5cc.json",
+  "title": "U.S. Government Publishing Office, Public Law 107-56",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:references/1e175b846562b5cc",
+    "type": "source",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {}
+  }
+}

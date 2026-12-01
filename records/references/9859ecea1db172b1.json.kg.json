@@ -1,0 +1,16 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "9859ecea1db172b1.json",
+  "title": "Nourish Vermont, June 3, 2017",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:references/9859ecea1db172b1",
+    "type": "source",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {}
+  }
+}

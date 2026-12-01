@@ -1,0 +1,23 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "debate-public-relations.json",
+  "title": "Comparing public-relations strategies across industries",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:passages/debate-public-relations",
+    "type": "evidence",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "belongs_to": [
+        "kruse:videos/67586a6a32456f456c4667"
+      ],
+      "evidences": [
+        "kruse:concepts/industry-documents"
+      ]
+    }
+  }
+}

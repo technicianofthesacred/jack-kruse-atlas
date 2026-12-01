@@ -1,0 +1,24 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "light-getting-started.json",
+  "title": "The light essay and melatonin",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:passages/light-getting-started",
+    "type": "evidence",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "belongs_to": [
+        "kruse:videos/75636562656650666e4e77"
+      ],
+      "evidences": [
+        "kruse:concepts/brain-gut-11",
+        "kruse:concepts/melatonin"
+      ]
+    }
+  }
+}

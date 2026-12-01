@@ -1,0 +1,24 @@
+{
+  "id": "polarization",
+  "title": "Polarization of light",
+  "definition": "Polarization describes the direction in which the electric field of a light wave oscillates. A polarizing filter selects a direction, and reflection from a surface can partly polarize light. These optical properties give readers a way to test Kruse’s distinction between sunlight and manufactured light. His health interpretation is a separate claim.",
+  "resources": [
+    {
+      "title": "Background · OpenStax, Polarization",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization",
+      "referenceId": "171d292ca3409570",
+      "role": "Background"
+    }
+  ],
+  "connections": [
+    {
+      "target": "lamp-spectra",
+      "reason": "Kruse compares light sources using two distinct properties across these interviews. Polarization concerns field direction. A spectrum describes how much light falls at each wavelength.",
+      "passages": [
+        "align-polarization",
+        "maher-lamps"
+      ]
+    }
+  ],
+  "group": "Concept"
+}

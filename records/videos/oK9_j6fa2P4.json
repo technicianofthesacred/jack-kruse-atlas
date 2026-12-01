@@ -1,0 +1,213 @@
+{
+  "id": "oK9_j6fa2P4",
+  "title": "Dr. Jack Kruse and Andrew Huberman, Ph.D (Part 1)",
+  "channel": "Tetragrammaton with Rick Rubin",
+  "channelId": "UC5Gat6FdyiG5ydUUHqPTAEQ",
+  "channelUrl": "https://www.youtube.com/channel/UC5Gat6FdyiG5ydUUHqPTAEQ",
+  "url": "https://www.youtube.com/watch?v=oK9_j6fa2P4",
+  "duration": 14094,
+  "method": "Editorial study notes timed to local Whisper speech recognition on the YouTube audio (small and base models, estimated boundaries)",
+  "segments": [
+    {
+      "start": 173.92,
+      "end": 185.32,
+      "text": "Kruse names the leptin–melanocortin pathway and then identifies Cold Thermogenesis 7 as one of his essays. This passage documents his connection between the topics."
+    },
+    {
+      "start": 499.76,
+      "end": 510.64,
+      "text": "In his account of receiving a reading list, Kruse identifies leptin biology as the subject of the papers. His account of receiving a fable follows shortly afterward."
+    },
+    {
+      "start": 546.68,
+      "end": 575.12,
+      "text": "Kruse identifies Robin Sharma’s The Monk Who Sold His Ferrari, calls it a fable and explains that he was asked to read it before the scientific papers. Compare his account on Danny Jones."
+    },
+    {
+      "start": 4262.6,
+      "end": 4273.92,
+      "text": "A discussion of academic lineage considers how the mentors who train scientists can shape the questions their students pursue."
+    },
+    {
+      "start": 7440.0,
+      "end": 7469.92,
+      "text": "Kruse describes what he calls the art of medicine and explains how operating, diagnosing and seeing patients shape his thinking."
+    },
+    {
+      "start": 8654.96,
+      "end": 8673.84,
+      "text": "The speakers discuss what computer scientists, engineers and physicists can bring to medical research and why papers can be hard to read across disciplines."
+    },
+    {
+      "start": 12077.44,
+      "end": 12084.84,
+      "text": "One speaker asks how Kruse would compare environments around the world after hearing his interpretation of local lighting conditions."
+    }
+  ],
+  "description": "Rubin hosts Kruse and Huberman for a discussion of light, the eye and mitochondria. This is the first part of the conversation.",
+  "order": 6,
+  "speaker": "Rick Rubin, Dr. Jack Kruse and Dr. Andrew Huberman",
+  "published": "20230428",
+  "transcriptKind": "study-notes",
+  "viewCount": 396953,
+  "interviewRank": 4,
+  "viewsAsOf": "2026-12-01",
+  "chapters": [
+    {
+      "start": 0,
+      "title": "Introduction to light"
+    },
+    {
+      "start": 235,
+      "title": "The orthopedic injury"
+    },
+    {
+      "start": 515,
+      "title": "Books and papers"
+    },
+    {
+      "start": 725,
+      "title": "The Florence epiphany"
+    },
+    {
+      "start": 1000,
+      "title": "Redefining the eye"
+    },
+    {
+      "start": 1233,
+      "title": "Mitochondria and light"
+    },
+    {
+      "start": 1433,
+      "title": "Quantum biology history"
+    },
+    {
+      "start": 1603,
+      "title": "Cells and entropy"
+    },
+    {
+      "start": 1855,
+      "title": "Generating light within"
+    },
+    {
+      "start": 2052,
+      "title": "Atomic organization"
+    },
+    {
+      "start": 2223,
+      "title": "The KT event and mammals"
+    },
+    {
+      "start": 2553,
+      "title": "Evolutionary conveyor belt"
+    },
+    {
+      "start": 2771,
+      "title": "Regeneration and diodes"
+    },
+    {
+      "start": 3156,
+      "title": "Melanin as a semiconductor"
+    },
+    {
+      "start": 3416,
+      "title": "Inconvenient science"
+    },
+    {
+      "start": 3728,
+      "title": "Metastasis and survival"
+    },
+    {
+      "start": 3964,
+      "title": "Controlling the narrative"
+    },
+    {
+      "start": 4203,
+      "title": "Silos in medical science"
+    },
+    {
+      "start": 4581,
+      "title": "Water as a conductor"
+    },
+    {
+      "start": 4919,
+      "title": "Methylene blue therapy"
+    },
+    {
+      "start": 5533,
+      "title": "Methylene blue practicalities"
+    },
+    {
+      "start": 5991,
+      "title": "Regenerating melanin"
+    },
+    {
+      "start": 6337,
+      "title": "Circadian rhythm disruption"
+    },
+    {
+      "start": 6605,
+      "title": "Supplement misuse"
+    },
+    {
+      "start": 7078,
+      "title": "Red light and power"
+    },
+    {
+      "start": 7431,
+      "title": "Consilience of ideas"
+    },
+    {
+      "start": 7838,
+      "title": "Inconvenient papers"
+    },
+    {
+      "start": 8200,
+      "title": "Information transfer"
+    },
+    {
+      "start": 8632,
+      "title": "Siloed education"
+    },
+    {
+      "start": 8900,
+      "title": "Iodine and thyroid"
+    },
+    {
+      "start": 9231,
+      "title": "Obesity epidemic"
+    },
+    {
+      "start": 9663,
+      "title": "Myopia and dopamine"
+    },
+    {
+      "start": 9976,
+      "title": "Regeneration of memories"
+    },
+    {
+      "start": 10321,
+      "title": "Brain injury and talent"
+    },
+    {
+      "start": 10803,
+      "title": "Entanglement of people"
+    },
+    {
+      "start": 11116,
+      "title": "Quantum coherence"
+    },
+    {
+      "start": 11280,
+      "title": "Regeneration and talent"
+    },
+    {
+      "start": 11556,
+      "title": "The importance of faces"
+    },
+    {
+      "start": 11996,
+      "title": "Final thoughts"
+    }
+  ]
+}

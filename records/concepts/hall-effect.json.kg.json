@@ -1,0 +1,20 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "hall-effect.json",
+  "title": "Hall effect",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:concepts/hall-effect",
+    "type": "research",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "depends_on": [
+        "kruse:references/89ff043ed89841ab"
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "0c3f98cb403505d2.json",
+  "title": "Getting Started",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:references/0c3f98cb403505d2",
+    "type": "source",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {}
+  }
+}

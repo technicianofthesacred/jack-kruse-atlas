@@ -1,0 +1,20 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "vermont-2017.json",
+  "title": "Nourish Vermont 2017",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:concepts/vermont-2017",
+    "type": "research",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "depends_on": [
+        "kruse:references/9859ecea1db172b1"
+      ]
+    }
+  }
+}

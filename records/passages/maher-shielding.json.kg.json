@@ -1,0 +1,23 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "maher-shielding.json",
+  "title": "A Faraday enclosure and radio signals",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:passages/maher-shielding",
+    "type": "evidence",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "belongs_to": [
+        "kruse:videos/6c754d4863475441684138"
+      ],
+      "evidences": [
+        "kruse:concepts/rf-shielding"
+      ]
+    }
+  }
+}

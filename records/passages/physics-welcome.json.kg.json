@@ -1,0 +1,25 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "physics-welcome.json",
+  "title": "Three terms in a reading recommendation",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:passages/physics-welcome",
+    "type": "evidence",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "belongs_to": [
+        "kruse:videos/58414553375774492d7330"
+      ],
+      "evidences": [
+        "kruse:concepts/energy-epigenetics",
+        "kruse:concepts/photoelectric-effect",
+        "kruse:concepts/learning-routes"
+      ]
+    }
+  }
+}

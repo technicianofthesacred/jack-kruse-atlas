@@ -1,0 +1,16 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "gXjj2EoElFg.json",
+  "title": "Brain Surgeon vs Pharma Lobbyist: What's REALLY Making You Sick | Jack Kruse vs Calley Means",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:videos/67586a6a32456f456c4667",
+    "type": "source",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {}
+  }
+}

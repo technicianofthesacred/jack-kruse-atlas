@@ -1,0 +1,23 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "rubin-leptin.json",
+  "title": "Identifying the subject of the papers",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:passages/rubin-leptin",
+    "type": "evidence",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "belongs_to": [
+        "kruse:videos/6f4b395f6a366661325034"
+      ],
+      "evidences": [
+        "kruse:concepts/leptin"
+      ]
+    }
+  }
+}

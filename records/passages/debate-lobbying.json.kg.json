@@ -1,0 +1,23 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "debate-lobbying.json",
+  "title": "Means describes his public-affairs work",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:passages/debate-lobbying",
+    "type": "evidence",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "belongs_to": [
+        "kruse:videos/67586a6a32456f456c4667"
+      ],
+      "evidences": [
+        "kruse:concepts/lobbying"
+      ]
+    }
+  }
+}

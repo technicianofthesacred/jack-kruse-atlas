@@ -1,0 +1,23 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "polarization.json",
+  "title": "Polarization of light",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:concepts/polarization",
+    "type": "research",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "depends_on": [
+        "kruse:references/171d292ca3409570"
+      ],
+      "related": [
+        "kruse:concepts/lamp-spectra"
+      ]
+    }
+  }
+}

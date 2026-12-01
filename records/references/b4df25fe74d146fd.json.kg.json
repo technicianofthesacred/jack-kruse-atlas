@@ -1,0 +1,16 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "b4df25fe74d146fd.json",
+  "title": "U.S. Department of Energy, LED Color Characteristics",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:references/b4df25fe74d146fd",
+    "type": "source",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {}
+  }
+}

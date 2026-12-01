@@ -1,0 +1,15 @@
+{
+  "id": "rf-shielding",
+  "title": "Faraday cages and radio shielding",
+  "definition": "A conductive enclosure can attenuate an electromagnetic field. How much gets through depends on the enclosure, the frequency and the measurement setup. The two interviews discuss shielding in everyday settings. The NIST measurement paper provides an engineering benchmark for the term. Its measurements concern enclosures, while the speakers also express views about health.",
+  "resources": [
+    {
+      "title": "Background · NIST, Measurement of Shielding Effectiveness of Electrically-Small Enclosures",
+      "url": "https://www.nist.gov/publications/measurement-shielding-effectiveness-electrically-small-enclosures",
+      "referenceId": "43828adbc6363125",
+      "role": "Background"
+    }
+  ],
+  "connections": [],
+  "group": "Concept"
+}

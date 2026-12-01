@@ -1,0 +1,16 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "134fb9987f01dc5d.json",
+  "title": "Energy and Epigenetics 4: Light, Water, Magnetism",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:references/134fb9987f01dc5d",
+    "type": "source",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {}
+  }
+}

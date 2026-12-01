@@ -1,0 +1,16 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "171d292ca3409570.json",
+  "title": "OpenStax, Polarization",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:references/171d292ca3409570",
+    "type": "source",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {}
+  }
+}

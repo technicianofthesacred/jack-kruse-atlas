@@ -1,0 +1,29 @@
+{
+  "id": "circadian-rhythms",
+  "title": "Circadian rhythms",
+  "definition": "Many processes in the body follow an approximately 24-hour cycle. Light helps align the internal clock with the outside world. Kruse brings up that clock while explaining why he pays attention to when meals happen.",
+  "resources": [
+    {
+      "title": "Background · NIH primer on circadian rhythms",
+      "url": "https://www.nigms.nih.gov/education/fact-sheets/Pages/circadian-rhythms",
+      "referenceId": "aa4a02dcc0897de2",
+      "role": "Background"
+    },
+    {
+      "title": "Named in video · Cold Thermogenesis 7",
+      "url": "https://jackkruse.com/cold-thermogenesis-7/",
+      "referenceId": "a40990d63dafb87e",
+      "role": "Named in video"
+    }
+  ],
+  "connections": [
+    {
+      "target": "thermogenesis",
+      "reason": "Kruse describes Cold Thermogenesis 7 as a guide to a 24-hour day.",
+      "passages": [
+        "clock-welcome"
+      ]
+    }
+  ],
+  "group": "Concept"
+}

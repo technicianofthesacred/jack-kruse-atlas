@@ -1,0 +1,23 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "maher-evening.json",
+  "title": "Evening lighting and melatonin",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:passages/maher-evening",
+    "type": "evidence",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "belongs_to": [
+        "kruse:videos/6c754d4863475441684138"
+      ],
+      "evidences": [
+        "kruse:concepts/melatonin"
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "industry-documents.json",
+  "title": "Tracing industry public relations",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:concepts/industry-documents",
+    "type": "research",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "depends_on": [
+        "kruse:references/b45ccd206caff25d"
+      ],
+      "related": [
+        "kruse:concepts/lobbying"
+      ]
+    }
+  }
+}

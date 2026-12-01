@@ -1,0 +1,16 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "43828adbc6363125.json",
+  "title": "NIST, Measurement of Shielding Effectiveness of Electrically-Small Enclosures",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:references/43828adbc6363125",
+    "type": "source",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {}
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "brain-gut-11.json",
+  "title": "Brain Gut 11",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:concepts/brain-gut-11",
+    "type": "research",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "related": [
+        "kruse:concepts/melatonin"
+      ],
+      "depends_on": [
+        "kruse:references/809318be601f7495"
+      ]
+    }
+  }
+}

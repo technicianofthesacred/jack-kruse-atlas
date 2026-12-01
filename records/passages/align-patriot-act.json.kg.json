@@ -1,0 +1,23 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "align-patriot-act.json",
+  "title": "A reference to the law in a historical claim",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:passages/align-patriot-act",
+    "type": "evidence",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "belongs_to": [
+        "kruse:videos/716133466155585a465363"
+      ],
+      "evidences": [
+        "kruse:concepts/patriot-act"
+      ]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "flexner-report.json",
+  "title": "The Flexner Report",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:concepts/flexner-report",
+    "type": "research",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "depends_on": [
+        "kruse:references/1918b5edaa683765"
+      ]
+    }
+  }
+}

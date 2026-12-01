@@ -1,0 +1,16 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "ucebefPfnNw.json",
+  "title": "JackKruse.com Getting Started",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:videos/75636562656650666e4e77",
+    "type": "source",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {}
+  }
+}

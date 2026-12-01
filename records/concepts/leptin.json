@@ -1,0 +1,29 @@
+{
+  "id": "leptin",
+  "title": "Leptin",
+  "definition": "Leptin is a hormone made largely by fat tissue. It signals information about stored energy to the brain. Kruse uses the name in the title of his own essay about meal timing. The original gene-discovery paper helps explain the hormone; Kruse’s essay explains his interpretation.",
+  "resources": [
+    {
+      "title": "Named in video · My Leptin Prescription",
+      "url": "https://jackkruse.com/my-leptin-prescription/",
+      "referenceId": "ce7fc33bdf38863f",
+      "role": "Named in video"
+    },
+    {
+      "title": "Background · Zhang et al., discovery of the ob gene (1994)",
+      "url": "https://www.nature.com/articles/372425a0",
+      "referenceId": "433e6d3157159351",
+      "role": "Background"
+    }
+  ],
+  "connections": [
+    {
+      "target": "circadian-rhythms",
+      "reason": "Kruse links the timing of meals to circadian biology in his leptin reading recommendation.",
+      "passages": [
+        "leptin-welcome"
+      ]
+    }
+  ],
+  "group": "Concept"
+}

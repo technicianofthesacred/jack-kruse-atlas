@@ -1,0 +1,23 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "sharma-fable.json",
+  "title": "The Monk Who Sold His Ferrari",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:concepts/sharma-fable",
+    "type": "research",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "depends_on": [
+        "kruse:references/f0d3a52f703b3721"
+      ],
+      "related": [
+        "kruse:concepts/leptin"
+      ]
+    }
+  }
+}

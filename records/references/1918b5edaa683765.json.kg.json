@@ -1,0 +1,16 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "1918b5edaa683765.json",
+  "title": "Abraham Flexner, Medical Education in the United States and Canada (1910)",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:references/1918b5edaa683765",
+    "type": "source",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {}
+  }
+}

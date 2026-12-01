@@ -1,0 +1,16 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "luMHcGTAhA8.json",
+  "title": "Exiled Neurosurgeon: Health is about Light NOT Food | Dr Jack Kruse",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:videos/6c754d4863475441684138",
+    "type": "source",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {}
+  }
+}

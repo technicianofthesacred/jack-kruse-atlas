@@ -1,0 +1,16 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "rcX4zLNY2J4.json",
+  "title": "\"They Don't Want This Information Public\" Dr. Jack Kruse Unloads",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:videos/726358347a4c4e59324a34",
+    "type": "source",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {}
+  }
+}

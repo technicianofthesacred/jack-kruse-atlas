@@ -1,0 +1,1126 @@
+{
+  "schema": "mnstry.atelier-knowledge-graph@v1",
+  "compiler": "@mnstry/atelier@0.4.0",
+  "nodes": [
+    {
+      "id": "kruse:concepts/brain-gut-11",
+      "title": "Brain Gut 11",
+      "type": "research",
+      "file": "records/concepts/brain-gut-11.json"
+    },
+    {
+      "id": "kruse:concepts/circadian-rhythms",
+      "title": "Circadian rhythms",
+      "type": "research",
+      "file": "records/concepts/circadian-rhythms.json"
+    },
+    {
+      "id": "kruse:concepts/energy-epigenetics",
+      "title": "Energy and Epigenetics 4",
+      "type": "research",
+      "file": "records/concepts/energy-epigenetics.json"
+    },
+    {
+      "id": "kruse:concepts/flexner-report",
+      "title": "The Flexner Report",
+      "type": "research",
+      "file": "records/concepts/flexner-report.json"
+    },
+    {
+      "id": "kruse:concepts/hall-effect",
+      "title": "Hall effect",
+      "type": "research",
+      "file": "records/concepts/hall-effect.json"
+    },
+    {
+      "id": "kruse:concepts/industry-documents",
+      "title": "Tracing industry public relations",
+      "type": "research",
+      "file": "records/concepts/industry-documents.json"
+    },
+    {
+      "id": "kruse:concepts/lamp-spectra",
+      "title": "Lamp spectra and household lighting",
+      "type": "research",
+      "file": "records/concepts/lamp-spectra.json"
+    },
+    {
+      "id": "kruse:concepts/learning-routes",
+      "title": "Finding your way through the talks",
+      "type": "research",
+      "file": "records/concepts/learning-routes.json"
+    },
+    {
+      "id": "kruse:concepts/leptin",
+      "title": "Leptin",
+      "type": "research",
+      "file": "records/concepts/leptin.json"
+    },
+    {
+      "id": "kruse:concepts/lobbying",
+      "title": "Lobbying and public affairs",
+      "type": "research",
+      "file": "records/concepts/lobbying.json"
+    },
+    {
+      "id": "kruse:concepts/melatonin",
+      "title": "Melatonin and evening light",
+      "type": "research",
+      "file": "records/concepts/melatonin.json"
+    },
+    {
+      "id": "kruse:concepts/patriot-act",
+      "title": "USA PATRIOT Act of 2001",
+      "type": "research",
+      "file": "records/concepts/patriot-act.json"
+    },
+    {
+      "id": "kruse:concepts/photoelectric-effect",
+      "title": "Photoelectric effect",
+      "type": "research",
+      "file": "records/concepts/photoelectric-effect.json"
+    },
+    {
+      "id": "kruse:concepts/polarization",
+      "title": "Polarization of light",
+      "type": "research",
+      "file": "records/concepts/polarization.json"
+    },
+    {
+      "id": "kruse:concepts/quilt",
+      "title": "The Quilt",
+      "type": "research",
+      "file": "records/concepts/quilt.json"
+    },
+    {
+      "id": "kruse:concepts/rf-shielding",
+      "title": "Faraday cages and radio shielding",
+      "type": "research",
+      "file": "records/concepts/rf-shielding.json"
+    },
+    {
+      "id": "kruse:concepts/sharma-fable",
+      "title": "The Monk Who Sold His Ferrari",
+      "type": "research",
+      "file": "records/concepts/sharma-fable.json"
+    },
+    {
+      "id": "kruse:concepts/thermogenesis",
+      "title": "Cold thermogenesis",
+      "type": "research",
+      "file": "records/concepts/thermogenesis.json"
+    },
+    {
+      "id": "kruse:concepts/vermont-2017",
+      "title": "Nourish Vermont 2017",
+      "type": "research",
+      "file": "records/concepts/vermont-2017.json"
+    },
+    {
+      "id": "kruse:passages/align-lamps",
+      "title": "LED lighting and the energy-bill argument",
+      "type": "evidence",
+      "file": "records/passages/align-lamps.json"
+    },
+    {
+      "id": "kruse:passages/align-patriot-act",
+      "title": "A reference to the law in a historical claim",
+      "type": "evidence",
+      "file": "records/passages/align-patriot-act.json"
+    },
+    {
+      "id": "kruse:passages/align-polarization",
+      "title": "A claim about polarization",
+      "type": "evidence",
+      "file": "records/passages/align-polarization.json"
+    },
+    {
+      "id": "kruse:passages/align-shielding",
+      "title": "Faraday cages and shielding products",
+      "type": "evidence",
+      "file": "records/passages/align-shielding.json"
+    },
+    {
+      "id": "kruse:passages/clock-getting-started",
+      "title": "Cold Thermogenesis 7 and the 24-hour day",
+      "type": "evidence",
+      "file": "records/passages/clock-getting-started.json"
+    },
+    {
+      "id": "kruse:passages/clock-welcome",
+      "title": "Cold Thermogenesis 7 and the 24-hour day",
+      "type": "evidence",
+      "file": "records/passages/clock-welcome.json"
+    },
+    {
+      "id": "kruse:passages/cold-getting-started",
+      "title": "The cold-exposure essay",
+      "type": "evidence",
+      "file": "records/passages/cold-getting-started.json"
+    },
+    {
+      "id": "kruse:passages/cold-welcome",
+      "title": "The cold-exposure essay",
+      "type": "evidence",
+      "file": "records/passages/cold-welcome.json"
+    },
+    {
+      "id": "kruse:passages/debate-lobbying",
+      "title": "Means describes his public-affairs work",
+      "type": "evidence",
+      "file": "records/passages/debate-lobbying.json"
+    },
+    {
+      "id": "kruse:passages/debate-public-relations",
+      "title": "Comparing public-relations strategies across industries",
+      "type": "evidence",
+      "file": "records/passages/debate-public-relations.json"
+    },
+    {
+      "id": "kruse:passages/guest-formats",
+      "title": "Podcasts and videos as an entry point",
+      "type": "evidence",
+      "file": "records/passages/guest-formats.json"
+    },
+    {
+      "id": "kruse:passages/guest-vermont",
+      "title": "A guest recommends a particular lecture",
+      "type": "evidence",
+      "file": "records/passages/guest-vermont.json"
+    },
+    {
+      "id": "kruse:passages/hall-getting-started",
+      "title": "A physical mechanism invoked in the talk",
+      "type": "evidence",
+      "file": "records/passages/hall-getting-started.json"
+    },
+    {
+      "id": "kruse:passages/hall-welcome",
+      "title": "A physical mechanism invoked in the talk",
+      "type": "evidence",
+      "file": "records/passages/hall-welcome.json"
+    },
+    {
+      "id": "kruse:passages/jones-leptin",
+      "title": "When Kruse first encountered leptin",
+      "type": "evidence",
+      "file": "records/passages/jones-leptin.json"
+    },
+    {
+      "id": "kruse:passages/jones-patriot-act",
+      "title": "A claim about legislative timing",
+      "type": "evidence",
+      "file": "records/passages/jones-patriot-act.json"
+    },
+    {
+      "id": "kruse:passages/jones-sharma",
+      "title": "A fable on the reading list",
+      "type": "evidence",
+      "file": "records/passages/jones-sharma.json"
+    },
+    {
+      "id": "kruse:passages/leptin-getting-started",
+      "title": "Meal timing and the body clock",
+      "type": "evidence",
+      "file": "records/passages/leptin-getting-started.json"
+    },
+    {
+      "id": "kruse:passages/leptin-welcome",
+      "title": "Meal timing and the body clock",
+      "type": "evidence",
+      "file": "records/passages/leptin-welcome.json"
+    },
+    {
+      "id": "kruse:passages/light-getting-started",
+      "title": "The light essay and melatonin",
+      "type": "evidence",
+      "file": "records/passages/light-getting-started.json"
+    },
+    {
+      "id": "kruse:passages/light-welcome",
+      "title": "The light essay and melatonin",
+      "type": "evidence",
+      "file": "records/passages/light-welcome.json"
+    },
+    {
+      "id": "kruse:passages/maher-evening",
+      "title": "Evening lighting and melatonin",
+      "type": "evidence",
+      "file": "records/passages/maher-evening.json"
+    },
+    {
+      "id": "kruse:passages/maher-lamps",
+      "title": "Comparing light sources by spectrum",
+      "type": "evidence",
+      "file": "records/passages/maher-lamps.json"
+    },
+    {
+      "id": "kruse:passages/maher-shielding",
+      "title": "A Faraday enclosure and radio signals",
+      "type": "evidence",
+      "file": "records/passages/maher-shielding.json"
+    },
+    {
+      "id": "kruse:passages/physics-getting-started",
+      "title": "Three terms in a reading recommendation",
+      "type": "evidence",
+      "file": "records/passages/physics-getting-started.json"
+    },
+    {
+      "id": "kruse:passages/physics-welcome",
+      "title": "Three terms in a reading recommendation",
+      "type": "evidence",
+      "file": "records/passages/physics-welcome.json"
+    },
+    {
+      "id": "kruse:passages/quilt-getting-started",
+      "title": "A map of the writing",
+      "type": "evidence",
+      "file": "records/passages/quilt-getting-started.json"
+    },
+    {
+      "id": "kruse:passages/quilt-welcome",
+      "title": "A map of the writing",
+      "type": "evidence",
+      "file": "records/passages/quilt-welcome.json"
+    },
+    {
+      "id": "kruse:passages/return-flexner",
+      "title": "Identifying the Flexner Report",
+      "type": "evidence",
+      "file": "records/passages/return-flexner.json"
+    },
+    {
+      "id": "kruse:passages/return-leptin",
+      "title": "Revisiting the leptin discovery",
+      "type": "evidence",
+      "file": "records/passages/return-leptin.json"
+    },
+    {
+      "id": "kruse:passages/rubin-ct7",
+      "title": "Leptin and the Cold Thermogenesis 7 essay",
+      "type": "evidence",
+      "file": "records/passages/rubin-ct7.json"
+    },
+    {
+      "id": "kruse:passages/rubin-leptin",
+      "title": "Identifying the subject of the papers",
+      "type": "evidence",
+      "file": "records/passages/rubin-leptin.json"
+    },
+    {
+      "id": "kruse:passages/rubin-sharma",
+      "title": "Naming the fable before the research papers",
+      "type": "evidence",
+      "file": "records/passages/rubin-sharma.json"
+    },
+    {
+      "id": "kruse:references/01609331f0b85f4e",
+      "title": "OpenStax, Photoelectric Effect",
+      "type": "source",
+      "file": "records/references/01609331f0b85f4e.json"
+    },
+    {
+      "id": "kruse:references/0c3f98cb403505d2",
+      "title": "Getting Started",
+      "type": "source",
+      "file": "records/references/0c3f98cb403505d2.json"
+    },
+    {
+      "id": "kruse:references/134fb9987f01dc5d",
+      "title": "Energy and Epigenetics 4: Light, Water, Magnetism",
+      "type": "source",
+      "file": "records/references/134fb9987f01dc5d.json"
+    },
+    {
+      "id": "kruse:references/171d292ca3409570",
+      "title": "OpenStax, Polarization",
+      "type": "source",
+      "file": "records/references/171d292ca3409570.json"
+    },
+    {
+      "id": "kruse:references/1918b5edaa683765",
+      "title": "Abraham Flexner, Medical Education in the United States and Canada (1910)",
+      "type": "source",
+      "file": "records/references/1918b5edaa683765.json"
+    },
+    {
+      "id": "kruse:references/1e175b846562b5cc",
+      "title": "U.S. Government Publishing Office, Public Law 107-56",
+      "type": "source",
+      "file": "records/references/1e175b846562b5cc.json"
+    },
+    {
+      "id": "kruse:references/433e6d3157159351",
+      "title": "Zhang et al., discovery of the ob gene (1994)",
+      "type": "source",
+      "file": "records/references/433e6d3157159351.json"
+    },
+    {
+      "id": "kruse:references/43828adbc6363125",
+      "title": "NIST, Measurement of Shielding Effectiveness of Electrically-Small Enclosures",
+      "type": "source",
+      "file": "records/references/43828adbc6363125.json"
+    },
+    {
+      "id": "kruse:references/77dd426b99763144",
+      "title": "U.S. Senate and House, Lobbying Disclosure Act public filings",
+      "type": "source",
+      "file": "records/references/77dd426b99763144.json"
+    },
+    {
+      "id": "kruse:references/783785d542112b0c",
+      "title": "Gooley et al., room light before bedtime (2011)",
+      "type": "source",
+      "file": "records/references/783785d542112b0c.json"
+    },
+    {
+      "id": "kruse:references/809318be601f7495",
+      "title": "Brain Gut 11: Is Technology Our Achilles Heel?",
+      "type": "source",
+      "file": "records/references/809318be601f7495.json"
+    },
+    {
+      "id": "kruse:references/89ff043ed89841ab",
+      "title": "NIST explanation of the Hall effect",
+      "type": "source",
+      "file": "records/references/89ff043ed89841ab.json"
+    },
+    {
+      "id": "kruse:references/8f01ef2907aedee4",
+      "title": "Podcasts featuring Dr. Jack Kruse",
+      "type": "source",
+      "file": "records/references/8f01ef2907aedee4.json"
+    },
+    {
+      "id": "kruse:references/97c5660c42e7a5c3",
+      "title": "Cold-activated brown adipose tissue in healthy men (2009)",
+      "type": "source",
+      "file": "records/references/97c5660c42e7a5c3.json"
+    },
+    {
+      "id": "kruse:references/9859ecea1db172b1",
+      "title": "Nourish Vermont, June 3, 2017",
+      "type": "source",
+      "file": "records/references/9859ecea1db172b1.json"
+    },
+    {
+      "id": "kruse:references/a40990d63dafb87e",
+      "title": "Cold Thermogenesis 7",
+      "type": "source",
+      "file": "records/references/a40990d63dafb87e.json"
+    },
+    {
+      "id": "kruse:references/a46d880cedca846f",
+      "title": "The Quilt",
+      "type": "source",
+      "file": "records/references/a46d880cedca846f.json"
+    },
+    {
+      "id": "kruse:references/aa4a02dcc0897de2",
+      "title": "NIH primer on circadian rhythms",
+      "type": "source",
+      "file": "records/references/aa4a02dcc0897de2.json"
+    },
+    {
+      "id": "kruse:references/b45ccd206caff25d",
+      "title": "UCSF Industry Documents Library, tobacco collection",
+      "type": "source",
+      "file": "records/references/b45ccd206caff25d.json"
+    },
+    {
+      "id": "kruse:references/b4df25fe74d146fd",
+      "title": "U.S. Department of Energy, LED Color Characteristics",
+      "type": "source",
+      "file": "records/references/b4df25fe74d146fd.json"
+    },
+    {
+      "id": "kruse:references/ce7fc33bdf38863f",
+      "title": "My Leptin Prescription",
+      "type": "source",
+      "file": "records/references/ce7fc33bdf38863f.json"
+    },
+    {
+      "id": "kruse:references/f0d3a52f703b3721",
+      "title": "Robin Sharma, The Monk Who Sold His Ferrari",
+      "type": "source",
+      "file": "records/references/f0d3a52f703b3721.json"
+    },
+    {
+      "id": "kruse:videos/67586a6a32456f456c4667",
+      "title": "Brain Surgeon vs Pharma Lobbyist: What's REALLY Making You Sick | Jack Kruse vs Calley Means",
+      "type": "source",
+      "file": "records/videos/gXjj2EoElFg.json"
+    },
+    {
+      "id": "kruse:videos/6c754d4863475441684138",
+      "title": "Exiled Neurosurgeon: Health is about Light NOT Food | Dr Jack Kruse",
+      "type": "source",
+      "file": "records/videos/luMHcGTAhA8.json"
+    },
+    {
+      "id": "kruse:videos/6f4b395f6a366661325034",
+      "title": "Dr. Jack Kruse and Andrew Huberman, Ph.D (Part 1)",
+      "type": "source",
+      "file": "records/videos/oK9_j6fa2P4.json"
+    },
+    {
+      "id": "kruse:videos/71374743517575667a7867",
+      "title": "PEscottTestimonial",
+      "type": "source",
+      "file": "records/videos/q7GCQuufzxg.json"
+    },
+    {
+      "id": "kruse:videos/716133466155585a465363",
+      "title": "The War on Sunlight Is Real (And It’s Not an Accident) | Dr. Jack Kruse",
+      "type": "source",
+      "file": "records/videos/qa3FaUXZFSc.json"
+    },
+    {
+      "id": "kruse:videos/726358347a4c4e59324a34",
+      "title": "\"They Don't Want This Information Public\" Dr. Jack Kruse Unloads",
+      "type": "source",
+      "file": "records/videos/rcX4zLNY2J4.json"
+    },
+    {
+      "id": "kruse:videos/5369424674776279763434",
+      "title": "Exiled Brain Surgeon: DARPA Mind Control, Quantum Biology & Sunlight Medicine | Dr. Jack Kruse",
+      "type": "source",
+      "file": "records/videos/SiBFtwbyv44.json"
+    },
+    {
+      "id": "kruse:videos/75636562656650666e4e77",
+      "title": "JackKruse.com Getting Started",
+      "type": "source",
+      "file": "records/videos/ucebefPfnNw.json"
+    },
+    {
+      "id": "kruse:videos/58414553375774492d7330",
+      "title": "Welcome to JackKruse.com",
+      "type": "source",
+      "file": "records/videos/XAES7WtI-s0.json"
+    }
+  ],
+  "edges": [
+    {
+      "source": "kruse:concepts/brain-gut-11",
+      "type": "related",
+      "target": "kruse:concepts/melatonin"
+    },
+    {
+      "source": "kruse:concepts/brain-gut-11",
+      "type": "depends_on",
+      "target": "kruse:references/809318be601f7495"
+    },
+    {
+      "source": "kruse:concepts/circadian-rhythms",
+      "type": "related",
+      "target": "kruse:concepts/thermogenesis"
+    },
+    {
+      "source": "kruse:concepts/circadian-rhythms",
+      "type": "depends_on",
+      "target": "kruse:references/a40990d63dafb87e"
+    },
+    {
+      "source": "kruse:concepts/circadian-rhythms",
+      "type": "depends_on",
+      "target": "kruse:references/aa4a02dcc0897de2"
+    },
+    {
+      "source": "kruse:concepts/energy-epigenetics",
+      "type": "related",
+      "target": "kruse:concepts/photoelectric-effect"
+    },
+    {
+      "source": "kruse:concepts/energy-epigenetics",
+      "type": "depends_on",
+      "target": "kruse:references/134fb9987f01dc5d"
+    },
+    {
+      "source": "kruse:concepts/flexner-report",
+      "type": "depends_on",
+      "target": "kruse:references/1918b5edaa683765"
+    },
+    {
+      "source": "kruse:concepts/hall-effect",
+      "type": "depends_on",
+      "target": "kruse:references/89ff043ed89841ab"
+    },
+    {
+      "source": "kruse:concepts/industry-documents",
+      "type": "related",
+      "target": "kruse:concepts/lobbying"
+    },
+    {
+      "source": "kruse:concepts/industry-documents",
+      "type": "depends_on",
+      "target": "kruse:references/b45ccd206caff25d"
+    },
+    {
+      "source": "kruse:concepts/lamp-spectra",
+      "type": "related",
+      "target": "kruse:concepts/melatonin"
+    },
+    {
+      "source": "kruse:concepts/lamp-spectra",
+      "type": "depends_on",
+      "target": "kruse:references/b4df25fe74d146fd"
+    },
+    {
+      "source": "kruse:concepts/learning-routes",
+      "type": "related",
+      "target": "kruse:concepts/energy-epigenetics"
+    },
+    {
+      "source": "kruse:concepts/learning-routes",
+      "type": "related",
+      "target": "kruse:concepts/leptin"
+    },
+    {
+      "source": "kruse:concepts/learning-routes",
+      "type": "related",
+      "target": "kruse:concepts/vermont-2017"
+    },
+    {
+      "source": "kruse:concepts/learning-routes",
+      "type": "depends_on",
+      "target": "kruse:references/0c3f98cb403505d2"
+    },
+    {
+      "source": "kruse:concepts/learning-routes",
+      "type": "depends_on",
+      "target": "kruse:references/8f01ef2907aedee4"
+    },
+    {
+      "source": "kruse:concepts/leptin",
+      "type": "related",
+      "target": "kruse:concepts/circadian-rhythms"
+    },
+    {
+      "source": "kruse:concepts/leptin",
+      "type": "depends_on",
+      "target": "kruse:references/433e6d3157159351"
+    },
+    {
+      "source": "kruse:concepts/leptin",
+      "type": "depends_on",
+      "target": "kruse:references/ce7fc33bdf38863f"
+    },
+    {
+      "source": "kruse:concepts/lobbying",
+      "type": "depends_on",
+      "target": "kruse:references/77dd426b99763144"
+    },
+    {
+      "source": "kruse:concepts/melatonin",
+      "type": "related",
+      "target": "kruse:concepts/circadian-rhythms"
+    },
+    {
+      "source": "kruse:concepts/melatonin",
+      "type": "depends_on",
+      "target": "kruse:references/783785d542112b0c"
+    },
+    {
+      "source": "kruse:concepts/melatonin",
+      "type": "depends_on",
+      "target": "kruse:references/809318be601f7495"
+    },
+    {
+      "source": "kruse:concepts/patriot-act",
+      "type": "depends_on",
+      "target": "kruse:references/1e175b846562b5cc"
+    },
+    {
+      "source": "kruse:concepts/photoelectric-effect",
+      "type": "depends_on",
+      "target": "kruse:references/01609331f0b85f4e"
+    },
+    {
+      "source": "kruse:concepts/polarization",
+      "type": "related",
+      "target": "kruse:concepts/lamp-spectra"
+    },
+    {
+      "source": "kruse:concepts/polarization",
+      "type": "depends_on",
+      "target": "kruse:references/171d292ca3409570"
+    },
+    {
+      "source": "kruse:concepts/quilt",
+      "type": "related",
+      "target": "kruse:concepts/learning-routes"
+    },
+    {
+      "source": "kruse:concepts/quilt",
+      "type": "depends_on",
+      "target": "kruse:references/0c3f98cb403505d2"
+    },
+    {
+      "source": "kruse:concepts/quilt",
+      "type": "depends_on",
+      "target": "kruse:references/a46d880cedca846f"
+    },
+    {
+      "source": "kruse:concepts/rf-shielding",
+      "type": "depends_on",
+      "target": "kruse:references/43828adbc6363125"
+    },
+    {
+      "source": "kruse:concepts/sharma-fable",
+      "type": "related",
+      "target": "kruse:concepts/leptin"
+    },
+    {
+      "source": "kruse:concepts/sharma-fable",
+      "type": "depends_on",
+      "target": "kruse:references/f0d3a52f703b3721"
+    },
+    {
+      "source": "kruse:concepts/thermogenesis",
+      "type": "related",
+      "target": "kruse:concepts/hall-effect"
+    },
+    {
+      "source": "kruse:concepts/thermogenesis",
+      "type": "related",
+      "target": "kruse:concepts/leptin"
+    },
+    {
+      "source": "kruse:concepts/thermogenesis",
+      "type": "depends_on",
+      "target": "kruse:references/97c5660c42e7a5c3"
+    },
+    {
+      "source": "kruse:concepts/thermogenesis",
+      "type": "depends_on",
+      "target": "kruse:references/a40990d63dafb87e"
+    },
+    {
+      "source": "kruse:concepts/vermont-2017",
+      "type": "depends_on",
+      "target": "kruse:references/9859ecea1db172b1"
+    },
+    {
+      "source": "kruse:passages/align-lamps",
+      "type": "evidences",
+      "target": "kruse:concepts/lamp-spectra"
+    },
+    {
+      "source": "kruse:passages/align-lamps",
+      "type": "belongs_to",
+      "target": "kruse:videos/716133466155585a465363"
+    },
+    {
+      "source": "kruse:passages/align-patriot-act",
+      "type": "evidences",
+      "target": "kruse:concepts/patriot-act"
+    },
+    {
+      "source": "kruse:passages/align-patriot-act",
+      "type": "belongs_to",
+      "target": "kruse:videos/716133466155585a465363"
+    },
+    {
+      "source": "kruse:passages/align-polarization",
+      "type": "evidences",
+      "target": "kruse:concepts/polarization"
+    },
+    {
+      "source": "kruse:passages/align-polarization",
+      "type": "belongs_to",
+      "target": "kruse:videos/716133466155585a465363"
+    },
+    {
+      "source": "kruse:passages/align-shielding",
+      "type": "evidences",
+      "target": "kruse:concepts/rf-shielding"
+    },
+    {
+      "source": "kruse:passages/align-shielding",
+      "type": "belongs_to",
+      "target": "kruse:videos/716133466155585a465363"
+    },
+    {
+      "source": "kruse:passages/clock-getting-started",
+      "type": "evidences",
+      "target": "kruse:concepts/circadian-rhythms"
+    },
+    {
+      "source": "kruse:passages/clock-getting-started",
+      "type": "evidences",
+      "target": "kruse:concepts/thermogenesis"
+    },
+    {
+      "source": "kruse:passages/clock-getting-started",
+      "type": "belongs_to",
+      "target": "kruse:videos/75636562656650666e4e77"
+    },
+    {
+      "source": "kruse:passages/clock-welcome",
+      "type": "evidences",
+      "target": "kruse:concepts/circadian-rhythms"
+    },
+    {
+      "source": "kruse:passages/clock-welcome",
+      "type": "evidences",
+      "target": "kruse:concepts/thermogenesis"
+    },
+    {
+      "source": "kruse:passages/clock-welcome",
+      "type": "belongs_to",
+      "target": "kruse:videos/58414553375774492d7330"
+    },
+    {
+      "source": "kruse:passages/cold-getting-started",
+      "type": "evidences",
+      "target": "kruse:concepts/thermogenesis"
+    },
+    {
+      "source": "kruse:passages/cold-getting-started",
+      "type": "belongs_to",
+      "target": "kruse:videos/75636562656650666e4e77"
+    },
+    {
+      "source": "kruse:passages/cold-welcome",
+      "type": "evidences",
+      "target": "kruse:concepts/thermogenesis"
+    },
+    {
+      "source": "kruse:passages/cold-welcome",
+      "type": "belongs_to",
+      "target": "kruse:videos/58414553375774492d7330"
+    },
+    {
+      "source": "kruse:passages/debate-lobbying",
+      "type": "evidences",
+      "target": "kruse:concepts/lobbying"
+    },
+    {
+      "source": "kruse:passages/debate-lobbying",
+      "type": "belongs_to",
+      "target": "kruse:videos/67586a6a32456f456c4667"
+    },
+    {
+      "source": "kruse:passages/debate-public-relations",
+      "type": "evidences",
+      "target": "kruse:concepts/industry-documents"
+    },
+    {
+      "source": "kruse:passages/debate-public-relations",
+      "type": "belongs_to",
+      "target": "kruse:videos/67586a6a32456f456c4667"
+    },
+    {
+      "source": "kruse:passages/guest-formats",
+      "type": "evidences",
+      "target": "kruse:concepts/learning-routes"
+    },
+    {
+      "source": "kruse:passages/guest-formats",
+      "type": "belongs_to",
+      "target": "kruse:videos/71374743517575667a7867"
+    },
+    {
+      "source": "kruse:passages/guest-vermont",
+      "type": "evidences",
+      "target": "kruse:concepts/learning-routes"
+    },
+    {
+      "source": "kruse:passages/guest-vermont",
+      "type": "evidences",
+      "target": "kruse:concepts/vermont-2017"
+    },
+    {
+      "source": "kruse:passages/guest-vermont",
+      "type": "belongs_to",
+      "target": "kruse:videos/71374743517575667a7867"
+    },
+    {
+      "source": "kruse:passages/hall-getting-started",
+      "type": "evidences",
+      "target": "kruse:concepts/hall-effect"
+    },
+    {
+      "source": "kruse:passages/hall-getting-started",
+      "type": "evidences",
+      "target": "kruse:concepts/thermogenesis"
+    },
+    {
+      "source": "kruse:passages/hall-getting-started",
+      "type": "belongs_to",
+      "target": "kruse:videos/75636562656650666e4e77"
+    },
+    {
+      "source": "kruse:passages/hall-welcome",
+      "type": "evidences",
+      "target": "kruse:concepts/hall-effect"
+    },
+    {
+      "source": "kruse:passages/hall-welcome",
+      "type": "evidences",
+      "target": "kruse:concepts/thermogenesis"
+    },
+    {
+      "source": "kruse:passages/hall-welcome",
+      "type": "belongs_to",
+      "target": "kruse:videos/58414553375774492d7330"
+    },
+    {
+      "source": "kruse:passages/jones-leptin",
+      "type": "evidences",
+      "target": "kruse:concepts/leptin"
+    },
+    {
+      "source": "kruse:passages/jones-leptin",
+      "type": "belongs_to",
+      "target": "kruse:videos/5369424674776279763434"
+    },
+    {
+      "source": "kruse:passages/jones-patriot-act",
+      "type": "evidences",
+      "target": "kruse:concepts/patriot-act"
+    },
+    {
+      "source": "kruse:passages/jones-patriot-act",
+      "type": "belongs_to",
+      "target": "kruse:videos/5369424674776279763434"
+    },
+    {
+      "source": "kruse:passages/jones-sharma",
+      "type": "evidences",
+      "target": "kruse:concepts/sharma-fable"
+    },
+    {
+      "source": "kruse:passages/jones-sharma",
+      "type": "belongs_to",
+      "target": "kruse:videos/5369424674776279763434"
+    },
+    {
+      "source": "kruse:passages/leptin-getting-started",
+      "type": "evidences",
+      "target": "kruse:concepts/circadian-rhythms"
+    },
+    {
+      "source": "kruse:passages/leptin-getting-started",
+      "type": "evidences",
+      "target": "kruse:concepts/learning-routes"
+    },
+    {
+      "source": "kruse:passages/leptin-getting-started",
+      "type": "evidences",
+      "target": "kruse:concepts/leptin"
+    },
+    {
+      "source": "kruse:passages/leptin-getting-started",
+      "type": "belongs_to",
+      "target": "kruse:videos/75636562656650666e4e77"
+    },
+    {
+      "source": "kruse:passages/leptin-welcome",
+      "type": "evidences",
+      "target": "kruse:concepts/circadian-rhythms"
+    },
+    {
+      "source": "kruse:passages/leptin-welcome",
+      "type": "evidences",
+      "target": "kruse:concepts/learning-routes"
+    },
+    {
+      "source": "kruse:passages/leptin-welcome",
+      "type": "evidences",
+      "target": "kruse:concepts/leptin"
+    },
+    {
+      "source": "kruse:passages/leptin-welcome",
+      "type": "belongs_to",
+      "target": "kruse:videos/58414553375774492d7330"
+    },
+    {
+      "source": "kruse:passages/light-getting-started",
+      "type": "evidences",
+      "target": "kruse:concepts/brain-gut-11"
+    },
+    {
+      "source": "kruse:passages/light-getting-started",
+      "type": "evidences",
+      "target": "kruse:concepts/melatonin"
+    },
+    {
+      "source": "kruse:passages/light-getting-started",
+      "type": "belongs_to",
+      "target": "kruse:videos/75636562656650666e4e77"
+    },
+    {
+      "source": "kruse:passages/light-welcome",
+      "type": "evidences",
+      "target": "kruse:concepts/brain-gut-11"
+    },
+    {
+      "source": "kruse:passages/light-welcome",
+      "type": "evidences",
+      "target": "kruse:concepts/melatonin"
+    },
+    {
+      "source": "kruse:passages/light-welcome",
+      "type": "belongs_to",
+      "target": "kruse:videos/58414553375774492d7330"
+    },
+    {
+      "source": "kruse:passages/maher-evening",
+      "type": "evidences",
+      "target": "kruse:concepts/melatonin"
+    },
+    {
+      "source": "kruse:passages/maher-evening",
+      "type": "belongs_to",
+      "target": "kruse:videos/6c754d4863475441684138"
+    },
+    {
+      "source": "kruse:passages/maher-lamps",
+      "type": "evidences",
+      "target": "kruse:concepts/lamp-spectra"
+    },
+    {
+      "source": "kruse:passages/maher-lamps",
+      "type": "belongs_to",
+      "target": "kruse:videos/6c754d4863475441684138"
+    },
+    {
+      "source": "kruse:passages/maher-shielding",
+      "type": "evidences",
+      "target": "kruse:concepts/rf-shielding"
+    },
+    {
+      "source": "kruse:passages/maher-shielding",
+      "type": "belongs_to",
+      "target": "kruse:videos/6c754d4863475441684138"
+    },
+    {
+      "source": "kruse:passages/physics-getting-started",
+      "type": "evidences",
+      "target": "kruse:concepts/energy-epigenetics"
+    },
+    {
+      "source": "kruse:passages/physics-getting-started",
+      "type": "evidences",
+      "target": "kruse:concepts/learning-routes"
+    },
+    {
+      "source": "kruse:passages/physics-getting-started",
+      "type": "evidences",
+      "target": "kruse:concepts/photoelectric-effect"
+    },
+    {
+      "source": "kruse:passages/physics-getting-started",
+      "type": "belongs_to",
+      "target": "kruse:videos/75636562656650666e4e77"
+    },
+    {
+      "source": "kruse:passages/physics-welcome",
+      "type": "evidences",
+      "target": "kruse:concepts/energy-epigenetics"
+    },
+    {
+      "source": "kruse:passages/physics-welcome",
+      "type": "evidences",
+      "target": "kruse:concepts/learning-routes"
+    },
+    {
+      "source": "kruse:passages/physics-welcome",
+      "type": "evidences",
+      "target": "kruse:concepts/photoelectric-effect"
+    },
+    {
+      "source": "kruse:passages/physics-welcome",
+      "type": "belongs_to",
+      "target": "kruse:videos/58414553375774492d7330"
+    },
+    {
+      "source": "kruse:passages/quilt-getting-started",
+      "type": "evidences",
+      "target": "kruse:concepts/learning-routes"
+    },
+    {
+      "source": "kruse:passages/quilt-getting-started",
+      "type": "evidences",
+      "target": "kruse:concepts/quilt"
+    },
+    {
+      "source": "kruse:passages/quilt-getting-started",
+      "type": "belongs_to",
+      "target": "kruse:videos/75636562656650666e4e77"
+    },
+    {
+      "source": "kruse:passages/quilt-welcome",
+      "type": "evidences",
+      "target": "kruse:concepts/learning-routes"
+    },
+    {
+      "source": "kruse:passages/quilt-welcome",
+      "type": "evidences",
+      "target": "kruse:concepts/quilt"
+    },
+    {
+      "source": "kruse:passages/quilt-welcome",
+      "type": "belongs_to",
+      "target": "kruse:videos/58414553375774492d7330"
+    },
+    {
+      "source": "kruse:passages/return-flexner",
+      "type": "evidences",
+      "target": "kruse:concepts/flexner-report"
+    },
+    {
+      "source": "kruse:passages/return-flexner",
+      "type": "belongs_to",
+      "target": "kruse:videos/726358347a4c4e59324a34"
+    },
+    {
+      "source": "kruse:passages/return-leptin",
+      "type": "evidences",
+      "target": "kruse:concepts/leptin"
+    },
+    {
+      "source": "kruse:passages/return-leptin",
+      "type": "belongs_to",
+      "target": "kruse:videos/726358347a4c4e59324a34"
+    },
+    {
+      "source": "kruse:passages/rubin-ct7",
+      "type": "evidences",
+      "target": "kruse:concepts/leptin"
+    },
+    {
+      "source": "kruse:passages/rubin-ct7",
+      "type": "evidences",
+      "target": "kruse:concepts/thermogenesis"
+    },
+    {
+      "source": "kruse:passages/rubin-ct7",
+      "type": "belongs_to",
+      "target": "kruse:videos/6f4b395f6a366661325034"
+    },
+    {
+      "source": "kruse:passages/rubin-leptin",
+      "type": "evidences",
+      "target": "kruse:concepts/leptin"
+    },
+    {
+      "source": "kruse:passages/rubin-leptin",
+      "type": "belongs_to",
+      "target": "kruse:videos/6f4b395f6a366661325034"
+    },
+    {
+      "source": "kruse:passages/rubin-sharma",
+      "type": "evidences",
+      "target": "kruse:concepts/sharma-fable"
+    },
+    {
+      "source": "kruse:passages/rubin-sharma",
+      "type": "belongs_to",
+      "target": "kruse:videos/6f4b395f6a366661325034"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "jones-leptin.json",
+  "title": "When Kruse first encountered leptin",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:passages/jones-leptin",
+    "type": "evidence",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "belongs_to": [
+        "kruse:videos/5369424674776279763434"
+      ],
+      "evidences": [
+        "kruse:concepts/leptin"
+      ]
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "thermogenesis",
+  "title": "Cold thermogenesis",
+  "definition": "Thermogenesis means heat production. In cold conditions, the body can generate heat by shivering and through tissues such as brown fat. Kruse uses the term for a wider protocol. A human imaging study below addresses the narrower question of whether cold activates brown fat.",
+  "resources": [
+    {
+      "title": "Named in video · Cold Thermogenesis 7",
+      "url": "https://jackkruse.com/cold-thermogenesis-7/",
+      "referenceId": "a40990d63dafb87e",
+      "role": "Named in video"
+    },
+    {
+      "title": "Background · Cold-activated brown adipose tissue in healthy men (2009)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19357405/",
+      "referenceId": "97c5660c42e7a5c3",
+      "role": "Background"
+    }
+  ],
+  "connections": [
+    {
+      "target": "hall-effect",
+      "reason": "Kruse proposes the Hall effect as an explanation during his discussion of cold exposure.",
+      "passages": [
+        "hall-welcome"
+      ]
+    },
+    {
+      "target": "leptin",
+      "reason": "In the conversation with Rubin and Huberman, Kruse introduces the leptin pathway immediately before naming his Cold Thermogenesis 7 essay.",
+      "passages": [
+        "rubin-ct7"
+      ]
+    }
+  ],
+  "group": "Concept"
+}

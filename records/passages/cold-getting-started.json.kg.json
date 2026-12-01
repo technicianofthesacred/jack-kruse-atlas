@@ -1,0 +1,23 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "cold-getting-started.json",
+  "title": "The cold-exposure essay",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:passages/cold-getting-started",
+    "type": "evidence",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "belongs_to": [
+        "kruse:videos/75636562656650666e4e77"
+      ],
+      "evidences": [
+        "kruse:concepts/thermogenesis"
+      ]
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "thermogenesis.json",
+  "title": "Cold thermogenesis",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:concepts/thermogenesis",
+    "type": "research",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "related": [
+        "kruse:concepts/hall-effect",
+        "kruse:concepts/leptin"
+      ],
+      "depends_on": [
+        "kruse:references/a40990d63dafb87e",
+        "kruse:references/97c5660c42e7a5c3"
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "guest-vermont.json",
+  "title": "A guest recommends a particular lecture",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:passages/guest-vermont",
+    "type": "evidence",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "belongs_to": [
+        "kruse:videos/71374743517575667a7867"
+      ],
+      "evidences": [
+        "kruse:concepts/learning-routes",
+        "kruse:concepts/vermont-2017"
+      ]
+    }
+  }
+}

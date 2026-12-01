@@ -1,0 +1,23 @@
+{
+  "id": "energy-epigenetics",
+  "title": "Energy and Epigenetics 4",
+  "definition": "Kruse’s fifth reading recommendation is an essay that groups light, water, and magnetism. He names the photoelectric effect in the recording. Readers can use the essay to follow how he connects the subjects and the physics entry to study one term separately.",
+  "resources": [
+    {
+      "title": "Named in video · Energy and Epigenetics 4: Light, Water, Magnetism",
+      "url": "https://jackkruse.com/energy-and-epigenetics-4-light-water-magnetism/",
+      "referenceId": "134fb9987f01dc5d",
+      "role": "Named in video"
+    }
+  ],
+  "connections": [
+    {
+      "target": "photoelectric-effect",
+      "reason": "Kruse explicitly names this effect when introducing the essay.",
+      "passages": [
+        "physics-welcome"
+      ]
+    }
+  ],
+  "group": "Referenced work"
+}

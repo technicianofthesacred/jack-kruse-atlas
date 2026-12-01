@@ -1,0 +1,25 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "leptin-welcome.json",
+  "title": "Meal timing and the body clock",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:passages/leptin-welcome",
+    "type": "evidence",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "belongs_to": [
+        "kruse:videos/58414553375774492d7330"
+      ],
+      "evidences": [
+        "kruse:concepts/leptin",
+        "kruse:concepts/circadian-rhythms",
+        "kruse:concepts/learning-routes"
+      ]
+    }
+  }
+}

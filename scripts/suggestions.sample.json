@@ -1,0 +1,232 @@
+{
+  "model": "qwen3:8b",
+  "modelDigest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "apiCostUsd": 0,
+  "status": "Review proposals. Caption matches and timestamps verified. Full-recording coverage is partial.",
+  "windows": [
+    {
+      "videoId": "SiBFtwbyv44",
+      "selection": "Targeted editorial follow-up",
+      "firstCue": 44,
+      "lastCue": 93,
+      "windowStart": 114.64,
+      "windowEnd": 227.599,
+      "cueWindowSha256": "4ba12ddf19bea9cf9edc730fe24d016d05043efe9a88ab1383a6fefbc6016a83",
+      "modelCandidates": 3,
+      "suggestions": [
+        {
+          "conceptId": "leptin",
+          "title": "Leptin",
+          "cueId": "SiBFtwbyv44:c000056",
+          "cueNumber": 56,
+          "start": 139.44,
+          "end": 142.84,
+          "anchor": "leptin",
+          "url": "https://www.youtube.com/watch?v=SiBFtwbyv44&t=139s"
+        },
+        {
+          "conceptId": "sharma-fable",
+          "title": "The Monk Who Sold His Ferrari",
+          "cueId": "SiBFtwbyv44:c000080",
+          "cueNumber": 80,
+          "start": 193.68,
+          "end": 195.12,
+          "anchor": "the monk who sold his Ferrari",
+          "url": "https://www.youtube.com/watch?v=SiBFtwbyv44&t=193s"
+        }
+      ]
+    },
+    {
+      "videoId": "SiBFtwbyv44",
+      "selection": "Contiguous sample",
+      "firstCue": 3184,
+      "lastCue": 3374,
+      "windowStart": 8100.84,
+      "windowEnd": 8572.399,
+      "cueWindowSha256": "2dd440007b36fa05c7d765c3b3033f75386ce3c2975245d22bff24afae5eec26",
+      "modelCandidates": 3,
+      "suggestions": [
+        {
+          "conceptId": "apollo-affair",
+          "title": "Apollo Affair",
+          "cueId": "SiBFtwbyv44:c003308",
+          "cueNumber": 3308,
+          "start": 8407.72,
+          "end": 8411.52,
+          "anchor": "Apollo Affair 1965 incident",
+          "url": "https://www.youtube.com/watch?v=SiBFtwbyv44&t=8407s"
+        },
+        {
+          "conceptId": "patriot-act",
+          "title": "Patriot Act",
+          "cueId": "SiBFtwbyv44:c003331",
+          "cueNumber": 3331,
+          "start": 8461.2,
+          "end": 8463.76,
+          "anchor": "Patriot Act",
+          "url": "https://www.youtube.com/watch?v=SiBFtwbyv44&t=8461s"
+        }
+      ]
+    },
+    {
+      "videoId": "gXjj2EoElFg",
+      "selection": "Contiguous sample",
+      "firstCue": 2440,
+      "lastCue": 2626,
+      "windowStart": 5850.719,
+      "windowEnd": 6282.44,
+      "cueWindowSha256": "6fcb0fd879c65d745d4bd3ce7692270a7b16d768d1dff6d6eb36d8794ec3357b",
+      "modelCandidates": 3,
+      "suggestions": [
+        {
+          "conceptId": "decentralized-medicine",
+          "title": "Decentralized medicine",
+          "cueId": "gXjj2EoElFg:c002601",
+          "cueNumber": 2601,
+          "start": 6224.0,
+          "end": 6225.96,
+          "anchor": "decentralized medicine",
+          "url": "https://www.youtube.com/watch?v=gXjj2EoElFg&t=6224s"
+        },
+        {
+          "conceptId": "paradigm-shift",
+          "title": "Paradigm shift",
+          "cueId": "gXjj2EoElFg:c002602",
+          "cueNumber": 2602,
+          "start": 6225.96,
+          "end": 6228.8,
+          "anchor": "paradigm shift",
+          "url": "https://www.youtube.com/watch?v=gXjj2EoElFg&t=6225s"
+        }
+      ]
+    },
+    {
+      "videoId": "luMHcGTAhA8",
+      "selection": "Contiguous sample",
+      "firstCue": 1112,
+      "lastCue": 1296,
+      "windowStart": 2666.559,
+      "windowEnd": 3087.559,
+      "cueWindowSha256": "e4ae154e87e642142bd6d8f41c653d5dcfc1f12f82b25f8c8cecc3c84fc258d1",
+      "modelCandidates": 3,
+      "suggestions": [
+        {
+          "conceptId": "schuman-resonance",
+          "title": "Schuman resonance",
+          "cueId": "luMHcGTAhA8:c001141",
+          "cueNumber": 1141,
+          "start": 2738.44,
+          "end": 2741.599,
+          "anchor": "Schuman residence",
+          "url": "https://www.youtube.com/watch?v=luMHcGTAhA8&t=2738s"
+        }
+      ]
+    },
+    {
+      "videoId": "oK9_j6fa2P4",
+      "selection": "Opening excerpt from local ASR",
+      "firstCue": 1,
+      "lastCue": 145,
+      "windowStart": 22.82,
+      "windowEnd": 528.48,
+      "cueWindowSha256": "1a0f51fd46630f746675efe0eef298703045d5cc71bb215334af0f15bc7296a4",
+      "modelCandidates": 3,
+      "suggestions": [
+        {
+          "conceptId": "thermogenesis",
+          "title": "Cold thermogenesis",
+          "cueId": "oK9_j6fa2P4:c000046",
+          "cueNumber": 46,
+          "start": 181.88,
+          "end": 185.32,
+          "anchor": "Cold Thermogenesis 7",
+          "url": "https://www.youtube.com/watch?v=oK9_j6fa2P4&t=181s"
+        },
+        {
+          "conceptId": "leptin",
+          "title": "Leptin",
+          "cueId": "oK9_j6fa2P4:c000044",
+          "cueNumber": 44,
+          "start": 173.92,
+          "end": 178.28,
+          "anchor": "Leptin-Milano Court and Pathway",
+          "url": "https://www.youtube.com/watch?v=oK9_j6fa2P4&t=173s"
+        },
+        {
+          "conceptId": "mitogenic-radiation",
+          "title": "mitogenic radiation",
+          "cueId": "oK9_j6fa2P4:c000076",
+          "cueNumber": 76,
+          "start": 304.8,
+          "end": 309.68,
+          "anchor": "mitogenic radiation",
+          "url": "https://www.youtube.com/watch?v=oK9_j6fa2P4&t=304s"
+        }
+      ]
+    },
+    {
+      "videoId": "qa3FaUXZFSc",
+      "selection": "Contiguous sample",
+      "firstCue": 982,
+      "lastCue": 1172,
+      "windowStart": 2657.599,
+      "windowEnd": 3122.96,
+      "cueWindowSha256": "ca7b5897248597f019154db0f8673b1c5307d96334dd796a0e17dc0403a32e26",
+      "modelCandidates": 3,
+      "suggestions": [
+        {
+          "conceptId": "geoengineering",
+          "title": "Geoengineering",
+          "cueId": "qa3FaUXZFSc:c001045",
+          "cueNumber": 1045,
+          "start": 2810.88,
+          "end": 2812.48,
+          "anchor": "geoengineering",
+          "url": "https://www.youtube.com/watch?v=qa3FaUXZFSc&t=2810s"
+        }
+      ]
+    },
+    {
+      "videoId": "rcX4zLNY2J4",
+      "selection": "Targeted editorial follow-up",
+      "firstCue": 630,
+      "lastCue": 655,
+      "windowStart": 1368.96,
+      "windowEnd": 1421.44,
+      "cueWindowSha256": "a9c5f1af4f2797acf35357b163450d973dab184275ce401dd9abf5ee47ff26fa",
+      "modelCandidates": 3,
+      "suggestions": [
+        {
+          "conceptId": "leptin",
+          "title": "Leptin",
+          "cueId": "rcX4zLNY2J4:c000642",
+          "cueNumber": 642,
+          "start": 1390.799,
+          "end": 1393.36,
+          "anchor": "leptin",
+          "url": "https://www.youtube.com/watch?v=rcX4zLNY2J4&t=1390s"
+        },
+        {
+          "conceptId": "leptin-melanin-pathway",
+          "title": "Leptin Melanin Pathway",
+          "cueId": "rcX4zLNY2J4:c000648",
+          "cueNumber": 648,
+          "start": 1403.52,
+          "end": 1405.36,
+          "anchor": "leptin melanoin pathway",
+          "url": "https://www.youtube.com/watch?v=rcX4zLNY2J4&t=1403s"
+        },
+        {
+          "conceptId": "glyphosate",
+          "title": "Glyphosate",
+          "cueId": "rcX4zLNY2J4:c000651",
+          "cueNumber": 651,
+          "start": 1407.84,
+          "end": 1409.679,
+          "anchor": "glyphosate",
+          "url": "https://www.youtube.com/watch?v=rcX4zLNY2J4&t=1407s"
+        }
+      ]
+    }
+  ]
+}

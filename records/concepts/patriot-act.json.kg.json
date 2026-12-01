@@ -1,0 +1,20 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "patriot-act.json",
+  "title": "USA PATRIOT Act of 2001",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:concepts/patriot-act",
+    "type": "research",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "depends_on": [
+        "kruse:references/1e175b846562b5cc"
+      ]
+    }
+  }
+}

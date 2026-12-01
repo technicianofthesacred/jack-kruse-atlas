@@ -1,0 +1,16 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "ce7fc33bdf38863f.json",
+  "title": "My Leptin Prescription",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:references/ce7fc33bdf38863f",
+    "type": "source",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {}
+  }
+}

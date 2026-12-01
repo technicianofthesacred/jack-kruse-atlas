@@ -1,0 +1,23 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "guest-formats.json",
+  "title": "Podcasts and videos as an entry point",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:passages/guest-formats",
+    "type": "evidence",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "belongs_to": [
+        "kruse:videos/71374743517575667a7867"
+      ],
+      "evidences": [
+        "kruse:concepts/learning-routes"
+      ]
+    }
+  }
+}

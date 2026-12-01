@@ -1,0 +1,16 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "77dd426b99763144.json",
+  "title": "U.S. Senate and House, Lobbying Disclosure Act public filings",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:references/77dd426b99763144",
+    "type": "source",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {}
+  }
+}

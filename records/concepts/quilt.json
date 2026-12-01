@@ -1,0 +1,29 @@
+{
+  "id": "quilt",
+  "title": "The Quilt",
+  "definition": "Kruse calls this document an anchor for navigating his writing. Its numbered topics supply an order in which he suggests readers approach his material. It is a useful starting point when a blog post assumes knowledge of an earlier one.",
+  "resources": [
+    {
+      "title": "Named in video · The Quilt",
+      "url": "https://jackkruse.com/quilt/",
+      "referenceId": "a46d880cedca846f",
+      "role": "Named in video"
+    },
+    {
+      "title": "Author’s guide · Getting Started",
+      "url": "https://jackkruse.com/getting-started/",
+      "referenceId": "0c3f98cb403505d2",
+      "role": "Author’s guide"
+    }
+  ],
+  "connections": [
+    {
+      "target": "learning-routes",
+      "reason": "Kruse presents the Quilt as a guide to the order of his topics.",
+      "passages": [
+        "quilt-welcome"
+      ]
+    }
+  ],
+  "group": "Referenced work"
+}

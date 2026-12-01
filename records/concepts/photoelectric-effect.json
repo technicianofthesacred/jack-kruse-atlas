@@ -1,0 +1,15 @@
+{
+  "id": "photoelectric-effect",
+  "title": "Photoelectric effect",
+  "definition": "Light of sufficiently high frequency can eject electrons from a material. Frequency helps determine the energy available to each emitted electron. Kruse names this effect in a list alongside magnetism and water chemistry. The physics reference explains the term itself.",
+  "resources": [
+    {
+      "title": "Background · OpenStax, Photoelectric Effect",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/6-2-photoelectric-effect",
+      "referenceId": "01609331f0b85f4e",
+      "role": "Background"
+    }
+  ],
+  "connections": [],
+  "group": "Concept"
+}

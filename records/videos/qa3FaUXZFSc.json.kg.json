@@ -1,0 +1,16 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "qa3FaUXZFSc.json",
+  "title": "The War on Sunlight Is Real (And It’s Not an Accident) | Dr. Jack Kruse",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:videos/716133466155585a465363",
+    "type": "source",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {}
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "brain-gut-11",
+  "title": "Brain Gut 11",
+  "definition": "The third entry in Kruse’s recommended reading sequence is an essay about technology and artificial light. The automatic captions render its title as “brain got 11.” The title on his website resolves that transcription error and gives the reader the work he meant. Snippets retain YouTube’s original wording.",
+  "resources": [
+    {
+      "title": "Named in video · Brain Gut 11: Is Technology Our Achilles Heel?",
+      "url": "https://jackkruse.com/brain-gut-11-is-technology-your-achilles-heel/",
+      "referenceId": "809318be601f7495",
+      "role": "Named in video"
+    }
+  ],
+  "connections": [
+    {
+      "target": "melatonin",
+      "reason": "Kruse invokes melatonin while recommending this essay on artificial light.",
+      "passages": [
+        "light-welcome"
+      ]
+    }
+  ],
+  "group": "Referenced work"
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "mnstry.source-sidecar@v1",
+  "asset": "quilt.json",
+  "title": "The Quilt",
+  "summary": "",
+  "tags": [],
+  "kg": {
+    "id": "kruse:concepts/quilt",
+    "type": "research",
+    "domain": "video-study",
+    "lifecycle": "source",
+    "status": "active",
+    "audience": "public",
+    "relations": {
+      "related": [
+        "kruse:concepts/learning-routes"
+      ],
+      "depends_on": [
+        "kruse:references/a46d880cedca846f",
+        "kruse:references/0c3f98cb403505d2"
+      ]
+    }
+  }
+}
