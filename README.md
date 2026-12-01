@@ -1,3 +1,38 @@
+# Sūtra Atlas
+
+Sūtra Atlas is a local study edition of Viśvarūpa. The nine-text explorer runs from the committed scripture packs. Its source register uses MNSTRY Atelier to check relationships between each pack and its sources during the build.
+
+## Run this edition
+
+Use Node 22.18 or later within the 22.x series, npm, and uv. From the repository root:
+
+```sh
+npm ci --include=dev
+npm run build
+npm start
+```
+
+Open [Sūtra Atlas](http://127.0.0.1:4186/). The preview serves the production frontend, the local corpus, and the API handlers together. For live editing, stop the preview and run `npm run dev` in the same directory.
+
+## Follow a citation
+
+Open **Explore Agni’s graph** on the homepage, choose **Read where first named**, then **Source register**. The selected verse is Ṛgveda 1.1.1. The register exposes edition, role, licence, redistribution information, and the manifest for the Vedic pack.
+
+The same register is available at [the editions API](http://127.0.0.1:4186/api/editions?pack=vedas). Omit the pack parameter to list all texts. The [MCP service](http://127.0.0.1:4186/api/mcp) provides verse, entity, comparison, path, chain, and search queries against the compiled local canon. Scholar is optional and uses a reader-supplied provider key.
+
+## Develop and verify
+
+- During `npm run dev`, saving a pack manifest automatically regenerates the Atelier register. For a one-off rebuild use `npm run build:atelier`. Run `npm run build` to refresh the reader and production bundle together.
+- The build compiles the pack and source records with the installed `@mnstry/atelier` graph engine. Its graph is saved in `build/atelier/knowledge.graph.json`. The public projection is `web/public/data/atelier.json`.
+- Run `npm run test:atelier`, `npm test`, and `uv run --frozen pytest -q` after building.
+- Production deployments must serve the Node functions under `api/` alongside the files in `web/dist/`. The provided Vercel configuration supports both. Building locally does not publish a deployment.
+
+The original code and graph are by Himanshu Mohanty and the Viśvarūpa contributors. This adaptation adds the visual edition, its generated Himalayan cover, and the reader-facing Atelier source register. Code is MIT, authored graph data is CC BY 4.0, and each source text keeps its own licence. MNSTRY Atelier is Apache-2.0. [Viśvarūpa](https://github.com/HimanshuMohanty-Git24/visvarupa) · [MNSTRY Atelier](https://github.com/MNSTRY/atelier) · [Data licences](DATA_LICENSE.md)
+
+## Original Viśvarūpa documentation
+
+The project description, upstream live links, and documentation below describe Viśvarūpa.
+
 <div align="center">
 
 <img src="web/public/assets/visvarupa-emblem-160.webp" width="96" alt="Viśvarūpa emblem" />

@@ -70,17 +70,16 @@ export default function AboutPage() {
       {/* 1 · the maker */}
       <section className="ab-hero">
         <div className="ab-hero-txt">
-          <div className="eyebrow">About · the maker</div>
-          <h1 className="ab-name">{CREATOR.name}</h1>
-          <p className="ab-role">{CREATOR.role} · Builder</p>
+          <div className="eyebrow">About this edition</div>
+          <h1 className="ab-name">Sūtra Atlas</h1>
+          <p className="ab-role">A study edition of Viśvarūpa</p>
           <p className="ab-bio">
-            I’m Himanshu, a 23-year-old software engineer on a Data &amp; AI team, and more than anything, someone who just
-            loves to build things. Viśvarūpa is where that love meets something I care about deeply: India’s sacred texts,
-            made easy to explore, with every connection resting on the verse it came from.
+            This edition adapts Himanshu Mohanty’s Viśvarūpa explorer and verse-cited graph. Its reading workspace adds a source
+            register compiled by MNSTRY Atelier. Open a text’s Sources tab to inspect its editions, permissions, and original manifest.
           </p>
           <div className="ab-cta">
             <a className="btn gilt ab-primary" href={CREATOR.website} target="_blank" rel="noopener noreferrer">
-              Visit {CREATOR.websiteLabel} <span aria-hidden>↗</span>
+              Meet {CREATOR.name} <span aria-hidden>↗</span>
             </a>
             <a className="ab-pill" href={href({ view: "observatory" })}>Explore the 3D Cosmos <span aria-hidden>→</span></a>
             <a className="ab-pill" href={href({ view: "renaissance" })}>Contribute a scripture <span aria-hidden>→</span></a>
@@ -94,7 +93,7 @@ export default function AboutPage() {
       {/* 2 · a note of gratitude, beside three paintings of meditation */}
       <Reveal as="section" className="ab-grat" aria-labelledby="ab-grat-h">
         <div className="ab-grat-txt">
-          <div className="eyebrow" id="ab-grat-h">A note of gratitude · <span className="deva" lang="sa">समर्पण</span></div>
+          <div className="eyebrow" id="ab-grat-h">From Himanshu’s original colophon · <span className="deva" lang="sa">समर्पण</span></div>
           <p className="ab-grat-lead">I’m no saint. Just a curious soul who loves to build.</p>
           <div className="ab-note">
             <p>
@@ -128,7 +127,7 @@ export default function AboutPage() {
         <header className="ab-sec-hd">
           <div className="eyebrow">Lineage · one graph at a time</div>
           <h2 className="display-2" id="ab-lineage-h">The journey to Viśvarūpa</h2>
-          <p className="ab-sec-sub">Each Sacred Text began as its own live graph. Viśvarūpa joins them into one canon.</p>
+          <p className="ab-sec-sub">These projects contributed the scholarly data and exploration tools behind Viśvarūpa.</p>
         </header>
         <ol className="ab-cards">
           {LINEAGE.map((pj, i) => (
@@ -142,7 +141,7 @@ export default function AboutPage() {
               {pj.url ? (
                 <a className="ab-card-link" href={pj.url} target="_blank" rel="noopener noreferrer">{pj.host} <span aria-hidden>↗</span></a>
               ) : pj.current ? (
-                <a className="ab-card-link" href={href({ view: "map" })}>You are here <span aria-hidden>→</span></a>
+                <a className="ab-card-link" href="https://github.com/HimanshuMohanty-Git24/visvarupa">Original project <span aria-hidden>→</span></a>
               ) : <span className="ab-card-link muted">Open-source workbench</span>}
             </li>
           ))}

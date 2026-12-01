@@ -1,13 +1,16 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "npm ci --omit=dev --no-audit --no-fund",
+  "installCommand": "npm ci --include=dev --no-audit --no-fund",
   "buildCommand": "bash web/scripts/build.sh",
   "outputDirectory": "web/dist",
   "functions": {
     "api/og.js": {
       "includeFiles": "{api/_og/**,node_modules/@resvg/resvg-wasm/index_bg.wasm,node_modules/harfbuzzjs/dist/harfbuzz.wasm}",
       "maxDuration": 20
+    },
+    "api/editions.js": {
+      "includeFiles": "web/public/data/atelier.json"
     },
     "api/mcp.js": {
       "maxDuration": 20

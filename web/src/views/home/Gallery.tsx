@@ -1,61 +1,32 @@
-// "The N Sacred Texts": a gallery of illustrated bookplates, three across (3 × 3 for the nine texts; 2 across on
-// tablets, 1 on phones). Each plate: the copperplate art (or the engraved title plate), the title in English,
-// Devanāgarī and IAST, the thesis and the live counts – all from index.json – and a link into that Sacred Text.
-import type { CSSProperties } from "react";
 import { PackArt } from "../../components/Asset";
-import { fmt, orderPacks, PACK_ORDER, packColor } from "../../lib/format";
-import { Reveal } from "../../lib/motion";
+import { fmt } from "../../lib/format";
 import { href } from "../../lib/router";
-import type { PackIndexEntry, SiteIndex } from "../../lib/types";
-import { spellCap } from "./words";
+import type { SiteIndex } from "../../lib/types";
+import { shortTitle } from "./words";
 
-/** id="sacred-texts": an in-page anchor for the library */
+const featured = [
+  { slug: "vedas", group: "Hymns & ritual" },
+  { slug: "bhagavad-gita", group: "Dialogue" },
+  { slug: "mahabharata", group: "Epic poetry" },
+];
+
 export default function Gallery({ idx }: { idx: SiteIndex | null }) {
-  const packs = idx ? orderPacks(idx.packs) : [];
-  return (
-    <section className="sg" id="sacred-texts" aria-labelledby="sg-title">
-      <header className="hm-head">
-        <Reveal className="eyebrow">The library</Reveal>
-        <Reveal as="h2" id="sg-title" className="display-2" delay={1}>
-          {idx ? `The ${spellCap(idx.packs.length)} Sacred Texts` : "The Sacred Texts"}
-        </Reveal>
-        <Reveal as="p" className="lede" delay={2}>
-          Open any text to read it chapter by chapter, see who speaks and acts where, and follow its people and ideas through a
-          map where every link names its verse.
-        </Reveal>
-      </header>
-      <ul className="sg-grid">
-        {packs.length
-          ? packs.map((p, i) => <Plate key={p.slug} p={p} i={i} />)
-          : Array.from({ length: PACK_ORDER.length }, (_, i) => <li key={i} className="sg-card sg-card-sk"><span className="skeleton" /></li>)}
-      </ul>
-    </section>
-  );
-}
-
-function Plate({ p, i }: { p: PackIndexEntry; i: number }) {
-  const c = p.counts;
-  const figs: [number | undefined, string][] = [[c.spine_verses, "verses"], [c.entities, "people & ideas"], [c.edges, "links"]];
-  return (
-    <Reveal as="li" className="sg-item" delay={1 + (i % 3)} style={{ "--pk": packColor(p.slug) } as CSSProperties}>
-      <a className="sg-card" href={href({ view: "explore", slug: p.slug })} aria-label={`Read and explore the ${p.title.en}`}>
-        <span className="sg-art" aria-hidden>
-          <PackArt p={p} sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 560px" />
-        </span>
-        <span className="sg-body">
-          <span className="sg-rule" aria-hidden />
-          {p.title.sa ? <span className="sg-deva" lang="sa">{p.title.sa}</span> : null}
-          <span className="sg-title">{p.title.en}</span>
-          {p.title.iast ? <span className="sg-iast" lang="sa-Latn">{p.title.iast}</span> : null}
-          <span className="sg-thesis">{p.thesis}</span>
-          <span className="sg-counts">
-            {figs.filter(([n]) => n !== undefined).map(([n, l]) => (
-              <span key={l} className="sg-count"><b className="num">{fmt(n)}</b> {l}</span>
-            ))}
-          </span>
-          <span className="sg-go">Read &amp; explore <span aria-hidden>→</span></span>
-        </span>
-      </a>
-    </Reveal>
-  );
+  return <section className="atlas-collection" id="sacred-texts" aria-labelledby="atlas-collection-title">
+    <header className="atlas-section-head">
+      <div><div className="atlas-section-kicker">The library</div><h2 id="atlas-collection-title">Texts in focus</h2></div>
+      <a href={href({ view: "explore" })}>View all texts <span aria-hidden>↗</span></a>
+    </header>
+    <div className="atlas-plates">
+      {featured.map(({ slug, group }) => {
+        const pack = idx?.packs.find(p => p.slug === slug);
+        if (!pack) return <div key={slug} className="skeleton atlas-plate-wait" />;
+        return <a className="atlas-plate" key={slug} href={href({ view: "explore", slug })}>
+          <div className="atlas-plate-picture"><PackArt p={pack} sizes="(max-width: 650px) 90vw, 32vw" /></div>
+          <div className="atlas-plate-body"><span className="atlas-genre">{group}</span>
+            <h3>{shortTitle(pack)}</h3><span className="atlas-plate-fig">{fmt(pack.counts.spine_verses)} verses <span aria-hidden>·</span> {fmt(pack.counts.entities)} people &amp; ideas</span>
+          </div>
+        </a>;
+      })}
+    </div>
+  </section>;
 }

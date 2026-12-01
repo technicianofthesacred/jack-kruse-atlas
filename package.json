@@ -5,10 +5,18 @@
   "type": "module",
   "description": "Viśvarūpa serverless functions (api/): the stateless MCP server, Open Graph cards and crawler meta tags. The web app lives in web/ (pnpm), the pipeline in pipeline/ (uv).",
   "scripts": {
-    "test": "node --test \"api/_tests/*.test.js\""
+    "test": "node --test \"api/_tests/*.test.js\"",
+    "build:atelier": "node atelier/build.mjs",
+    "test:atelier": "node --test atelier/build.test.mjs",
+    "dev": "npm --prefix web run dev -- --host 127.0.0.1 --port 4186 --strictPort",
+    "start": "npm --prefix web run preview -- --host 127.0.0.1 --port 4186 --strictPort",
+    "build": "bash web/scripts/build.sh"
   },
   "dependencies": {
     "@resvg/resvg-wasm": "2.6.2",
     "harfbuzzjs": "1.6.4"
+  },
+  "devDependencies": {
+    "@mnstry/atelier": "0.4.0"
   }
 }

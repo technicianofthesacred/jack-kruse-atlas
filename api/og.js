@@ -1,5 +1,5 @@
 // GET /api/og – 1200×630 PNG share cards (obsidian & gold), rendered from the compiled data with resvg.
-//   /api/og                              home: Viśvarūpa · 9 Sacred Texts · 138,214 Verses · …
+//   /api/og                              home: Sūtra Atlas · 9 Sacred Texts · 138,214 Verses · …
 //   /api/og?type=verse&locus=bg:2.19     verse: locus pill, Devanāgarī, IAST, English where verse-aligned, parallels
 //   /api/og?type=entity&id=…  ·  type=hub&id=canon:…  ·  type=chain&id=mbh:chain-001  ·  type=pack&slug=…  ·  type=page&page=cosmos
 //   &format=svg returns the SVG source (debugging). An unknown target falls back to the home card (header x-og-fallback).

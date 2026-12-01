@@ -21,7 +21,7 @@ export async function routeMeta(canon, pathname, params) {
   const seg = String(pathname || "/").split("/").filter(Boolean).map((s) => { try { return decodeURIComponent(s); } catch { return s; } });
   const t = canon.ix.totals;
   const home = {
-    title: "Viśvarūpa · The Cosmic Form of Indian Knowledge",
+    title: "Sūtra Atlas · An atlas of Sanskrit literature",
     description: `${t.texts} Sacred Texts · ${fmt(t.verses)} verses · ${fmt(t.connections)} cited connections in one open knowledge graph. Every connection cites the Sanskrit verse it stands on.`,
     image: canon.ogUrl({ type: "home" }), url: `${site}/`,
   };
@@ -40,7 +40,7 @@ export async function routeMeta(canon, pathname, params) {
         const d = await canon.getVerse(v);
         const words = d.sanskrit?.iast ?? d.english?.text ?? d.linked_entities.slice(0, 6).map((e) => e.label).join(" · ");
         const who = d.speaker?.speaker ? `${d.speaker.speaker}${d.speaker.addressee ? ` → ${d.speaker.addressee}` : ""}: ` : "";
-        return { title: `${d.label} · Viśvarūpa`, description: clip(`${who}${words}${d.parallels.length ? ` · ↔ ${d.parallels.slice(0, 2).map((x) => x.other).join(", ")}` : ""}`, 200),
+        return { title: `${d.label} · Sūtra Atlas`, description: clip(`${who}${words}${d.parallels.length ? ` · ↔ ${d.parallels.slice(0, 2).map((x) => x.other).join(", ")}` : ""}`, 200),
           image: canon.ogUrl({ type: "verse", locus: d.locus }), url };
       }
       // an entity id is pack:kind/slug; the platform may decode its %2F before the rewrite, so rejoin the two halves
@@ -50,7 +50,7 @@ export async function routeMeta(canon, pathname, params) {
         const e = canon.entity(canon.entIx.get(eid));
         const hub = e.hub ? canon.hubDetail(canon.hubIx.get(e.hub)) : null;
         const also = hub ? [...new Set(hub.members.map((m) => m.text).filter((x) => x && x !== p.title))] : [];
-        return { title: `${e.label} · ${p.title} · Viśvarūpa`,
+        return { title: `${e.label} · ${p.title} · Sūtra Atlas`,
           description: clip(`${e.kind} in the ${p.title} · ${fmt(e.cited_edges)} verse-cited connections${e.first_locus ? ` · first cited ${e.first_locus}` : ""}${also.length ? ` · also in ${also.join(", ")}` : ""}`, 200),
           image: canon.ogUrl({ type: "entity", id: e.id }), url };
       }
@@ -67,7 +67,7 @@ export async function routeMeta(canon, pathname, params) {
       if (from && to) {
         const p = canon.findPath(from, to);
         if (p.hops.length) {
-          return { title: `Sūtra Path: ${cap(p.from.label)} → ${cap(p.to.label)} · Viśvarūpa`,
+          return { title: `Sūtra Path: ${cap(p.from.label)} → ${cap(p.to.label)} · Sūtra Atlas`,
             description: clip(`${p.hops.length} verse-cited hops across ${(p.texts ?? []).join(", ")}: ${p.nodes.filter((n) => n.type !== "verse").map((n) => n.label).join(" → ")}`, 220),
             image: canon.ogUrl({ type: "path", from, to }), url };
         }
@@ -79,7 +79,7 @@ export async function routeMeta(canon, pathname, params) {
       if (i >= 0) {
         const h = canon.hubDetail(i);
         const texts = conceptTexts(canon, h);
-        return { title: `${h.label} across ${texts.length} Sacred Texts · Concept Evolution · Viśvarūpa`,
+        return { title: `${h.label} across ${texts.length} Sacred Texts · Concept Evolution · Sūtra Atlas`,
           description: clip(`${canon.hubs[i].dev ? `${canon.hubs[i].dev} · ` : ""}${texts.join(" → ")}${h.note ? ` · ${h.note}` : ""}`, 220),
           image: canon.ogUrl({ type: "concept", hub: canon.hubSlug(h.id) }), url };
       }
@@ -97,20 +97,20 @@ export async function routeMeta(canon, pathname, params) {
 
 function packMeta(canon, p, url) {
   const c = p.counts;
-  return { title: `${p.title} · Viśvarūpa`,
+  return { title: `${p.title} · Sūtra Atlas`,
     description: clip(`${p.thesis} · ${fmt(c.spine_verses)} verses · ${fmt(c.entities)} entities · ${fmt(c.edges)} cited connections`, 220),
     image: canon.ogUrl({ type: "pack", slug: p.slug }), url };
 }
 async function hubMeta(canon, id, url) {
   const h = canon.hubDetail(canon.hubIx.get(id));
   const texts = [...new Set(h.members.map((m) => m.text).filter(Boolean))];
-  return { title: `${h.label} across ${texts.length} Sacred Texts · Viśvarūpa`,
+  return { title: `${h.label} across ${texts.length} Sacred Texts · Sūtra Atlas`,
     description: clip(`${h.note ? `${h.note} · ` : ""}${texts.join(" · ")}`, 220), image: canon.ogUrl({ type: "hub", id }), url };
 }
 async function chainMeta(canon, id, url) {
   const c = canon.chains.find((x) => x.id === id);
   if (!c) return null;
-  return { title: `${clip(canon.chainTitle(c), 90)} · Viśvarūpa`,
+  return { title: `${clip(canon.chainTitle(c), 90)} · Sūtra Atlas`,
     description: `Karma chain · ${canon.packs[c.pack].title} · ${c.links.length} hops, every hop verse-cited (${c.steps[0]?.[2] ?? ""} → ${c.steps[c.steps.length - 1]?.[2] ?? ""}).`,
     image: canon.ogUrl({ type: "chain", id }), url };
 }
@@ -121,7 +121,7 @@ export function injectMeta(html, m) {
     `<title>${esc(m.title)}</title>`,
     `<meta name="description" content="${esc(m.description)}" />`,
     `<link rel="canonical" href="${esc(m.url)}" />`,
-    `<meta property="og:type" content="website" />`, `<meta property="og:site_name" content="Viśvarūpa" />`,
+    `<meta property="og:type" content="website" />`, `<meta property="og:site_name" content="Sūtra Atlas" />`,
     `<meta property="og:locale" content="en_IN" />`,
     `<meta property="og:url" content="${esc(m.url)}" />`, `<meta property="og:title" content="${esc(m.title)}" />`,
     `<meta property="og:description" content="${esc(m.description)}" />`,

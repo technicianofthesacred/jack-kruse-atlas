@@ -73,7 +73,7 @@ export default function Renaissance() {
         eyebrow="Contribute · open source"
         title={<>Open <i>Renaissance</i></>}
       >
-        <p className="rn-banner-sub">Viśvarūpa is built in the open, and anyone can help it grow. Pick the way that suits you below:
+        <p className="rn-banner-sub">Sūtra Atlas builds on the open-source Viśvarūpa project. Pick the way that suits you below:
           the first two need no coding at all.</p>
       </EditorialBanner>
 
@@ -137,7 +137,7 @@ function WaysToHelp({ idx, onAdd, onDeepen }: { idx: SiteIndex | null; onAdd: ()
         <li className="rn-way">
           <span className="rn-way-tag">No coding · a few minutes</span>
           <h3 className="rn-way-t">Use it inside your AI assistant</h3>
-          <p>Connect Viśvarūpa to Claude, Cursor, Codex or another AI app, so its answers about these texts quote the real verses
+          <p>Connect Sūtra Atlas to Claude, Cursor, Codex or another AI app, so its answers about these texts quote the real verses
             instead of guessing. It is free and needs no key.</p>
           <div className="rn-way-cta"><button type="button" className="btn gilt" onClick={() => setMcpOpen(true)}>Add to your AI</button></div>
         </li>
@@ -187,7 +187,7 @@ function McpCard({ idx }: { idx: SiteIndex | null }) {
         <span className="eyebrow">For AI assistants · free · no key needed</span>
         <h2 className="display-2" id="rn-mcp-h">Let your AI quote the real verses</h2>
         <p>
-          Connect Viśvarūpa to Claude Desktop, Claude Code, Cursor, Codex, OpenCode or Windsurf through MCP, the standard way to give an
+          Connect Sūtra Atlas to Claude Desktop, Claude Code, Cursor, Codex, OpenCode or Windsurf through MCP, the standard way to give an
           AI assistant new tools. It can then search {texts} Sacred Texts, read verses, compare ideas, follow cause and effect and connect
           any two figures, and every answer links to the exact verse it comes from.
         </p>
@@ -436,7 +436,7 @@ function AddScripture({ idx }: { idx: SiteIndex | null }) {
           </div>
         </li>
       </ol>
-      <ul className="rn-auto" aria-label="What Viśvarūpa automates for you">
+      <ul className="rn-auto" aria-label="What the contribution tools automate for you">
         <li><b>Every verse numbered</b><span>from the source’s own numbering; every link must name a verse and quote it word for word</span></li>
         <li><b>Linked in automatically</b><span>{idx ? fmt(idx.bridges.hubs_multi_pack) : "…"} ideas and figures the texts already share (Dharma, Ātman, Śiva, Śakti, Prāṇa…) tie the new text to the others</span></li>
         <li><b>Ready to explore</b><span>its own cluster in the 3D Cosmos, plus chapters to read and a map of its people and ideas</span></li>

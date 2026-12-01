@@ -1,31 +1,20 @@
 // GET /api/meta?path=/explore/… – reached only through vercel.json's crawler rewrite (link-preview bots). Returns the
 // deployed index.html with route-specific Open Graph / Twitter tags; the SPA itself is untouched, so a visitor whose
 // browser happens to match still gets the full app.
-import { getCanon, siteUrl } from "./_lib/data.js";
+import { getCanon, deploymentOrigin, deploymentHeaders } from "./_lib/data.js";
 import { injectMeta, routeMeta } from "./_lib/meta.js";
 
-let shellP = null;
-
-/** the deployed index.html (this deployment first, then the production site); a bare shell if neither answers */
-function shell(request) {
-  if (!shellP) {
-    shellP = (async () => {
-      const bypass = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
-      const headers = { accept: "text/html", "user-agent": "visvarupa-meta/1", ...(bypass ? { "x-vercel-protection-bypass": bypass } : {}) };
-      for (const origin of new Set([new URL(request.url).origin, siteUrl()])) {
-        try {
-          const r = await fetch(`${origin}/index.html`, { headers });
-          const html = r.ok ? await r.text() : "";
-          if (html.includes("<head")) return html;
-        } catch {
-          /* next origin */
-        }
-      }
-      return "";
-    })();
-    shellP.then((h) => { if (!h) shellP = null; }, () => { shellP = null; });
+async function shell(request) {
+  const origin = deploymentOrigin(request);
+  try {
+    const headers = { accept: "text/html", "user-agent": "sutra-atlas-meta/1", ...deploymentHeaders(origin) };
+    const response = await fetch(`${origin}/index.html`, { headers, redirect: "error" });
+    const html = response.ok ? await response.text() : "";
+    if (html.includes("<head")) return html;
+  } catch {
+    // A crawler can still receive the route's metadata when the shell is unavailable.
   }
-  return shellP;
+  return "";
 }
 
 export async function GET(request) {

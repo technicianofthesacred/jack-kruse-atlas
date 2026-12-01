@@ -1,4 +1,5 @@
-import { existsSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, readFileSync, rmSync, watch } from "node:fs";
+import { execFileSync } from "node:child_process";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -12,13 +13,19 @@ const HOP = new Set(["connection", "content-length", "host", "transfer-encoding"
 const localApi = (): Plugin => {
   const mount = (mw: Connect.Server, dataDir: string) => {
     mw.use(async (req: IncomingMessage, res: ServerResponse, next: () => void) => {
-      const m = /^\/api\/(mcp|og|meta)(?=[/?]|$)/.exec(req.url ?? "");
+      const m = /^\/api\/(mcp|og|meta|editions)(?=[/?]|$)/.exec(req.url ?? "");
       if (!m) return next();
       try {
         process.env.VISVARUPA_DATA_DIR ??= dataDir;
         const mod = await import(pathToFileURL(resolve(__dirname, `../api/${m[1]}.js`)).href);
         const method = (req.method ?? "GET").toUpperCase();
-        const handler = mod[method] ?? mod.GET;
+        const handler = mod[method];
+        if (!handler) {
+          res.statusCode = 405;
+          res.setHeader("allow", Object.keys(mod).filter(k => /^[A-Z]+$/.test(k)).join(", "));
+          res.end();
+          return;
+        }
         const chunks: Buffer[] = [];
         if (method !== "GET" && method !== "HEAD") for await (const c of req) chunks.push(c as Buffer);
         const headers = new Headers();
@@ -42,6 +49,29 @@ const localApi = (): Plugin => {
   };
 };
 
+// Keep source edits visible immediately in the reader during local authoring.
+const atelierRegister = (): Plugin => ({
+  name: "atelier-source-register",
+  configureServer(server) {
+    const root = resolve(__dirname, "..");
+    const build = () => {
+      try {
+        execFileSync(process.execPath, [resolve(root, "atelier/build.mjs")], { cwd: root, stdio: "inherit" });
+      } catch {
+        server.config.logger.error("Atelier could not rebuild the source register. The last verified register is still available.");
+      }
+    };
+    let pending: ReturnType<typeof setTimeout>;
+    const watcher = watch(resolve(root, "packs"), { recursive: true }, (_event, file) => {
+      if (!file || !/^[^/\\]+[/\\]manifest\.json$/.test(file)) return;
+      clearTimeout(pending);
+      pending = setTimeout(build, 150);
+    });
+    build();
+    server.httpServer?.once("close", () => { clearTimeout(pending); watcher.close(); });
+  },
+});
+
 // The raw generated artwork (public/images/*.png, ~34 MB) is the *source* for pipeline/scripts/process_assets.py;
 // only the optimised WebP in public/assets ships. Vite copies all of public/ into dist/, so drop the originals.
 const dropRawImages = (): Plugin => ({
@@ -54,9 +84,8 @@ const dropRawImages = (): Plugin => ({
 
 // Absolute site URL for the Open Graph / Twitter tags in index.html (%VITE_SITE_URL%): share cards need absolute image
 // URLs. On Vercel this is the project's production domain (a custom domain once one is attached).
-process.env.VITE_SITE_URL ??= process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "https://visvarupa.vercel.app";
+const deploymentHost = process.env.VERCEL_URL ?? process.env.VERCEL_PROJECT_PRODUCTION_URL;
+process.env.VITE_SITE_URL ??= process.env.SUTRA_ATLAS_SITE_URL || (deploymentHost ? `https://${deploymentHost}` : "http://127.0.0.1:4186");
 
 // The number of Sacred Texts in the share-card copy (%VITE_SACRED_TEXTS% / %VITE_SACRED_TEXTS_LC%) is read from the
 // compiled data, never typed: crawlers do not run the app, so index.html gets it at build time.
@@ -72,7 +101,7 @@ process.env.VITE_SACRED_TEXTS_LC ??= nTexts && NUM[nTexts] ? textsPhrase.replace
 // three.js is reachable only through dynamic import() from the 3D Observatory, so it lands in its own lazy chunk.
 export default defineConfig({
   base: "/",
-  plugins: [react(), dropRawImages(), localApi()],
+  plugins: [react(), dropRawImages(), localApi(), atelierRegister()],
   build: {
     // hashed JS/CSS → dist/build/ (immutable). dist/assets/ holds the un-hashed copperplate WebP (revalidated).
     assetsDir: "build",

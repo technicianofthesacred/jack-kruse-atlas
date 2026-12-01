@@ -8,7 +8,7 @@
 // it is drawn – nothing overflows the plate.
 //
 // The caller (api/og.js) owns the data: it resolves a verse / entity / hub / chain / pack into an OgCard. This module
-// only composes the obsidian-and-gold plate: radial vignette, faint paper mottling, double antique-gold hairline frame
+// only composes the navy-and-saffron plate: radial vignette, faint paper mottling, double antique-gold hairline frame
 // with architectural corner ticks, the emblem watermark and the colophon.
 import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -39,8 +39,8 @@ const W = OG_WIDTH, H = OG_HEIGHT;
 
 // ── palette (web/src/styles.css, dark tokens) ────────────────────────────────────────────────────────────────────
 const C = {
-  bg: "#0b0a08", text: "#ece4d1", text2: "#c3b9a4", text3: "#8f8775", text4: "#5f594d",
-  gilt: "#c9a45c", gilt2: "#e3c584",
+  bg: "#111e36", text: "#faf7e9", text2: "#d4dfdf", text3: "#a2b2bb", text4: "#708590",
+  gilt: "#efbc77", gilt2: "#f6d496",
 };
 
 // ── files: Vercel sees includeFiles under cwd (= project root); local runs fall back to this module's location ──
@@ -331,7 +331,7 @@ function frame() {
 
 function colophon(footer) {
   const size = 12.5, ls = 3.6, max = 760;
-  const text = ellipsize(upper(footer || "Viśvarūpa · visvarupa.vercel.app"), "mono", size, max, ls);
+  const text = ellipsize(upper(footer || "Sūtra Atlas"), "mono", size, max, ls);
   const w = measure(text, "mono", size, ls);
   const y = H - 52, rule = 70;
   return textSvg(text, { x: W / 2, y, key: "mono", size, ls, fill: C.text3, anchor: "middle" })
@@ -408,7 +408,7 @@ const BOTTOM = H - 92; // above the colophon
 
 function layoutHome(card) {
   const accent = card.accent || C.gilt;
-  const parts = [eyebrow(card.eyebrow || "The cosmic form of Indian knowledge", { x: W / 2, y: 128, width: 900, anchor: "middle" }),
+  const parts = [eyebrow(card.eyebrow || "Classical Indian texts", { x: W / 2, y: 128, width: 900, anchor: "middle" }),
     `<path d="M${W / 2 - 34} 146h68" stroke="${accent}" stroke-opacity="0.85"/>`];
   const t = fit(clean(card.title), { key: "display", max: 150, min: 64, width: 960, maxLines: 1 });
   const [ts, th] = block(t, { x: W / 2, y: 166, lh: 1, fill: C.text, anchor: "middle" });
@@ -477,7 +477,7 @@ function layoutFigure(card) {
   const accent = card.accent || C.gilt;
   const parts = [];
   const width = W - 2 * MX;
-  const dflt = { pack: "Sacred Text", hub: "Across the Sacred Texts", entity: "Entity", page: "Viśvarūpa" }[card.type] ?? "";
+  const dflt = { pack: "Sacred Text", hub: "Across the Sacred Texts", entity: "Entity", page: "Sūtra Atlas" }[card.type] ?? "";
   parts.push(eyebrow(card.eyebrow || dflt, { x: MX, y: TOP + 34, width }));
   parts.push(`<path d="M${MX} ${TOP + 52}h56" stroke="${accent}" stroke-width="1.5"/>`);
   const t = fit(clean(card.title), { key: "display", max: card.type === "page" ? 96 : 112, min: 44, width, maxLines: 2 });
@@ -594,7 +594,7 @@ function normalise(card) {
   const TYPES = ["home", "verse", "entity", "hub", "chain", "pack", "page"];
   return {
     type: TYPES.includes(c.type) ? c.type : "page",
-    title: clean(cap(c.title, 300)) || "Viśvarūpa",
+    title: clean(cap(c.title, 300)) || "Sūtra Atlas",
     eyebrow: cap(c.eyebrow, 200), subtitle: cap(c.subtitle), dev: cap(c.dev, 900), iast: cap(c.iast, 900),
     en: cap(c.en), enBy: cap(c.enBy, 120), locus: cap(c.locus, 60), footer: cap(c.footer, 160),
     accent: /^#[0-9a-f]{3,8}$/i.test(String(c.accent ?? "")) ? c.accent : undefined,

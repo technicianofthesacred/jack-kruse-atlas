@@ -10,11 +10,21 @@ const { injectMeta, routeMeta } = await import("../_lib/meta.js");
 const HAVE_DATA = existsSync(`${process.env.VISVARUPA_DATA_DIR}/api-index.json`);
 
 const meta = async (u) => {
-  const url = new URL(u, "https://visvarupa.vercel.app");
+  const url = new URL(u, "http://127.0.0.1:4186");
   return routeMeta(await getCanon(), url.pathname, url.searchParams);
 };
 
 describe("routeMeta", { skip: !HAVE_DATA && "run `uv run visvarupa compile` first" }, () => {
+  test("metadata keeps the incoming host when requests share a warm instance", async () => {
+    for (const origin of ["http://127.0.0.1:4186", "http://localhost:5173"]) {
+      const canon = await getCanon(new Request(`${origin}/api/meta`));
+      const page = await routeMeta(canon, "/", new URLSearchParams());
+      assert.equal(page.url, `${origin}/`);
+      assert.equal(page.image, `${origin}/api/og?type=home`);
+      assert.match(page.title, /^Sūtra Atlas/);
+    }
+  });
+
   test("verse, hub, chain, pack and page links get their own card", async () => {
     assert.match((await meta("/explore/bhagavad-gita/read/2?v=bg:2.19")).image, /type=verse&locus=bg%3A2\.19/);
     assert.match((await meta("/?hub=canon:concept/maya")).image, /type=hub/);

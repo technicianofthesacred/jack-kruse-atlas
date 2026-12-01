@@ -26,7 +26,7 @@ import { useUI } from "../lib/store";
 import type { BridgesSummary, Hub, PackIndexEntry, SiteIndex, TextualLink } from "../lib/types";
 import Gallery from "./home/Gallery";
 import Glimpse from "./home/Glimpse";
-import Hero from "./home/Hero";
+import Hero, { Epigraph } from "./home/Hero";
 import StartHere from "./home/StartHere";
 import Trails from "./home/Trails";
 import Voices from "./home/Voices";
@@ -492,9 +492,6 @@ export default function CosmicMap({ route }: { route: Route }) {
   // land on the drawing itself (toolbar + map + panel), so the whole constellation is in view
   const scrollToMap = (smooth: boolean) =>
     (stageRef.current ?? mapRef.current)?.scrollIntoView({ behavior: smooth && !reducedMotion() ? "smooth" : "auto", block: "start" });
-  const scrollToStart = () =>
-    document.getElementById("start-here")?.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
-
   // arriving with ?hub= (a shared link, the palette, the drawer): bring the map into view
   const seenHub = useRef<string | undefined>(undefined);
   useEffect(() => {
@@ -553,13 +550,13 @@ export default function CosmicMap({ route }: { route: Route }) {
 
   return (
     <div className="home">
-      <Hero onExplore={scrollToStart} />
+      <Hero idx={idx} />
 
       <div className="page cm">
-        <StartHere idx={idx} />
+        <Gallery idx={idx} />
+        <StartHere />
         <Trails idx={idx} />
         <Glimpse idx={idx} />
-        <Gallery idx={idx} />
         <Divider />
 
         {/* ── the Unified Cross-Text Atlas ────────────────────── */}
@@ -752,6 +749,7 @@ export default function CosmicMap({ route }: { route: Route }) {
         </section>
 
         <Divider />
+        <Epigraph idx={idx} />
         <Voices />
       </div>
     </div>

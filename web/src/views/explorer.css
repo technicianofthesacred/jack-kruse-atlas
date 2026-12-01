@@ -1033,34 +1033,23 @@ button.ex-card-main:hover .ex-card-label { color: var(--gilt-2); }
 [id^="gloss-"] { scroll-margin-top: calc(var(--nav-h) + 56px); }
 @media (max-width: 600px) { .ex-jump { justify-content: center; } .ex-jump-pill { height: 28px; padding: 0 11px; font-size: 11.5px; } }
 
-/* ── reader below 1024 px: one full-width reading column; the speaker lane and "Across the canon" fold into two
-   accordion pills at the top of the chapter, every reading control a finger-sized target ── */
-.ex-rdrawers { display: none; }
+/* On a phone the text takes the full width. Chapter links lead directly to the supporting material. */
+.ex-reader-jumps { display: none; }
 @media (max-width: 1023.98px) {
   .ex-reader, .ex-reader.has-lane {
-    grid-template-columns: minmax(0, 1fr); grid-template-areas: "drawers" "lane" "canon" "text"; grid-template-rows: auto; gap: 14px;
+    grid-template-columns: minmax(0, 1fr); grid-template-areas: "jumps" "text" "lane" "canon";
+    grid-template-rows: auto; gap: 14px;
   }
-  .ex-rdrawers { grid-area: drawers; display: flex; flex-wrap: wrap; gap: 8px; }
-  .ex-rdrawer {
-    display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-2);
-    border-radius: 999px; background: var(--surface); color: var(--text-2); cursor: pointer; font: 500 13px/1 var(--f-sans);
-    transition: border-color .15s, background-color .15s, color .15s;
+  .ex-reader-jumps { grid-area: jumps; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .ex-reader-jumps a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 500; color: var(--gilt); }
+  .ex-reader-jumps a:hover { text-decoration: underline; }
+  .ex-lane, .ex-canon, .ex-canon:not(.has-pars) {
+    display: flex; flex-direction: column; position: static; max-height: none; overflow: visible; gap: 18px; padding: 14px;
+    border: 1px solid var(--line-2); border-radius: var(--r); background: var(--surface);
+    scroll-margin-top: calc(var(--nav-h) + 12px);
   }
-  .ex-rdrawer .n { font: 500 11.5px/1 var(--f-mono); color: var(--text-3); }
-  .ex-rdrawer .chev { margin-left: 2px; font-size: 10px; color: var(--text-3); transition: transform .2s var(--ease-out); }
-  .ex-rdrawer.on { border-color: var(--gilt-line); background: var(--gilt-soft); color: var(--text); }
-  .ex-rdrawer.on .chev { transform: rotate(180deg); color: var(--gilt); }
-  .ex-lane, .ex-canon, .ex-canon:not(.has-pars) { display: none; }
-  .ex-lane.is-open {
-    display: block; position: static; max-height: 52dvh; overflow-y: auto; overscroll-behavior: contain; padding: 12px 14px 6px;
-    border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface);
-  }
-  .ex-canon.is-open {
-    display: flex; position: static; max-height: none; gap: 22px; padding: 16px; border: 1px solid var(--line-2); border-radius: 10px;
-    background: var(--surface);
-  }
-  .ex-canon.is-open .ex-canon-extra { display: grid; }
-  .ex-canon.has-pars.is-open > .ex-canon-sec:first-child { padding: 0; border: 0; background: none; }
+  .ex-canon .ex-canon-extra { display: grid; }
+  .ex-canon.has-pars > .ex-canon-sec:first-child { padding: 0; border: 0; background: none; }
   .ex-text { max-width: none; }
   .ex-sacred .ex-iast { font-size: 16px; }
   .ex-sacred .ex-en, .ex-en, .ex-prose { font-size: 16.5px; }
@@ -1076,3 +1065,14 @@ button.ex-card-main:hover .ex-card-label { color: var(--gilt-2); }
   .ex-jump-pill { height: 40px; }
   .ex-seg-range { min-height: 32px; }
 }
+
+/* Atlas reading and study surfaces share the library’s mineral inks and fine rules. */
+.ex-canonpage .ex-hero { gap: 12px; margin-bottom: 32px; }
+.ex-canonpage .ex-hero .display-1 { font-size: clamp(38px, 5vw, 66px); letter-spacing: -.045em; }
+.ex-canonpage .ex-plate { border-radius: 5px; }
+.ex-canonpage .ex-plate-no { font-family: var(--f-mono); font-size: 10px; font-style: normal; }
+.ex-canonpage .ex-plate-top .eyebrow, .ex-canonpage .ex-plate-no { background: var(--surface); padding: 3px 6px; }
+.ex-readhead { margin-bottom: 28px; }
+.ex-reader .ex-sacred .ex-en { color: var(--text); }
+.ex-reader .ex-sacred .ex-iast { color: var(--gilt); }
+.ex-reader .ex-verse { border-bottom-color: var(--line-2); }

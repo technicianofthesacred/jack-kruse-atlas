@@ -2,7 +2,6 @@
 // two actions the desktop header carries as pills (Connect to AI · Scholar). Ink or parchment with the theme.
 // Closes on backdrop tap, ✕, Esc, or any navigation; focus moves into the sheet and back to the ☰ button.
 import { useEffect, useRef } from "react";
-import { Emblem } from "./Asset";
 
 export interface NavItem { label: string; href: string; on: boolean; /** one plain line: what the page is for */ hint?: string }
 
@@ -41,7 +40,7 @@ export function NavSheet({ items, onClose, onMcp, onScholar, scholarOpen }: {
     <div className="navsheet-scrim" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div ref={panel} className="navsheet" role="dialog" aria-modal="true" aria-label="Site menu" id="site-menu">
         <div className="navsheet-hd">
-          <span className="navsheet-brand"><Emblem size={22} /><span className="eyebrow">The cosmic form of Indian knowledge</span></span>
+          <span className="navsheet-brand"><img src="/atlas-mark.svg" width="28" height="28" alt="" /><b>Sūtra Atlas</b></span>
           <button className="btn icon navsheet-x" onClick={onClose} aria-label="Close menu">
             <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden><path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
           </button>

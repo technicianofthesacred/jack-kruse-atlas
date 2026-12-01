@@ -535,7 +535,7 @@ export default function Stage({ slug, focus, onSelect, variant, height, onRoute,
           <div className="obs-title" data-obs-avoid={compact ? undefined : ""} data-obs-inset={compact ? undefined : ""}>
             <div className="eyebrow">3D Cosmos</div>
             <h1 className="obs-h1">
-              {isoTitle ?? <>Viśvarūpa <i>· all {spell(u?.packs.length ?? 0)} Sacred Texts</i></>}
+              {isoTitle ?? <>Sūtra Atlas <i>· all {spell(u?.packs.length ?? 0)} Sacred Texts</i></>}
             </h1>
           </div>
 
@@ -729,7 +729,7 @@ function Legend({ model, pal, iso, onGalaxy }: { model: Model; pal: Palette; iso
   const u = model.u;
   return (
     <div className="stack obs-legend">
-      <h3 className="display-3">{iso !== null ? u.packs[iso].title : "Viśvarūpa"}</h3>
+      <h3 className="display-3">{iso !== null ? u.packs[iso].title : "Sūtra Atlas"}</h3>
       <div className="eyebrow">What you are looking at</div>
       <ul className="obs-legend-what">
         <li><b>Each point of light</b> is a person, place or idea named in a verse. The bigger and brighter it is, the more

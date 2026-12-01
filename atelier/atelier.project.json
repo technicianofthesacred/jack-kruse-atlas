@@ -1,0 +1,7 @@
+{
+  "schema": "mnstry.atelier-project-config@v1",
+  "name": "sutra-atlas",
+  "roots": { "workspace": "." },
+  "repos": [{ "name": "atlas", "path": "records", "readBoundary": "public" }],
+  "graph": { "outputPath": "knowledge.graph.json" }
+}

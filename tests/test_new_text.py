@@ -104,7 +104,7 @@ def test_new_text_validates_bridges_and_compiles(sandbox):
     assert joined, "a hub shared by both texts reaches the API index"
     assert out["sizes"]["api_index"]["gz"] < 600_000
     llms = (sandbox / "web/public/llms.txt").read_text(encoding="utf-8")
-    assert llms.startswith("# Viśvarūpa\n\n> ") and "/api/mcp" in llms and "Test Text A" in llms
+    assert llms.startswith("# Sūtra Atlas\n\n> ") and "/api/mcp" in llms and "Test Text A" in llms
 
 
 def test_new_text_parses_tsv_and_jsonl(sandbox):

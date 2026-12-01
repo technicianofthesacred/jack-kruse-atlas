@@ -4,15 +4,15 @@
 //   POST    JSON-RPC request(s) → application/json (or one SSE event when the client accepts only text/event-stream)
 //   GET     health / discovery JSON for people and probes; 405 to a client asking for an SSE stream
 //   OPTIONS CORS preflight · DELETE 405 (there is no session to end)
+import { siteUrl } from "./data.js";
 import { ToolError } from "./canon.js";
 import { getPrompt, PROMPTS, readResource, RESOURCE_TEMPLATES, resourceList, runTool, TOOL_NAMES, TOOLS } from "./tools.js";
 
 export const PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
-export const SERVER_INFO = { name: "visvarupa", title: "Viśvarūpa", version: "1.0.0", websiteUrl: "https://visvarupa.vercel.app" };
-const INSTRUCTIONS = "Viśvarūpa is a verse-cited knowledge graph of nine classical Indian Sacred Texts. Every answer carries exact "
-  + "verse loci (corpus:path, e.g. bg:2.47, mbh:6.24.47) and canonical visvarupa.vercel.app links: cite them. Quote Sanskrit and English "
-  + "only as the tools return them (never reconstruct a verse). English is Indian public domain (Ganguli, Dutt, Vivekananda) and is "
-  + "labelled verse- or section-aligned. Homonyms are flagged, never merged. Start with search_canon to find ids; get_verse, "
+const serverInfo = (site) => ({ name: "sutra-atlas", title: "Sūtra Atlas", version: "1.0.0", websiteUrl: site });
+const INSTRUCTIONS = "Sūtra Atlas is an edition of Viśvarūpa, a verse-cited knowledge graph of nine classical Indian Sacred Texts. Every answer carries exact "
+  + "verse loci (corpus:path, e.g. bg:2.47, mbh:6.24.47) and links to this edition. Cite the verse and link together. Quote Sanskrit and English "
+  + "only as the tools return them (never reconstruct a verse). Preserve the returned translator, licence, alignment and study-rendering status. Homonyms are flagged, never merged. Start with search_canon to find ids; get_verse, "
   + "get_entity_network, compare_concept, trace_karma_chain and find_sutra_path go deeper.";
 
 export const CORS = {
@@ -44,7 +44,7 @@ export async function dispatch(msg, getCanon, request) {
           protocolVersion: PROTOCOL_VERSIONS.includes(want) ? want : PROTOCOL_VERSIONS[1],
           capabilities: { tools: { listChanged: false }, resources: { listChanged: false, subscribe: false },
             prompts: { listChanged: false }, logging: {} },
-          serverInfo: SERVER_INFO,
+          serverInfo: serverInfo(siteUrl(request)),
           instructions: INSTRUCTIONS,
         });
       }
@@ -145,21 +145,21 @@ async function discovery(getCanon, request) {
   } catch (e) {
     error = String(e?.message ?? e);
   }
-  const site = canon?.site ?? SERVER_INFO.websiteUrl;
+  const site = canon?.site ?? siteUrl(request);
   const endpoint = `${site}/api/mcp`;
   return {
     status: canon ? "ok" : "degraded", ...(error ? { error } : {}),
-    server: SERVER_INFO, protocol: { versions: PROTOCOL_VERSIONS, transport: "streamable-http", stateless: true, auth: "none" },
+    server: serverInfo(site), protocol: { versions: PROTOCOL_VERSIONS, transport: "streamable-http", stateless: true, auth: "none" },
     endpoint, llms_txt: `${site}/llms.txt`,
     canon: canon ? canon.ix.totals : null,
     tools: TOOLS.map((t) => ({ name: t.name, title: t.title, description: t.description })),
     connect: {
-      claude_code: `claude mcp add --transport http visvarupa ${endpoint}`,
-      cursor: { mcpServers: { visvarupa: { url: endpoint } } },
-      claude_desktop: { mcpServers: { visvarupa: { command: "npx", args: ["-y", "mcp-remote", endpoint] } } },
-      codex: `[mcp_servers.visvarupa]\nurl = "${endpoint}"`,
-      opencode: { mcp: { visvarupa: { type: "remote", url: endpoint, enabled: true } } },
-      windsurf: { mcpServers: { visvarupa: { serverUrl: endpoint } } },
+      claude_code: `claude mcp add --transport http sutra-atlas ${endpoint}`,
+      cursor: { mcpServers: { "sutra-atlas": { url: endpoint } } },
+      claude_desktop: { mcpServers: { "sutra-atlas": { command: "npx", args: ["-y", "mcp-remote", endpoint, ...(endpoint.startsWith("http://") ? ["--allow-http"] : [])] } } },
+      codex: `[mcp_servers.sutra-atlas]\nurl = "${endpoint}"`,
+      opencode: { mcp: { "sutra-atlas": { type: "remote", url: endpoint, enabled: true } } },
+      windsurf: { mcpServers: { "sutra-atlas": { serverUrl: endpoint } } },
     },
     example: { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "get_verse", arguments: { locus: "bg:2.19" } } },
     licence: "Graph data CC BY 4.0 · code MIT",

@@ -216,9 +216,6 @@ function ReaderBody({ pack, books, table, manifest, index, read, locus }: {
 
   // ---- verse focus: scroll to the verse once the page has settled, pulse it (static under reduced motion) ----
   const [active, setActive] = useState<string | null>(target);
-  // below 1024 px the speaker lane and "Across the canon" fold into two accordion pills above the text
-  const [companion, setCompanion] = useState<"lane" | "canon" | null>(null);
-  const toggleCompanion = (k: "lane" | "canon") => setCompanion((c) => (c === k ? null : k));
   const [pulse, setPulse] = useState<string | null>(null);
   const cardRef = useRef<HTMLElement>(null);
   useEffect(() => setActive(target), [target]);
@@ -344,21 +341,12 @@ function ReaderBody({ pack, books, table, manifest, index, read, locus }: {
       </header>
 
       <div className={`ex-reader${segs.length || frames.loading ? " has-lane" : ""}`}>
-        <div className="ex-rdrawers" role="group" aria-label="Chapter companions">
-          {segs.length || frames.loading ? (
-            <button className={`ex-rdrawer${companion === "lane" ? " on" : ""}`} aria-expanded={companion === "lane"} aria-controls="ex-lane"
-              onClick={() => toggleCompanion("lane")}>
-              Who speaks <span className="n">({frames.loading ? "…" : fmt(segs.length)})</span><span className="chev" aria-hidden>▾</span>
-            </button>
-          ) : null}
-          <button className={`ex-rdrawer${companion === "canon" ? " on" : ""}`} aria-expanded={companion === "canon"} aria-controls="ex-canon"
-            onClick={() => toggleCompanion("canon")}>
-            In other texts <span className="n">({textual.loading ? "…" : fmt(pars.unitLevel.length + pars.byOtherUnit.reduce((a, x) => a + x.count, 0))})</span>
-            <span className="chev" aria-hidden>▾</span>
-          </button>
-        </div>
+        <nav className="ex-reader-jumps" aria-label="Chapter companions">
+          {segs.length || frames.loading ? <a href="#ex-lane">Who speaks ↓</a> : null}
+          <a href="#ex-canon">In other texts ↓</a>
+        </nav>
         {segs.length || frames.loading ? (
-          <aside id="ex-lane" className={`ex-lane${companion === "lane" ? " is-open" : ""}`} aria-label="Who speaks">
+          <aside id="ex-lane" className="ex-lane" aria-label="Who speaks">
             <div className="eyebrow ex-lane-hd">{frames.data ? "Who speaks to whom" : "Who speaks"}</div>
             {frames.loading ? <Loading h={140} /> : (
               <ol>
@@ -481,7 +469,7 @@ function ReaderBody({ pack, books, table, manifest, index, read, locus }: {
           )}
         </div>
 
-        <aside id="ex-canon" className={`ex-canon${hasPars ? " has-pars" : ""}${companion === "canon" ? " is-open" : ""}`} aria-label="In other texts">
+        <aside id="ex-canon" className={`ex-canon${hasPars ? " has-pars" : ""}`} aria-label="In other texts">
           <section className="ex-canon-sec">
             <div className="eyebrow ex-canon-hd"><span className="gilt" aria-hidden>∥</span> In other texts</div>
             {hasPars ? <Parallels pars={pars} index={index} /> : (
@@ -781,16 +769,15 @@ function VerseFocus({ cardRef, pack, table, manifest, corpus, unit, target, leve
         </p>
       ) : null}
 
-      {sources.length ? (
-        <footer className="ex-vfocus-src">
+      <footer className="ex-vfocus-src">
           <span className="eyebrow">Where this text comes from</span>
           {sources.map((s) => (
             <a key={s.id} href={s.url ?? undefined} target="_blank" rel="noopener noreferrer" title={s.licence ?? undefined}>
               {s.title} <span aria-hidden>↗</span>
             </a>
           ))}
+          <a href={href({ view: "explore", slug: pack.slug, tab: "sources" })}>Source register →</a>
         </footer>
-      ) : null}
     </section>
   );
 }

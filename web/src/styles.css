@@ -561,3 +561,63 @@ svg.title-plate { display: block; width: 100%; height: 100%; aspect-ratio: 3 / 2
   [data-reveal] { opacity: 1 !important; transform: none !important; }
   .draw-rule path { stroke-dashoffset: 0 !important; }
 }
+
+/* The atlas uses mineral inks on ivory for reading and a midnight ground for its maps. */
+:root {
+  --atlas-midnight: #101f33;
+  --atlas-navy: #172a43;
+  --atlas-teal: #1b665e;
+  --atlas-mint: #9bd3c7;
+  --atlas-saffron: #f3c57b;
+  --atlas-ivory: #f8f6ef;
+  --atlas-column: 1440px;
+  --atlas-gutter: clamp(22px, 5.4vw, 90px);
+  --obsidian: #101f33;
+  --f-display: "Cormorant Garamond", Georgia, serif;
+  --r: 5px;
+  --nav-bar: 62px;
+}
+:root, [data-theme="dark"], .obsidian, .studio-canvas {
+  --bg: #111e2d; --bg-2: #152437; --surface: #192c3c; --surface-2: #203447; --surface-3: #294154;
+  --line: #abc1c51a; --line-2: #abc1c532; --line-3: #abc1c550;
+  --text: #f2f0e6; --text-2: #cddbd8; --text-3: #9db4b9; --text-4: #879ca2;
+  --gilt: #8bcdbf; --gilt-2: #b9e6da; --gilt-soft: #8bcdbf16; --gilt-line: #8bcdbf74;
+  --bridge: #e4b467; --vignette: none;
+}
+[data-theme="light"] {
+  --bg: var(--atlas-ivory); --bg-2: #eeeee4; --surface: #fffdf7; --surface-2: #eeeee5; --surface-3: #e2e5dc;
+  --line: #21394c15; --line-2: #21394c2d; --line-3: #21394c50;
+  --text: #172b3b; --text-2: #3d5156; --text-3: #526469; --text-4: #657377;
+  --gilt: var(--atlas-teal); --gilt-2: #114d48; --gilt-soft: #1b665e0d; --gilt-line: #377b6f70;
+  --bridge: #85601a; --vignette: none;
+}
+.topnav {
+  background: var(--atlas-midnight); color: #f0f0e8; border-bottom: 1px solid #a6c5cd22;
+  padding-inline: max(16px, calc((100vw - var(--atlas-column)) / 2 + var(--atlas-gutter)));
+  gap: clamp(12px, 2vw, 30px);
+}
+.topnav .wordmark { align-items: center; gap: 9px; flex-shrink: 0; }
+.wordmark .atlas-mark { display: block; width: 35px; height: 35px; }
+.topnav .wordmark b { font-size: 29px; line-height: 1; letter-spacing: -.035em; }
+.topnav .navlinks { overflow: visible; gap: 1px; }
+.topnav .navlinks a { color: #b9c7ca; padding: 9px 9px; font-size: 12px; }
+.topnav .navlinks a:hover, .topnav .navlinks a.on { color: #fff9e9; }
+.topnav .navlinks a.on { border-color: var(--atlas-saffron); }
+.topnav .navactions { gap: 6px; }
+.topnav .btn { color: #dbe5e2; border-color: #81979d66; background: transparent; border-radius: 4px; }
+.topnav .btn:hover { color: #fff8e7; background: #24384a; }
+.topnav .nav-wide.gilt { color: var(--atlas-mint); border-color: #79b9a980; }
+.topnav .kbd { color: #c2d0d0; }
+.topnav :focus-visible { outline-color: var(--atlas-saffron); }
+.eyebrow { color: var(--gilt); font-family: var(--f-mono); letter-spacing: .12em; }
+@media (min-width: 900px) and (max-width: 1240px) {
+  .topnav { padding-inline: 22px; gap: 16px; }
+  .topnav .navlinks a { padding-inline: 7px; }
+}
+@media (max-width: 899px) {
+  .topnav { padding-inline: 18px; }
+  .topnav .navactions { margin-left: auto; }
+  .topnav .navlinks { display: none; }
+  .topnav .wordmark b { font-size: 27px; }
+}
+.navsheet-brand b { font: 600 25px/1 var(--f-display); letter-spacing: -.035em; }

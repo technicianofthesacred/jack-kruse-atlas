@@ -11,7 +11,7 @@ const { getCanon } = await import("../_lib/data.js");
 const { handleMcp } = await import("../_lib/mcp.js");
 const { parseLocus, fold } = await import("../_lib/canon.js");
 
-const SITE = "https://visvarupa.vercel.app";
+const SITE = "http://localhost";
 const HAVE_DATA = existsSync(`${process.env.VISVARUPA_DATA_DIR}/api-index.json`);
 
 let seq = 0;
@@ -35,7 +35,8 @@ describe("/api/mcp", { skip: !HAVE_DATA && "run `uv run visvarupa compile` first
   test("initialize negotiates the protocol and declares tools + resources", async () => {
     const { body } = await rpc("initialize", { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "test", version: "1" } });
     assert.equal(body.result.protocolVersion, "2025-06-18");
-    assert.equal(body.result.serverInfo.name, "visvarupa");
+    assert.equal(body.result.serverInfo.name, "sutra-atlas");
+    assert.equal(body.result.serverInfo.websiteUrl, SITE);
     assert.ok(body.result.capabilities.tools && body.result.capabilities.resources);
     const old = await rpc("initialize", { protocolVersion: "1999-01-01", capabilities: {} });
     assert.ok(old.body.result.protocolVersion.startsWith("20"));
@@ -67,7 +68,7 @@ describe("/api/mcp", { skip: !HAVE_DATA && "run `uv run visvarupa compile` first
       const top = r.structuredContent.results[0];
       assert.equal(fold(top.label), fold(label), `${q} → ${top.label}`);
       assert.ok(top.url.startsWith(SITE), top.url);
-      assert.match(r.content[0].text, /visvarupa\.vercel\.app/);
+      assert.ok(r.content[0].text.includes(SITE));
     }
     const scoped = await call("search_canon", { query: "arjuna", text: "ramayana", limit: 3 });
     assert.ok(scoped.structuredContent.results.every((x) => x.type !== "entity" || x.text === "Vālmīki Rāmāyaṇa"));
@@ -271,6 +272,8 @@ describe("/api/mcp", { skip: !HAVE_DATA && "run `uv run visvarupa compile` first
     assert.equal(g.status, 200);
     const d = await g.json();
     assert.equal(d.status, "ok");
+    assert.equal(d.endpoint, `${SITE}/api/mcp`);
+    assert.equal(d.server.websiteUrl, SITE);
     assert.equal(d.tools.length, 6);
     assert.equal(d.canon.texts, 9);
     const sse = await handleMcp(new Request("http://localhost/api/mcp", { headers: { accept: "text/event-stream" } }), getCanon);
@@ -291,10 +294,10 @@ describe("/api/mcp", { skip: !HAVE_DATA && "run `uv run visvarupa compile` first
 
   test("resources: list, read the canon overview and a verse template", async () => {
     const list = (await rpc("resources/list")).body.result.resources;
-    assert.ok(list.some((r) => r.uri === "visvarupa://canon"));
+    assert.ok(list.some((r) => r.uri === "sutra-atlas://canon"));
     const canon = (await rpc("resources/read", { uri: "visvarupa://canon" })).body.result.contents[0];
     assert.match(canon.text, /\d[\d,]* verses · \d[\d,]* entities/);
-    const verse = (await rpc("resources/read", { uri: "visvarupa://verse/bg:2.47" })).body.result.contents[0];
+    const verse = (await rpc("resources/read", { uri: "sutra-atlas://verse/bg:2.47" })).body.result.contents[0];
     assert.match(verse.text, /bg:2\.47/);
     assert.equal((await rpc("resources/read", { uri: "visvarupa://nope" })).body.error.code, -32002);
   });

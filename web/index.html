@@ -1,32 +1,32 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Viśvarūpa · The Cosmic Form of Indian Knowledge</title>
+    <title>Sūtra Atlas · An atlas of Sanskrit literature</title>
     <meta name="description" content="An open-source knowledge graph of the Mahābhārata, Rāmāyaṇa, Vedas, Upaniṣads, Bhagavad Gītā and Kashmir Śaivism. Every connection cites the Sanskrit verse it stands on." />
     <link rel="canonical" href="%VITE_SITE_URL%/" />
-    <!-- share card (Open Graph + X/Twitter); image rendered by pipeline/scripts/make_og.py -->
+    <!-- share card (Open Graph + X/Twitter); image rendered by the edition’s API card handler -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Viśvarūpa" />
+    <meta property="og:site_name" content="Sūtra Atlas" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
-    <meta property="og:title" content="Viśvarūpa · The Cosmic Form of Indian Knowledge" />
+    <meta property="og:title" content="Sūtra Atlas · An atlas of Sanskrit literature" />
     <meta property="og:description" content="%VITE_SACRED_TEXTS% in one open, verse-cited knowledge graph. Explore the 3D Cosmos, trace karma chains, and read every connection in the Sanskrit verse it stands on." />
-    <meta property="og:image" content="%VITE_SITE_URL%/og.jpg" />
-    <meta property="og:image:secure_url" content="%VITE_SITE_URL%/og.jpg" />
-    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image" content="%VITE_SITE_URL%/api/og" />
+    <meta property="og:image:secure_url" content="%VITE_SITE_URL%/api/og" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Viśvarūpa: The Cosmic Form of Indian Knowledge, an open, verse-cited knowledge graph of %VITE_SACRED_TEXTS_LC%" />
+    <meta property="og:image:alt" content="Sūtra Atlas, an open, verse-cited knowledge graph of %VITE_SACRED_TEXTS_LC%" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Viśvarūpa · The Cosmic Form of Indian Knowledge" />
+    <meta name="twitter:title" content="Sūtra Atlas · An atlas of Sanskrit literature" />
     <meta name="twitter:description" content="%VITE_SACRED_TEXTS% in one open, verse-cited knowledge graph. Every connection cites the Sanskrit verse it stands on." />
-    <meta name="twitter:image" content="%VITE_SITE_URL%/og.jpg" />
-    <meta name="twitter:image:alt" content="Viśvarūpa: The Cosmic Form of Indian Knowledge, an open, verse-cited knowledge graph of %VITE_SACRED_TEXTS_LC%" />
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <meta name="twitter:image" content="%VITE_SITE_URL%/api/og" />
+    <meta name="twitter:image:alt" content="Sūtra Atlas, an open, verse-cited knowledge graph of %VITE_SACRED_TEXTS_LC%" />
+    <link rel="icon" type="image/svg+xml" href="/assets/atlas-mark.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#090807" />
+    <meta name="theme-color" content="#111e36" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -43,10 +43,10 @@
     <style>
       /* the opening screen (#boot): covers the page from the first paint until the first page is ready (src/lib/boot.ts),
          so a reload never shows a half-built shell. Its seal appears only if the wait is long enough to notice. */
-      #boot { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: #0b0a08;
+      #boot { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: #111e36;
         transition: opacity .34s cubic-bezier(.2, .7, .2, 1), visibility 0s linear .34s; }
-      html[data-theme="light"] #boot { background: #f1ebdf; }
-      html.boot-obsidian #boot { background: #090807; }
+      html[data-theme="light"] #boot { background: #f8f6ef; }
+      html.boot-obsidian #boot { background: #111e36; }
       #boot.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
       .boot-in { display: grid; justify-items: center; gap: 18px; opacity: 0; animation: boot-in .6s ease-out .24s forwards; }
       .boot-seal { position: relative; display: grid; place-items: center; width: 64px; height: 64px; }
@@ -70,15 +70,15 @@
   <body>
     <div id="boot" aria-hidden="true">
       <div class="boot-in">
-        <div class="boot-seal"><span class="boot-ring"></span><img src="/assets/visvarupa-mark.webp" width="34" height="34" alt="" fetchpriority="high" /></div>
-        <span class="boot-t">Viśvarūpa</span>
+        <div class="boot-seal"><span class="boot-ring"></span><img src="/assets/atlas-mark.svg" width="34" height="34" alt="" fetchpriority="high" /></div>
+        <span class="boot-t">Sūtra Atlas</span>
         <a class="boot-slow" href="">Still opening · reload</a>
       </div>
     </div>
     <div id="root"></div>
     <noscript>
       <p style="max-width: 36rem; margin: 18vh auto; padding: 0 20px; font: 17px/1.6 Georgia, serif; text-align: center; color: #c3b9a4;">
-        Viśvarūpa lets you read India’s Sacred Texts and see how their people and ideas connect. Please turn on JavaScript to open it.
+        Sūtra Atlas lets you read India’s Sacred Texts and see how their people and ideas connect. Please turn on JavaScript to open it.
       </p>
     </noscript>
     <script>

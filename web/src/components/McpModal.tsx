@@ -1,4 +1,4 @@
-// "Connect Viśvarūpa to your AI": the remote MCP server in one obsidian-and-gold modal – one-click client snippets
+// "Connect Sūtra Atlas to your AI": the remote MCP server in one obsidian-and-gold modal – one-click client snippets
 // (Claude Code, Cursor, Claude Desktop, Codex / OpenCode, raw HTTP), the six grounded tools with prompts to try, and a
 // live tool call against this site's own /api/mcp rendered right here. Opened from the nav pill and Open Renaissance.
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
@@ -20,20 +20,20 @@ const CURL = `curl -s ${MCP_URL} \\
 const CLIENTS: { id: string; label: string; blocks: Block[] }[] = [
   // the no-code app first, its easiest route first
   { id: "claude-desktop", label: "Claude app", blocks: [
-    { caption: "Easiest: in the Claude app open Settings → Connectors → Add custom connector, name it Viśvarūpa, and paste this address", code: MCP_URL },
-    { caption: "Or, for advanced users: claude_desktop_config.json (Settings → Developer → Edit Config), bridged through mcp-remote", code: json({ mcpServers: { visvarupa: { command: "npx", args: ["-y", "mcp-remote", MCP_URL] } } }) },
+    ...(!["localhost", "127.0.0.1", "[::1]"].includes(new URL(MCP_URL).hostname) ? [{ caption: "In Claude, open Settings → Connectors → Add custom connector. Name it Sūtra Atlas and paste this address.", code: MCP_URL }] : []),
+    { caption: "Claude Desktop on this computer · Settings → Developer → Edit Config · claude_desktop_config.json", code: json({ mcpServers: { "sutra-atlas": { command: "npx", args: ["-y", "mcp-remote", MCP_URL, ...(MCP_URL.startsWith("http://") ? ["--allow-http"] : [])] } } }) },
   ] },
   { id: "claude-code", label: "Claude Code", blocks: [
-    { caption: "Run this once in a terminal; every Claude Code session can then use it", code: `claude mcp add --transport http visvarupa ${MCP_URL}` },
+    { caption: "Run this once in a terminal; every Claude Code session can then use it", code: `claude mcp add --transport http sutra-atlas ${MCP_URL}` },
     { caption: "Then type this inside Claude Code to check it is connected", code: "/mcp" },
   ] },
   { id: "cursor", label: "Cursor · Windsurf", blocks: [
-    { caption: "Cursor: add this to .cursor/mcp.json in a project, or ~/.cursor/mcp.json for every project", code: json({ mcpServers: { visvarupa: { url: MCP_URL } } }) },
-    { caption: "Windsurf: add this to ~/.codeium/windsurf/mcp_config.json", code: json({ mcpServers: { visvarupa: { serverUrl: MCP_URL } } }) },
+    { caption: "Cursor: add this to .cursor/mcp.json in a project, or ~/.cursor/mcp.json for every project", code: json({ mcpServers: { "sutra-atlas": { url: MCP_URL } } }) },
+    { caption: "Windsurf: add this to ~/.codeium/windsurf/mcp_config.json", code: json({ mcpServers: { "sutra-atlas": { serverUrl: MCP_URL } } }) },
   ] },
   { id: "codex", label: "Codex · OpenCode", blocks: [
-    { caption: "Codex · ~/.codex/config.toml", code: `[mcp_servers.visvarupa]\nurl = "${MCP_URL}"` },
-    { caption: "OpenCode · opencode.json", code: json({ $schema: "https://opencode.ai/config.json", mcp: { visvarupa: { type: "remote", url: MCP_URL, enabled: true } } }) },
+    { caption: "Codex · ~/.codex/config.toml", code: `[mcp_servers.sutra-atlas]\nurl = "${MCP_URL}"` },
+    { caption: "OpenCode · opencode.json", code: json({ $schema: "https://opencode.ai/config.json", mcp: { "sutra-atlas": { type: "remote", url: MCP_URL, enabled: true } } }) },
   ] },
   { id: "http", label: "For developers", blocks: [
     { caption: "Endpoint · stateless Streamable HTTP · JSON-RPC 2.0 · no key, read-only", code: MCP_URL },
@@ -43,17 +43,17 @@ const CLIENTS: { id: string; label: string; blocks: Block[] }[] = [
 
 const TOOLS: { name: string; sig: string; what: string; ask: string }[] = [
   { name: "search_canon", sig: "query, text?, kind?, limit?", what: "Search every text, even without accents: “krishna” finds Kṛṣṇa.",
-    ask: "Find every figure named Janaka across the Sacred Texts with Viśvarūpa, and say which are the same person." },
+    ask: "Find every figure named Janaka across the Sacred Texts with Sūtra Atlas, and say which are the same person." },
   { name: "get_verse", sig: "locus", what: "Read one verse: the Sanskrit, public-domain English, who speaks it, where it repeats, and a link.",
-    ask: "Read bg:2.19 with Viśvarūpa: the Sanskrit, Ganguli's English, who speaks, and its Mahābhārata parallel." },
+    ask: "Read bg:2.19 with Sūtra Atlas: the Sanskrit, Ganguli's English, who speaks, and its Mahābhārata parallel." },
   { name: "get_entity_network", sig: "entity_id, limit?", what: "Who and what a figure is linked to, verse by verse, and whether same-named figures are the same.",
     ask: "Who is Bhīṣma tied to, verse by verse? And is the Vedic Sītā the Rāmāyaṇa's Sītā?" },
   { name: "compare_concept", sig: "concept", what: "Follow one idea through every text that names it, with every verse cited.",
-    ask: "Compare how Māyā is treated across the Upaniṣads, Gītā, Devī Māhātmya, and Kashmir Śaivism using Viśvarūpa—cite every verse." },
+    ask: "Compare how Māyā is treated across the Upaniṣads, Gītā, Devī Māhātmya, and Kashmir Śaivism using Sūtra Atlas—cite every verse." },
   { name: "trace_karma_chain", sig: "query_or_id", what: "Follow a curse, boon or vow from cause to consequence, each step with its verse.",
-    ask: "Trace the curses on Karṇa hop by hop with Viśvarūpa, quoting the verse of each hop." },
+    ask: "Trace the curses on Karṇa hop by hop with Sūtra Atlas, quoting the verse of each hop." },
   { name: "find_sutra_path", sig: "from, to", what: "Find how any two people or ideas connect, through a chain of verses.",
-    ask: "Find the verse-cited thread from Bhīṣma to Naciketas with Viśvarūpa, and explain every hop." },
+    ask: "Find the verse-cited thread from Bhīṣma to Naciketas with Sūtra Atlas, and explain every hop." },
 ];
 
 const TESTS: { id: string; label: string; name: string; args: Record<string, string> }[] = [
@@ -164,7 +164,7 @@ function LiveTest() {
       <div className="mcp-live-hd">
         <div>
           <span className="eyebrow" id="mcp-live-h">Try it here first</span>
-          <p className="small muted">Sends a real request to Viśvarūpa, exactly as your AI would, and shows what comes back.</p>
+          <p className="small muted">Sends a real request to Sūtra Atlas, exactly as your AI would, and shows what comes back.</p>
         </div>
         <div className="row mcp-live-btns">
           {TESTS.map((t) => (
@@ -241,7 +241,7 @@ function Dialog({ onClose }: { onClose: () => void }) {
           <Emblem size={34} />
           <div className="mcp-hd-t">
             <span className="eyebrow">Free · no key · it only reads, never changes anything</span>
-            <h2 className="display-2" id="mcp-title">Add Viśvarūpa to your AI</h2>
+            <h2 className="display-2" id="mcp-title">Add Sūtra Atlas to your AI</h2>
           </div>
           <button ref={closeBtn} type="button" className="btn icon mcp-close" onClick={onClose} aria-label="Close">✕</button>
         </header>

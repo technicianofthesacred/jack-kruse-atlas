@@ -1,5 +1,5 @@
 // The six grounded MCP tools: JSON-Schema definitions, argument checks, and the Markdown every answer carries next to
-// its structured JSON. Each answer names its verse loci and canonical visvarupa links so an agent can cite them.
+// its structured JSON. Each answer names its verse loci and edition links so an agent can cite them.
 import { ToolError } from "./canon.js";
 
 const RO = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
@@ -9,7 +9,7 @@ export const TOOLS = [
   {
     name: "search_canon",
     title: "Search the Sacred Texts",
-    description: "Search all Sacred Texts of Viśvarūpa (Mahābhārata, Rāmāyaṇa, Vedas, Upaniṣads, Bhagavad Gītā, Kashmir Śaivism, "
+    description: "Search all Sacred Texts in Sūtra Atlas (Mahābhārata, Rāmāyaṇa, Vedas, Upaniṣads, Bhagavad Gītā, Kashmir Śaivism, "
       + "Aṣṭāvakra Gītā, Devī Māhātmya, Yoga Sūtras) for entities, cross-text hubs, named episodes and karma chains. Matching is "
       + "diacritic- and spelling-insensitive (krishna → Kṛṣṇa, bhishma → Bhīṣma, sakti → Śakti; Devanāgarī also works). Returns ids "
       + "to pass to the other tools, each with its first cited verse and a canonical link.",
@@ -152,7 +152,7 @@ export async function runTool(canon, name, args = {}) {
 }
 
 // ---------------------------------------------------------------- markdown
-const CITE = "Source: Viśvarūpa · graph data CC BY 4.0 · cite the verse locus and the link.";
+const CITE = "Sūtra Atlas · source graph: Viśvarūpa (CC BY 4.0) · cite the verse locus and the link.";
 const link = (label, url) => (url ? `[${label}](${url})` : label);
 const loc = (l, url) => (l ? link(`\`${l}\``, url) : "");
 const human = (p) => String(p).toLowerCase().replace(/_/g, " ").replace(/^co (occurs|cited)/, "co-$1");
@@ -202,7 +202,7 @@ function mdVerse(d) {
   }
   if (d.karma_chains.length) out.push(`**Karma-chain hops on this verse:**\n${d.karma_chains.slice(0, 6).map((c) => `- ${link(c.hop ?? c.title, c.url)}${c.causal ? ` (${c.causal})` : ""}`).join("\n")}`);
   if (d.first_cited_here.length) out.push(`**First cited here:** ${d.first_cited_here.map((e) => link(e.label, e.url)).join(", ")}`);
-  out.push(`${link("Open in the Viśvarūpa reader", d.url)}\n\n${CITE}`);
+  out.push(`${link("Open in the Sūtra Atlas reader", d.url)}\n\n${CITE}`);
   return out.join("\n\n");
 }
 
@@ -270,31 +270,31 @@ function mdPath(d) {
 // ---------------------------------------------------------------- resources (read-only Markdown views)
 export function resourceList(canon) {
   return [
-    { uri: "visvarupa://canon", name: "canon", title: "Viśvarūpa: the canon", mimeType: "text/markdown",
+    { uri: "sutra-atlas://canon", name: "canon", title: "Sūtra Atlas collection", mimeType: "text/markdown",
       description: "Every Sacred Text with live counts, the tools and the citation licence" },
-    { uri: "visvarupa://hubs", name: "hubs", title: "Cross-text hubs", mimeType: "text/markdown",
+    { uri: "sutra-atlas://hubs", name: "hubs", title: "Cross-text hubs", mimeType: "text/markdown",
       description: `All ${canon.hubs.length} hubs that join one figure, place or concept across texts` },
-    ...canon.packs.map((p) => ({ uri: `visvarupa://text/${p.slug}`, name: p.slug, title: p.title, mimeType: "text/markdown",
+    ...canon.packs.map((p) => ({ uri: `sutra-atlas://text/${p.slug}`, name: p.slug, title: p.title, mimeType: "text/markdown",
       description: `${p.title}: corpora, counts, sources and licences` })),
   ];
 }
 export const RESOURCE_TEMPLATES = [
-  { uriTemplate: "visvarupa://verse/{locus}", name: "verse", title: "A verse by locus", mimeType: "text/markdown", description: "Same as get_verse" },
-  { uriTemplate: "visvarupa://entity/{id}", name: "entity", title: "An entity network", mimeType: "text/markdown", description: "Same as get_entity_network" },
-  { uriTemplate: "visvarupa://concept/{concept}", name: "concept", title: "A concept across texts", mimeType: "text/markdown", description: "Same as compare_concept" },
-  { uriTemplate: "visvarupa://chain/{id}", name: "chain", title: "A karma chain", mimeType: "text/markdown", description: "Same as trace_karma_chain" },
+  { uriTemplate: "sutra-atlas://verse/{locus}", name: "verse", title: "A verse by locus", mimeType: "text/markdown", description: "Same as get_verse" },
+  { uriTemplate: "sutra-atlas://entity/{id}", name: "entity", title: "An entity network", mimeType: "text/markdown", description: "Same as get_entity_network" },
+  { uriTemplate: "sutra-atlas://concept/{concept}", name: "concept", title: "A concept across texts", mimeType: "text/markdown", description: "Same as compare_concept" },
+  { uriTemplate: "sutra-atlas://chain/{id}", name: "chain", title: "A karma chain", mimeType: "text/markdown", description: "Same as trace_karma_chain" },
 ];
 
 export async function readResource(canon, uri) {
   const u = String(uri ?? "");
-  const m = /^visvarupa:\/\/([a-z]+)(?:\/(.+))?$/.exec(u);
+  const m = /^(?:sutra-atlas|visvarupa):\/\/([a-z]+)(?:\/(.+))?$/.exec(u);
   if (!m) throw new ToolError(`Unknown resource “${u}”.`);
   const [, kind, raw] = m;
   const arg = raw ? decodeURIComponent(raw) : "";
   const fmt = (n) => Number(n ?? 0).toLocaleString("en-US");
   if (kind === "canon") {
     const t = canon.ix.totals;
-    return `# Viśvarūpa\n\n${t.texts} Sacred Texts · ${fmt(t.verses)} verses · ${fmt(t.entities)} entities · ${fmt(t.connections)} cited connections · `
+    return `# Sūtra Atlas\n\n${t.texts} Sacred Texts · ${fmt(t.verses)} verses · ${fmt(t.entities)} entities · ${fmt(t.connections)} cited connections · `
       + `${fmt(t.multi_text_hubs)} multi-text hubs · ${fmt(t.karma_chains)} karma chains\n\n`
       + canon.packs.map((p) => `- **${p.title}** (\`${p.id}\`, corpora ${p.corpora.map((c) => `\`${c.id}\``).join(", ")}): `
         + `${fmt(p.counts.spine_verses)} verses, ${fmt(p.counts.entities)} entities — ${canon.packUrl(p.slug)}`).join("\n")
@@ -333,9 +333,9 @@ export const PROMPTS = [
 export function getPrompt(name, args = {}) {
   const a = (k) => String(args?.[k] ?? "").trim() || `<${k}>`;
   const text = {
-    compare_across_texts: `Using the Viśvarūpa tools (compare_concept first, then get_verse for the key loci), compare how ${a("concept")} is treated across the Sacred Texts that attest it. Cite every verse by its locus and Viśvarūpa link, quote only what the tools return, and note any homonyms the tools flag.`,
-    explain_verse: `Using Viśvarūpa's get_verse, read ${a("locus")}: give the Sanskrit, the public-domain English (say whether it is verse- or section-aligned), the speaker and frame, and its cross-text parallels. Cite every locus with its link.`,
-    thread_between: `Using Viśvarūpa's find_sutra_path, trace the verse-cited thread from ${a("from")} to ${a("to")}. Explain each hop and cite the verse it stands on; open key verses with get_verse.`,
+    compare_across_texts: `Using the Sūtra Atlas tools (compare_concept first, then get_verse for the key loci), compare how ${a("concept")} is treated across the Sacred Texts that attest it. Cite every verse by its locus and Sūtra Atlas link, quote only what the tools return, and note any homonyms the tools flag.`,
+    explain_verse: `Using Sūtra Atlas’s get_verse, read ${a("locus")}: give the Sanskrit, the public-domain English (say whether it is verse- or section-aligned), the speaker and frame, and its cross-text parallels. Cite every locus with its link.`,
+    thread_between: `Using Sūtra Atlas’s find_sutra_path, trace the verse-cited thread from ${a("from")} to ${a("to")}. Explain each hop and cite the verse it stands on; open key verses with get_verse.`,
   }[name];
   if (!text) throw new ToolError(`Unknown prompt “${name}”.`);
   return { description: PROMPTS.find((p) => p.name === name).description, messages: [{ role: "user", content: { type: "text", text } }] };

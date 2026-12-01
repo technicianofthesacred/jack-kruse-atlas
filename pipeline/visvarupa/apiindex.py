@@ -23,6 +23,7 @@ byte-identical, and it is gzip-budgeted like every other compiled file.
 
 from __future__ import annotations
 
+import os
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -35,7 +36,7 @@ from .translit import dev_to_iast, iast_to_dev, match_key
 from .util import dumps, gz_size
 
 API_INDEX_BUDGET = 600_000  # gzip bytes
-SITE_URL = "https://visvarupa.vercel.app"
+LOCAL_SITE = "http://127.0.0.1:4186"
 MCP_PATH = "/api/mcp"
 ADJ_PER_NODE = 10  # strongest verse-cited ties kept per entity for path finding
 VERSE_ENTS = 3  # entities attached to each parallel verse (highest-ranked first)
@@ -332,8 +333,11 @@ def build_api_index(index_rows: list[dict], api_packs: dict[str, dict], hubs_out
               "textual_links": len(textual), "hub_links": bsum.get("hub_links", 0),
               "parallels": sum(1 for t in textual if t["p"] == "PARALLEL"),
               "resonances": sum(1 for t in textual if t["p"] == "RESONATES_WITH")}
+    host = os.getenv("VERCEL_URL") or os.getenv("VERCEL_PROJECT_PRODUCTION_URL")
+    site = (os.getenv("SUTRA_ATLAS_SITE_URL") or os.getenv("VITE_SITE_URL")
+            or (f"https://{host}" if host else LOCAL_SITE)).rstrip("/")
     return {
-        "contract": "visvarupa.api-index/1", "site": SITE_URL, "mcp": SITE_URL + MCP_PATH,
+        "contract": "visvarupa.api-index/1", "site": site, "mcp": site + MCP_PATH,
         "licence": {"data": "CC BY 4.0", "code": "MIT"}, "repo": repo, "totals": totals, "packs": packs, "kinds": kinds,
         "preds": preds,
         "ent_cols": ["id", "label", "kind", "rank", "first", "hub", "cited", "aka"], "ents": ents,
@@ -371,7 +375,7 @@ def render_llms_txt(api: dict) -> str:
     host = site.split("://")[-1]
     f = "{:,}".format
     lines = [
-        "# Viśvarūpa",
+        "# Sūtra Atlas",
         "",
         (f"> An open-source, federated knowledge graph of {t['texts']} classical Indian Sacred Texts: "
          f"{f(t['verses'])} verses, {f(t['entities'])} entities and {f(t['connections'])} connections, every one "
@@ -380,7 +384,7 @@ def render_llms_txt(api: dict) -> str:
          f"doctrinal resonances join their verses; {f(t['karma_chains'])} karma chains trace curses, boons and vows "
          "hop by hop."),
         "",
-        ("Viśvarūpa is a reference, not a commentary: every edge carries a verse locus (`corpus:path`, e.g. "
+        ("This edition uses the Viśvarūpa knowledge graph. Every edge carries a verse locus (`corpus:path`, e.g. "
          "`bg:2.47`, `mbh:6.24.47`, `vr:2.64.53`, `up:katha.1.2.19`, `rv:1.164.20`), Sanskrit is never retyped, and "
          "translations come only from Indian public-domain translators (K. M. Ganguli, M. N. Dutt, Swami Vivekananda, "
          "Swami Swarupananda). Where no such translation aligns verse by verse, a clearly labelled study rendering "
@@ -391,7 +395,7 @@ def render_llms_txt(api: dict) -> str:
         "## Remote MCP server (no key, no install)",
         "",
         (f"- [MCP endpoint]({api['mcp']}): stateless Streamable HTTP (JSON-RPC 2.0; MCP 2024-11-05 to 2025-11-25), "
-         f"read-only, no key. Claude Code: `claude mcp add --transport http visvarupa {api['mcp']}`"),
+         f"read-only, no key. Claude Code: `claude mcp add --transport http sutra-atlas {api['mcp']}`"),
     ]
     lines += [f"- `{name}({sig})`: {desc}" for name, sig, desc in TOOLS]
     lines += [
@@ -418,7 +422,7 @@ def render_llms_txt(api: dict) -> str:
         "",
         "## Licence and citation",
         "",
-        (f"- Graph data: CC BY 4.0. Cite as “Viśvarūpa ({host})” with the verse locus and the page link. Each source "
+        (f"- Graph data: CC BY 4.0. Cite the Viśvarūpa graph and the Sūtra Atlas edition ({host}) with the verse locus and page link. Each source "
          "text keeps its own licence; where a source cannot be redistributed (the BORI Critical Edition of the "
          "Mahābhārata), only verse addresses and short quotations are given. The Vedic Saṃhitās' and Kashmir Śaivism's Sanskrit comes from Sanskrit Wikisource (CC BY-SA 4.0), aligned verse by verse to the spine. `get_verse` returns each verse's "
          "Devanāgarī, IAST and English with the translator (or study-rendering label) and licence; quote them with "

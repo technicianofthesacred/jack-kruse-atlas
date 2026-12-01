@@ -11,11 +11,28 @@ const CACHE_MAX = 800; // parsed shards kept per warm instance (FIFO)
 const REPO = fileURLToPath(new URL("../..", import.meta.url));
 const CANDIDATES = [["web", "public", "data"], ["web", "dist", "data"], ["public", "data"], ["dist", "data"]];
 
-/** Canonical public origin for every link a tool returns (never a preview URL). */
-export function siteUrl() {
-  const env = process.env.VISVARUPA_SITE_URL
-    || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "");
-  return (env || SITE_DEFAULT).replace(/\/$/, "");
+/** Link to the edition handling this request. CLI callers use the configured deployment or local preview. */
+export function siteUrl(request) {
+  const deployment = process.env.VERCEL_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  return new URL(process.env.SUTRA_ATLAS_SITE_URL ||
+    request?.url || (deployment && `https://${deployment}`) || SITE_DEFAULT).origin;
+}
+
+/** Network reads use a configured deployment host. A local dev server can also read its own loopback shell. */
+export function deploymentOrigin(request) {
+  const deployment = process.env.VERCEL_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  if (deployment) return `https://${deployment}`;
+  if (process.env.SUTRA_ATLAS_SITE_URL) return new URL(process.env.SUTRA_ATLAS_SITE_URL).origin;
+  if (request) {
+    const url = new URL(request.url);
+    if (["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)) return url.origin;
+  }
+  return SITE_DEFAULT;
+}
+
+export function deploymentHeaders(origin) {
+  const bypass = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
+  return bypass && origin === `https://${process.env.VERCEL_URL}` ? { "x-vercel-protection-bypass": bypass } : {};
 }
 
 /** directory holding api-index.json on this machine, or null (on Vercel the data lives on the CDN) */
@@ -66,36 +83,29 @@ async function readRemote(origin, rel, headers) {
   return r.json();
 }
 
-let canonP = null;
+let cached = null;
 
-/** The Canon for this instance: local data if present, else this deployment's CDN, else (a protected preview with
- *  no bypass secret) the production site's data – every origin serves a self-consistent index + shard set. */
+/** Cache one edition at a time so a request through a different host gets links for that host. */
 export function getCanon(request) {
-  if (!canonP) {
-    canonP = (async () => {
+  const site = siteUrl(request);
+  if (cached?.site !== site) {
+    const canon = (async () => {
       const dir = localDataDir();
       if (dir) {
         const load = createLoader({ dir });
-        return new Canon(await mustIndex(load, dir), load, { site: siteUrl() });
+        return new Canon(await mustIndex(load, dir), load, { site });
       }
-      const bypass = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
-      const headers = bypass ? { "x-vercel-protection-bypass": bypass } : {};
-      const origins = [process.env.VISVARUPA_DATA_ORIGIN, request ? new URL(request.url).origin : null, siteUrl()]
-        .filter(Boolean).map((o) => o.replace(/\/$/, ""));
-      let last;
-      for (const origin of [...new Set(origins)]) {
-        try {
-          const load = createLoader({ origin, headers });
-          return new Canon(await mustIndex(load, origin), load, { site: siteUrl() });
-        } catch (e) {
-          last = e;
-        }
+      if (!process.env.VERCEL && !process.env.SUTRA_ATLAS_DATA_ORIGIN) {
+        throw new Error("Local data is missing. Run `uv run visvarupa compile`.");
       }
-      throw last ?? new Error("no data origin");
+      const origin = process.env.SUTRA_ATLAS_DATA_ORIGIN || deploymentOrigin(request);
+      const load = createLoader({ origin, headers: deploymentHeaders(origin) });
+      return new Canon(await mustIndex(load, origin), load, { site });
     })();
-    canonP.catch(() => { canonP = null; });
+    cached = { site, canon };
+    canon.catch(() => { if (cached?.canon === canon) cached = null; });
   }
-  return canonP;
+  return cached.canon;
 }
 
 async function mustIndex(load, where) {
@@ -106,5 +116,5 @@ async function mustIndex(load, where) {
 
 /** tests: forget the cached instance */
 export function resetCanon() {
-  canonP = null;
+  cached = null;
 }

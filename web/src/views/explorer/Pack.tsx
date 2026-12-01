@@ -12,6 +12,7 @@ import type { Metrics, PackIndexEntry } from "../../lib/types";
 import { spell } from "../home/words";
 import { CountUp, PlateBand } from "./Band";
 import { ExBar, Failure, prefersReducedMotion, traditionLabel, unitRoute, useLoad, type ExploreRoute } from "./common";
+import Sources from "./Sources";
 import ShelfTab from "./Shelf";
 import Studio from "./Studio";
 
@@ -25,6 +26,7 @@ const TABS: { key: PackTab; long: string; short: string; icon: ReactNode }[] = [
   { key: "3d", long: "3D view", short: "3D", icon: <TabGlyph d="M12 3 L20 7.5 L20 16.5 L12 21 L4 16.5 L4 7.5 Z M4 7.5 L12 12 L20 7.5 M12 12 L12 21" /> },
   { key: "shelf", long: "Books & chapters", short: "Chapters", icon: <TabGlyph d="M4 20 H20 M6 19 V6 M9.5 19 V4 M13 19 V8 M16.5 19 V5.5" /> },
   { key: "chains", long: "Karma Chains", short: "Chains", icon: <TabGlyph d="M3 12 H7 M10 12 H14 M17 12 H21 M7 9.5 L10 12 L7 14.5 M14 9.5 L17 12 L14 14.5" dots={[[3, 12], [21, 12]]} /> },
+  { key: "sources", long: "Sources", short: "Sources", icon: <TabGlyph d="M4 4H10Q12 4 12 6Q12 4 14 4H20V18H14Q12 18 12 20Q12 18 10 18H4Z M12 6V20" /> },
 ];
 /** the Karma Chains tab exists only where the compiled pack has chains (the two epics) */
 const hasChains = (p?: PackIndexEntry) => !!p && p.counts.karma_chains > 0;
@@ -91,6 +93,7 @@ export default function PackView({ route }: { route: ExploreRoute }) {
               </Suspense>
             </div>
           ) : null}
+          {pack && tab === "sources" ? <Sources slug={slug} /> : null}
           {pack && tab === "shelf" ? <ShelfTab pack={pack} metrics={metrics} /> : null}
           {pack && tab === "chains" ? <ChainsTab pack={pack} route={route} /> : null}
         </div>
@@ -100,6 +103,7 @@ export default function PackView({ route }: { route: ExploreRoute }) {
 }
 
 function tabNote(tab: PackTab, pack: PackIndexEntry, nTexts: number): string {
+  if (tab === "sources") return "";
   if (tab === "graph") return "Every person, place and idea in this text · click a dot to see its verses";
   if (tab === "3d") return `${pack.title.en ?? pack.slug} among ${nTexts ? `the ${spell(nTexts)}` : "all the"} Sacred Texts`;
   if (tab === "chains") return `${fmt(pack.counts.karma_chains)} chains of curses, boons, vows and conflicts · every link cites a verse`;

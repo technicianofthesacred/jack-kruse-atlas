@@ -17,6 +17,10 @@ export PYTHONUTF8=1
 echo "› compiling packs + bridges → web/public/data"
 uv run --frozen visvarupa compile --out web/public/data
 
+# Project the source manifests through Atelier before packaging the site.
+if [[ ! -d node_modules/@mnstry/atelier ]]; then npm ci --include=dev; fi
+npm run build:atelier
+
 cd web
 # Run the pnpm pinned in web/package.json "packageManager" (the lockfile needs it), not whatever pnpm the host
 # has preinstalled: corepack when it works, else npx.

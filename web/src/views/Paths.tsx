@@ -67,7 +67,7 @@ export default function Paths({ route }: { route: Extract<Route, { view: "paths"
         <span className="eyebrow">Find Connections · Sūtra Path</span>
         <h1 className="display-1">Six degrees of Indian philosophy</h1>
         <p className="sp-lede">
-          Pick any two people, places or ideas from the Sacred Texts. Viśvarūpa finds the shortest chain of links between them (a
+          Pick any two people, places or ideas from the Sacred Texts. Sūtra Atlas finds the shortest chain of links between them (a
           sūtra, a thread), and every step points to the verse it comes from. The chain can run through ideas shared by several
           texts, verses repeated in another text, or ties inside one text.
         </p>
@@ -130,7 +130,7 @@ function Result({ canon, res }: { canon: Canon; res: PathResult }) {
     const fs = slugOfNode(canon, res.from);
     return {
       type: "path",
-      packTitle: texts.length > 1 ? `${texts.length} Sacred Texts` : texts[0] ?? "Viśvarūpa",
+      packTitle: texts.length > 1 ? `${texts.length} Sacred Texts` : texts[0] ?? "Sūtra Atlas",
       from: { label: cap(res.from.label), text: textOfNode(canon, res.from), slug: fs ?? undefined, accent: res.from.type === "hub" ? "#e3c584" : accentOf(fs) },
       to: { label: cap(res.to.label), text: textOfNode(canon, res.to) },
       hops: res.hops.map((h, i) => {

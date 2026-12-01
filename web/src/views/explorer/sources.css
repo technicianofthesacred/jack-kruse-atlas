@@ -1,0 +1,17 @@
+.source-register { max-width: 1120px; }
+.source-register-head, .source-records li { display:flex; gap:1.5rem; align-items:center; justify-content:space-between; }
+.source-register-head h2 { margin:0; }
+.source-register-head .eyebrow { margin:0 0 .5rem; }
+.source-records { padding:0; list-style:none; margin:1.4rem 0; }
+.source-records li { padding:.85rem 0; border-block-start:1px solid var(--line-2); }
+.source-records h3 { margin:.2rem 0 0; color:var(--text); font-size:1.05rem; }
+.source-name,.source-rights { min-width:0; overflow-wrap:anywhere; }
+.source-rights { flex:0 1 38%; font-size:.86rem; color:var(--text-2); }
+.source-rights small { display:block; color:var(--text-3); }
+.source-credit { font-size:.82rem; color:var(--text-2); }
+.source-credit a,.source-register a:hover { text-decoration:underline; }
+@media(max-width:680px) {
+  .source-register-head { flex-wrap:wrap; gap:.6rem; }
+  .source-records li { display:grid; gap:.35rem; }
+  .source-rights small { display:inline; margin-left:.4rem; }
+}

@@ -39,7 +39,7 @@ export function pageOf(r: Route): { route: string; path: string } {
 }
 
 export function SiteAnalytics({ route }: { route: Route }) {
-  if (!import.meta.env.PROD) return null;
+  if (!import.meta.env.PROD || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) return null;
   const p = pageOf(route);
   return <Analytics route={p.route} path={p.path} />;
 }

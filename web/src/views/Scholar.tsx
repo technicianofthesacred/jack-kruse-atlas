@@ -310,7 +310,7 @@ async function retrieve(q: string, fallback: Hit[] | undefined, onPhase: (p: Pha
 
 // ── the model call ──────────────────────────────────────────────────────────────────────────────────────────
 const SYSTEM = [
-  "You are Viśvarūpa Scholar, a careful guide to a verse-cited knowledge graph of classical Indian texts",
+  "You are Sūtra Atlas Scholar, a careful guide to a verse-cited knowledge graph of classical Indian texts",
   "(Mahābhārata, Vālmīki Rāmāyaṇa, Bhagavad Gītā, principal Upaniṣads, Vedic Saṃhitās, Kashmir Śaivism and more).",
   "Answer ONLY from the subgraph supplied in the user message; do not use outside knowledge.",
   "Never invent, alter or extrapolate a verse address, name or event.",
@@ -362,7 +362,7 @@ async function callModel(provider: Provider, key: string, model: string, questio
   const headers: Record<string, string> = { "Content-Type": "application/json", Authorization: `Bearer ${key}` };
   if (provider === "openrouter") {
     headers["HTTP-Referer"] = location.origin;
-    headers["X-Title"] = "Visvarupa"; // header values must be ISO-8859-1: "Viśvarūpa" would make fetch() throw
+    headers["X-Title"] = "Sutra Atlas"; // header values must be ISO-8859-1: "Viśvarūpa" would make fetch() throw
   }
   const user = `Question: ${question}\n\nSubgraph retrieved from the Viśvarūpa graph (${g.lines.length} lines). ` +
     `"A —predicate→ B [address]" is an edge grounded in that verse; ■ heads an entity's neighbourhood; ` +
@@ -927,7 +927,7 @@ export default function Scholar() {
             </label>
             <p className="sc-privacy">
               Your key is stored only in this browser’s localStorage and is sent only from this browser to {P.label}.
-              Nothing is proxied, logged or stored on a Viśvarūpa server. Retrieval runs locally; only your question and a
+              Nothing is proxied, logged or stored on a Sūtra Atlas server. Retrieval runs locally; only your question and a
               compact, verse-cited subgraph (≤ {fmt(CAP)} characters) leave the page.
             </p>
           </div>

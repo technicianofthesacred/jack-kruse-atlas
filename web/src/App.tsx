@@ -23,7 +23,7 @@ const Scholar = lazy(() => import("./views/Scholar"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 const Paths = lazy(() => import("./views/Paths")); // the Sūtra Path finder (/paths)
 const Concepts = lazy(() => import("./views/Concepts")); // Concept Evolution tapestry (/concepts/<hub>)
-const McpModal = lazy(() => import("./components/McpModal")); // "Connect Viśvarūpa to your AI" (remote MCP server)
+const McpModal = lazy(() => import("./components/McpModal")); // "Connect Sūtra Atlas to your AI" (remote MCP server)
 const NotFound = lazy(() => import("./pages/NotFound")); // any path the app does not know
 
 /** the tab title of each view (a page that knows a better name – a pack, a chapter, a concept – sets its own) */
@@ -50,12 +50,12 @@ function PageReady() {
 // a narrow desktop header drops ("3D Cosmos" → "Cosmos"); below 900 px the links move into the ☰ sheet, where `hint`
 // says in one line what each page is for (it is also the desktop tooltip).
 const NAV: { view: Route["view"]; label: string; pre?: string; route: Route; also?: Route["view"][]; hint: string }[] = [
-  { view: "map", label: "Home", route: { view: "map" }, also: ["concepts"], hint: "What Viśvarūpa is, and where to begin" },
-  { view: "explore", label: "Texts", pre: "Sacred ", route: { view: "explore" }, also: ["chains", "compare"],
+  { view: "map", label: "Home", route: { view: "map" }, also: ["concepts"], hint: "Explore the atlas" },
+  { view: "explore", label: "Library", route: { view: "explore" }, also: ["chains", "compare"],
     hint: "Read each scripture chapter by chapter, in Sanskrit with English" },
   { view: "observatory", label: "Cosmos", pre: "3D ", route: { view: "observatory" }, hint: "Fly through every text, figure and idea in 3D" },
-  { view: "paths", label: "Connections", pre: "Find ", route: { view: "paths" }, hint: "Pick any two names and see how the verses link them" },
-  { view: "renaissance", label: "Contribute", route: { view: "renaissance" }, hint: "Use Viśvarūpa in your AI, suggest a text, or add one" },
+  { view: "paths", label: "Connections", route: { view: "paths" }, hint: "Pick any two names and see how the verses link them" },
+  { view: "renaissance", label: "Contribute", route: { view: "renaissance" }, hint: "Use Sūtra Atlas in your AI, suggest a text, or add one" },
   { view: "about", label: "About", route: { view: "about" }, hint: "Who made this, and the sources it rests on" },
 ];
 
@@ -78,7 +78,7 @@ function Shell() {
     <>
       <nav className="topnav">
         <NavProgress pending={pending} />
-        <a className="wordmark" href="/"><Emblem size={28} /><b>Viśvarūpa</b><span>The cosmic form of Indian knowledge</span></a>
+        <a className="wordmark" href="/"><img className="atlas-mark" src="/assets/atlas-mark.svg" width="34" height="34" alt="" /><b>Sūtra Atlas</b></a>
         <div className="navlinks">
           {NAV.map((n) => (
             <a key={n.view} href={href(n.route)} className={isOn(n) ? "on" : ""} aria-current={isOn(n) ? "page" : undefined} title={n.hint}>
@@ -95,9 +95,9 @@ function Shell() {
             <span className="nav-search-t">Search</span> <span className="kbd">⌘K</span>
           </button>
           <button className={`btn nav-wide ${scholarOpen ? "solid" : "gilt"}`} onClick={() => setScholarOpen(!scholarOpen)}
-            title="Scholar: ask in plain English, get a short answer with the verses it rests on"><span>Ask<span className="nav-long"> a question</span></span></button>
+            title="Scholar: ask in plain English, get a short answer with the verses it rests on"><span>Ask Scholar</span></button>
           <button className={`btn nav-wide nav-xwide ${mcpOpen ? "solid" : ""}`} onClick={() => setMcpOpen(true)}
-            title="Use Viśvarūpa inside Claude, Cursor, Codex and other AI apps (remote MCP server)" aria-haspopup="dialog">Add to your AI</button>
+            title="Use Sūtra Atlas inside Claude, Cursor, Codex and other AI apps (remote MCP server)" aria-haspopup="dialog">AI tools</button>
           <button className="btn icon nav-theme" onClick={toggleTheme} title="Toggle ink / parchment"
             aria-label={theme === "dark" ? "Switch to parchment (light) theme" : "Switch to ink (dark) theme"}>{theme === "dark" ? "☾" : "☼"}</button>
           <button className={`btn icon nav-menu${menuOpen ? " on" : ""}`} onClick={() => setMenuOpen(true)}

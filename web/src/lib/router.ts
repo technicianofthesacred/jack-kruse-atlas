@@ -11,7 +11,7 @@ import { useEffect, useLayoutEffect, useRef, useState, useTransition } from "rea
 
 /** Pack workspace tabs: the 2D studio graph (default), the Sacred Text inside the 3D Cosmos, books & shelf, and
  *  (Mahābhārata / Rāmāyaṇa only) the Karma Chains lens – curses, boons, vows, dharma conflicts traced verse by verse. */
-export type PackTab = "graph" | "3d" | "shelf" | "chains";
+export type PackTab = "graph" | "3d" | "shelf" | "chains" | "sources";
 
 export type Route =
   | { view: "map"; hub?: string }
@@ -30,8 +30,8 @@ export type Route =
   /** any path the app does not know (the 404 page) */
   | { view: "notfound"; path: string };
 
-/** Production origin for links that leave the browser (Copy Link, share cards, MCP snippets). */
-export const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, "") || "https://visvarupa.vercel.app";
+/** Origin of the edition open in the browser (Copy Link, share cards, MCP snippets). */
+export const SITE_URL = globalThis.location?.origin || import.meta.env.VITE_SITE_URL || "http://127.0.0.1:4186";
 
 /** paths the router never handles: the server owns them (functions, shards, art, hashed bundles, llms.txt) */
 const SERVER_PATH = /^\/(?:api|data|assets|build)(?:\/|$)|^\/(?:llms\.txt|og\.jpg|favicon\.png|apple-touch-icon\.png|robots\.txt)$/;
@@ -55,7 +55,7 @@ export function parse(loc: { pathname: string; search: string }): Route {
       }
       if (q.get("v")) r.locus = q.get("v")!;
       const tab = q.get("tab");
-      if (tab === "graph" || tab === "3d" || tab === "shelf" || tab === "chains") r.tab = tab;
+      if (tab === "graph" || tab === "3d" || tab === "shelf" || tab === "chains" || tab === "sources") r.tab = tab;
       if (q.get("sel")) r.sel = q.get("sel")!;
       if (q.get("chain")) r.chain = q.get("chain")!;
       return r;
@@ -140,7 +140,7 @@ export function href(r: Route): string {
   }
 }
 
-/** Absolute production URL of a route (what Copy Link and share cards carry). */
+/** Absolute URL of a route (what Copy Link and share cards carry). */
 export const canonicalUrl = (r: Route): string => SITE_URL + href(r);
 
 /** the current app location as href() writes it (path + query) */

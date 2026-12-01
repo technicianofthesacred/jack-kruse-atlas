@@ -9,11 +9,11 @@ const host = (site) => site.replace(/^https?:\/\//, "");
 export function homeCard(canon) {
   const t = canon.ix.totals;
   return {
-    type: "home", eyebrow: "The cosmic form of Indian knowledge", title: "Viśvarūpa",
+    type: "home", eyebrow: "An atlas of Sanskrit literature", title: "Sūtra Atlas",
     subtitle: `${t.texts} Sacred Texts · ${fmt(t.verses)} Verses · ${fmt(t.connections)} Cited Connections`,
     stats: [{ value: fmt(t.texts), label: "Sacred Texts" }, { value: fmt(t.verses), label: "Verses" },
       { value: fmt(t.entities), label: "Entities" }, { value: fmt(t.multi_text_hubs), label: "Cross-text hubs" }],
-    footer: `VIŚVARŪPA · ${host(canon.site)}`,
+    footer: `SŪTRA ATLAS · ${host(canon.site)}`,
   };
 }
 
@@ -40,7 +40,7 @@ export function conceptTexts(canon, detail) {
 /** card spec for the query, or null when the query names nothing that exists (the caller falls back to home) */
 export async function cardFor(canon, q) {
   const type = q.get("type") || "home";
-  const footer = `VIŚVARŪPA · ${host(canon.site)}`;
+  const footer = `SŪTRA ATLAS · ${host(canon.site)}`;
   if (type === "home") return homeCard(canon);
   if (type === "verse") {
     const L = parseLocus(q.get("locus"));
@@ -147,7 +147,7 @@ export async function cardFor(canon, q) {
   if (type === "page") {
     const page = PAGES[q.get("page") ?? ""];
     if (!page) return null;
-    return { type: "page", eyebrow: "Viśvarūpa", title: page[0].replace(/ · Viśvarūpa$/, ""), subtitle: page[1], footer };
+    return { type: "page", eyebrow: "Sūtra Atlas", title: page[0].replace(/ · Sūtra Atlas$/, ""), subtitle: page[1], footer };
   }
   return null;
 }

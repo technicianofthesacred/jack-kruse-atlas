@@ -26,7 +26,7 @@ export class ErrorBoundary extends Component<{ resetKey: string; children: React
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
-    console.error("Viśvarūpa: a page failed to render", error, info.componentStack);
+    console.error("Sūtra Atlas: a page failed to render", error, info.componentStack);
     revealApp(); // never leave the opening screen over a failure
     if (CHUNK.test(error.message)) reloadForStaleChunk();
   }
@@ -45,12 +45,12 @@ export class ErrorBoundary extends Component<{ resetKey: string; children: React
         <h1 className="display-2">This page could not open.</h1>
         <p className="lede">
           {stale
-            ? "Viśvarūpa was updated while this tab was open, so part of this page is no longer on the server. Reloading fetches the current version."
+            ? "Sūtra Atlas was updated while this tab was open, so part of this page is no longer on the server. Reloading fetches the current version."
             : "An unexpected error stopped this page from rendering. Reloading usually fixes it; every other page still works."}
         </p>
         <div className="row">
           <button className="btn solid" onClick={() => location.reload()}>Reload this page</button>
-          <a className="btn" href="/">Return to Viśvarūpa</a>
+          <a className="btn" href="/">Return to Sūtra Atlas</a>
         </div>
         <p className="mono small muted route-fail-msg">{error.message}</p>
       </div>

@@ -7,7 +7,7 @@ const DEV = "य एनं वेत्ति हन्तारं यश्च
 const IAST = "ya enaṃ vetti hantāraṃ yaścainaṃ manyate hatam | ubhau tau na vijānīto nāyaṃ hanti na hanyate ||";
 
 const CARDS = {
-  home: { type: "home", title: "Viśvarūpa", subtitle: "9 Sacred Texts · 138,214 Verses · 171,627 Cited Connections",
+  home: { type: "home", title: "Sūtra Atlas", subtitle: "9 Sacred Texts · 138,214 Verses · 171,627 Cited Connections",
     stats: [{ value: "9", label: "Sacred Texts" }, { value: "138,214", label: "Verses" }] },
   verse: { type: "verse", title: "Bhagavad Gītā 2.19", locus: "bg:2.19", eyebrow: "Bhagavad Gītā · Chapter 2 · Kṛṣṇa → Arjuna",
     dev: DEV, iast: IAST, bridges: ["mbh:6.24.19", "up:katha.1.2.19"] },

@@ -1,14 +1,14 @@
-// Tab titles in the same "X · Viśvarūpa" pattern the crawler cards use (api/_lib/meta.js). The shell sets a
+// Tab titles in the same "X · Sūtra Atlas" pattern the crawler cards use (api/_lib/meta.js). The shell sets a
 // route-level default on every page change; a page that knows a better name (a pack, a chapter, a concept) claims
 // its path with useTitle, and the shell's default never overwrites a claimed path afterwards.
 import { useEffect } from "react";
 
-export const SITE = "Viśvarūpa";
-export const HOME_TITLE = "Viśvarūpa · The Cosmic Form of Indian Knowledge";
+export const SITE = "Sūtra Atlas";
+export const HOME_TITLE = "Sūtra Atlas · An atlas of Sanskrit literature";
 
 let owner: string | null = null; // the path whose page has set its own title
 
-/** "A · B · Viśvarūpa" (empty parts dropped) */
+/** "A · B · Sūtra Atlas" (empty parts dropped) */
 export const titled = (...parts: (string | null | undefined | false)[]): string => [...parts.filter(Boolean), SITE].join(" · ");
 
 /** the shell's route-level title; a page that claimed this path keeps its own */

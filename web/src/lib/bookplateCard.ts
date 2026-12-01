@@ -1,13 +1,12 @@
 // Copperplate bookplate share cards – one zero-dependency Canvas 2D renderer for verses, karma chains and entities.
 //
 // Two formats: Story / WhatsApp Status (1080×1350, 4:5) and X / LinkedIn landscape (1200×630, 1.91:1), exported at
-// 2× pixel density. The plate is always obsidian (the site's dark tokens, whatever the page theme): deep #0B0A08
+// 2× pixel density. The plate is always navy (the atlas dark palette in both page themes): deep #111E36
 // ground, a fine tiled archival grain (a small tile at very low alpha keeps the PNG small), a soft vignette, a double
-// antique-gold hairline frame with architectural corner ticks, the Viśvarūpa emblem as a faint watermark, and the
-// colophon VIŚVARŪPA · <host>. Every text block is wrapped with measureText and shrunk to fit (then clamped with an
+// antique-gold hairline frame with architectural corner ticks, the Sūtra Atlas compass as a faint watermark, and the
+// colophon SŪTRA ATLAS · <host>. Every text block is wrapped with measureText and shrunk to fit (then clamped with an
 // ellipsis as a last resort), so nothing ever leaves the frame. Text is drawn only from the data it is given – the
 // renderer never invents Sanskrit, English or loci.
-import { assetUrl } from "../components/Asset";
 import { SITE_URL } from "./router";
 
 export type CardFormat = "story" | "landscape";
@@ -90,13 +89,13 @@ export interface ConceptCard extends CardBase {
 export type BookplateSpec = VerseCard | ChainCard | EntityCard | PathCard | ConceptCard;
 
 
-// ---------------------------------------------------------------- palette & type (the obsidian tokens)
-const INK = "#0b0a08";
-const TEXT = "#ece4d1";
-const TEXT2 = "#c3b9a4";
-const TEXT3 = "#8f8775";
-const GILT = "#c9a45c";
-const GILT2 = "#e3c584";
+// ---------------------------------------------------------------- palette & type (the atlas dark palette)
+const INK = "#111e36";
+const TEXT = "#faf7e9";
+const TEXT2 = "#d4dfdf";
+const TEXT3 = "#a2b2bb";
+const GILT = "#efbc77";
+const GILT2 = "#f6d496";
 const VERMILION = "#d2643f";
 const MECH = new Set(["curse", "boon", "vow", "prophecy", "dilemma", "conflict"]);
 
@@ -115,7 +114,7 @@ const HOST = (() => {
   try {
     return new URL(SITE_URL).host;
   } catch {
-    return "visvarupa.vercel.app";
+    return "127.0.0.1:4186";
   }
 })();
 
@@ -144,7 +143,7 @@ function emblem(): Promise<HTMLImageElement | null> {
     img.decoding = "async";
     img.onload = () => resolve(img);
     img.onerror = () => resolve(null);
-    img.src = assetUrl("visvarupa-emblem");
+    img.src = "/assets/atlas-mark.svg";
   }).then(async (img) => {
     try {
       await img?.decode();
@@ -183,9 +182,9 @@ function ground(W: number, H: number): HTMLCanvasElement {
   g.fillStyle = INK;
   g.fillRect(0, 0, w, h);
   const glow = g.createRadialGradient(w / 2, h * 0.42, 0, w / 2, h * 0.42, Math.max(w, h) * 0.62);
-  glow.addColorStop(0, "rgba(201,164,92,0.075)");
-  glow.addColorStop(0.55, "rgba(201,164,92,0.02)");
-  glow.addColorStop(1, "rgba(201,164,92,0)");
+  glow.addColorStop(0, "rgba(239,188,119,0.075)");
+  glow.addColorStop(0.55, "rgba(239,188,119,0.02)");
+  glow.addColorStop(1, "rgba(239,188,119,0)");
   g.fillStyle = glow;
   g.fillRect(0, 0, w, h);
   const vig = g.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.36, w / 2, h / 2, Math.hypot(w, h) * 0.56);
@@ -397,8 +396,8 @@ function ornament(ctx: Ctx, cx: number, y: number, w: number): void {
   const half = w / 2;
   for (const dir of [-1, 1]) {
     const g = ctx.createLinearGradient(cx, y, cx + dir * half, y);
-    g.addColorStop(0, "rgba(201,164,92,0.85)");
-    g.addColorStop(1, "rgba(201,164,92,0)");
+    g.addColorStop(0, "rgba(239,188,119,0.85)");
+    g.addColorStop(1, "rgba(239,188,119,0)");
     ctx.strokeStyle = g;
     ctx.beginPath();
     ctx.moveTo(cx + dir * 11, y);
@@ -449,9 +448,9 @@ function chrome(ctx: Ctx, W: number, H: number, scale: number, story: boolean, l
   const gapIn = story ? 9 : 7;
   ctx.save();
   ctx.lineWidth = 0.8;
-  ctx.strokeStyle = "rgba(201,164,92,0.58)";
+  ctx.strokeStyle = "rgba(239,188,119,0.58)";
   ctx.strokeRect(m, m, W - 2 * m, H - 2 * m);
-  ctx.strokeStyle = "rgba(201,164,92,0.26)";
+  ctx.strokeStyle = "rgba(239,188,119,0.26)";
   ctx.strokeRect(m + gapIn, m + gapIn, W - 2 * (m + gapIn), H - 2 * (m + gapIn));
   ctx.strokeStyle = GILT;
   ctx.lineWidth = 1.6;
@@ -466,14 +465,14 @@ function chrome(ctx: Ctx, W: number, H: number, scale: number, story: boolean, l
     // a small square notch on the inner frame's corner
     ctx.save();
     ctx.lineWidth = 0.8;
-    ctx.strokeStyle = "rgba(201,164,92,0.7)";
+    ctx.strokeStyle = "rgba(239,188,119,0.7)";
     const ix = x + dx * gapIn, iy = y + dy * gapIn;
     ctx.strokeRect(ix - (dx > 0 ? 0 : 6), iy - (dy > 0 ? 0 : 6), 6, 6);
     ctx.restore();
   }
   // mid-edge ticks (architectural setting-out marks)
   ctx.lineWidth = 1;
-  ctx.strokeStyle = "rgba(201,164,92,0.55)";
+  ctx.strokeStyle = "rgba(239,188,119,0.55)";
   const t = story ? 10 : 8;
   for (const [x, y, vx, vy] of [[W / 2, m, 0, -1], [W / 2, H - m, 0, 1], [m, H / 2, -1, 0], [W - m, H / 2, 1, 0]] as const) {
     ctx.beginPath();
@@ -500,11 +499,11 @@ function header(ctx: Ctx, fr: Frame, eyebrow: string, pill: string | null, accen
     ph = ps + (fr.story ? 18 : 13);
     const px = fr.right - pw;
     ctx.save();
-    ctx.strokeStyle = "rgba(201,164,92,0.62)";
+    ctx.strokeStyle = "rgba(239,188,119,0.62)";
     ctx.lineWidth = 1;
     roundRect(ctx, px, y, pw, ph, 3);
     ctx.stroke();
-    ctx.fillStyle = "rgba(201,164,92,0.07)";
+    ctx.fillStyle = "rgba(239,188,119,0.07)";
     ctx.fill();
     setFace(ctx, PILL, ps);
     ctx.fillStyle = GILT2;
@@ -544,12 +543,12 @@ function ellipsize2(ctx: Ctx, f: Face, size: number, s: string, maxW: number): s
 
 const COLO: Face = { fam: "display", weight: 600, spacing: 0.34 };
 const HOSTF: Face = { fam: "sans", weight: 500, spacing: 0.12 };
-/** colophon: ─── VIŚVARŪPA · host ─── ; returns its top y */
+/** colophon: ─── SŪTRA ATLAS · host ─── ; returns its top y */
 function colophon(ctx: Ctx, fr: Frame): number {
   const cs = fr.story ? 21 : 16;
   const hs = fr.story ? 15 : 12;
   const y = fr.bottom;
-  const a = "VIŚVARŪPA", dot = "  ·  ";
+  const a = "SŪTRA ATLAS", dot = "  ·  ";
   const wa = measure(ctx, COLO, cs, a), wd = measure(ctx, HOSTF, hs, dot), wh = measure(ctx, HOSTF, hs, HOST);
   const total = wa + wd + wh;
   let x = fr.W / 2 - total / 2;
@@ -567,7 +566,7 @@ function colophon(ctx: Ctx, fr: Frame): number {
   ctx.fillText(HOST, x, y - 1);
   // flanking hairlines
   ctx.save();
-  ctx.strokeStyle = "rgba(201,164,92,0.35)";
+  ctx.strokeStyle = "rgba(239,188,119,0.35)";
   ctx.lineWidth = 0.75;
   const gapX = fr.story ? 26 : 18, len = fr.story ? 120 : 90;
   const my = y - cs * 0.32;
@@ -730,7 +729,7 @@ function drawChain(ctx: Ctx, fr: Frame, s: ChainCard, top: number, bottom: numbe
     const ys = shown.map((_, j) => y1 + rowH * (j + 0.5));
     // the thread
     ctx.save();
-    ctx.strokeStyle = "rgba(201,164,92,0.75)";
+    ctx.strokeStyle = "rgba(239,188,119,0.75)";
     ctx.lineWidth = 1.5;
     for (let j = 0; j + 1 < shown.length; j++) {
       ctx.setLineDash("gap" in shown[j] || "gap" in shown[j + 1] ? [3, 5] : []);
@@ -787,7 +786,7 @@ function drawChain(ctx: Ctx, fr: Frame, s: ChainCard, top: number, bottom: numbe
     return { x: x0 + (x1 - x0) * t, y: yMid - amp * Math.sin(Math.PI * t) };
   });
   ctx.save();
-  ctx.strokeStyle = "rgba(201,164,92,0.75)";
+  ctx.strokeStyle = "rgba(239,188,119,0.75)";
   ctx.lineWidth = 1.4;
   for (let j = 0; j + 1 < m; j++) {
     ctx.setLineDash("gap" in shown[j] || "gap" in shown[j + 1] ? [3, 5] : []);
@@ -931,7 +930,7 @@ function drawPath(ctx: Ctx, fr: Frame, s: PathCard, top: number, bottom: number)
   const y1 = drawStack(ctx, headLaid, fr.W / 2, top, maxW) + (story ? 40 : 20);
   const areaH = bottom - y1;
   const thread = (dashed: boolean) => {
-    ctx.strokeStyle = dashed ? "rgba(201,164,92,0.6)" : "rgba(201,164,92,0.8)";
+    ctx.strokeStyle = dashed ? "rgba(239,188,119,0.6)" : "rgba(239,188,119,0.8)";
     ctx.setLineDash(dashed ? [4, 5] : []);
   };
   if (story) {
@@ -1113,7 +1112,7 @@ function drawConcept(ctx: Ctx, fr: Frame, s: ConceptCard, top: number, bottom: n
     const x = x0 + c * (colW + colGap), y = yStart + rowH * (j + 0.5);
     // hairline under each row
     ctx.save();
-    ctx.strokeStyle = "rgba(201,164,92,0.18)";
+    ctx.strokeStyle = "rgba(239,188,119,0.18)";
     ctx.lineWidth = 0.75;
     ctx.beginPath();
     ctx.moveTo(x, y + rowH / 2 - 1);
@@ -1160,19 +1159,19 @@ function drawConcept(ctx: Ctx, fr: Frame, s: ConceptCard, top: number, bottom: n
 function facesOf(spec: BookplateSpec): [Face, string][] {
   if (spec.type === "path") {
     const labels = [spec.from.label, ...spec.hops.map((h) => h.label)].join(" ");
-    const base0: [Face, string][] = [[EYEBROW, "SŪTRA PATH · HOPS"], [PILL, "0123456789 hops"], [COLO, "VIŚVARŪPA"], [HOSTF, HOST]];
+    const base0: [Face, string][] = [[EYEBROW, "SŪTRA PATH · HOPS"], [PILL, "0123456789 hops"], [COLO, "SŪTRA ATLAS"], [HOSTF, HOST]];
     return [...base0, [TITLE, `${spec.from.label} → ${spec.to.label}`], [SMALL, "HOPS SACRED TEXTS SHARED HUB VERSE PARALLEL DOCTRINAL RESONANCE CAUSAL STRUCTURAL ↳"],
       [ENI, `${spec.texts.join(" ")}… more …`], [LABELF, labels], [TEXTF, spec.texts.join(" ").toUpperCase()],
       [LOCF, spec.hops.map((h) => h.locus ?? "").join(" ") || "a"], [{ fam: "sans", weight: 600 }, "0123456789"],
       [{ fam: "display", weight: 600 }, "0123456789"]];
   }
   if (spec.type === "concept") {
-    const base0: [Face, string][] = [[EYEBROW, `${spec.kind} SACRED TEXTS`.toUpperCase()], [PILL, "0123456789 texts"], [COLO, "VIŚVARŪPA"], [HOSTF, HOST]];
+    const base0: [Face, string][] = [[EYEBROW, `${spec.kind} SACRED TEXTS`.toUpperCase()], [PILL, "0123456789 texts"], [COLO, "SŪTRA ATLAS"], [HOSTF, HOST]];
     return [...base0, [TITLE, `${spec.label}`], ...(spec.dev ? [[DEV, spec.dev] as [Face, string]] : []), [SMALL, "ACROSS SACRED TEXTS EACH ANCHORED TO ITS VERSE"],
       [LABELF, spec.texts.map((t) => t.title).join(" ")], [LOCF, spec.texts.map((t) => t.locus ?? "").join(" ") || "a"],
       [{ fam: "sans", weight: 600, spacing: 0.04 }, "0123456789"], [ENI, `${spec.note ?? ""} … and more`]];
   }
-  const base: [Face, string][] = [[EYEBROW, spec.packTitle.toUpperCase()], [PILL, "bg:2.19"], [COLO, "VIŚVARŪPA"], [HOSTF, HOST]];
+  const base: [Face, string][] = [[EYEBROW, spec.packTitle.toUpperCase()], [PILL, "bg:2.19"], [COLO, "SŪTRA ATLAS"], [HOSTF, HOST]];
   if (spec.type === "verse") {
     return [...base, [SPEAK, `${spec.speaker ?? ""}${spec.addressee ?? ""}`.toUpperCase() || "A"], [DEV, spec.dev ?? "अ"],
       [IAST, spec.iast ?? "ā"], [EN, `${spec.en ?? ""}${(spec.linked ?? []).join(" ")}` || "a"], [ENI, `${spec.unitLabel ?? ""}${spec.note ?? ""}` || "a"],
@@ -1249,7 +1248,7 @@ export function bookplateFilename(spec: BookplateSpec, format: CardFormat): stri
   const key = spec.type === "verse" ? spec.locus : spec.type === "chain" ? `${spec.slug ?? ""}-${spec.id}`
     : spec.type === "path" ? `path-${spec.from.label}-${spec.to.label}` : spec.type === "concept" ? `concept-${spec.hubId.split("/").pop()}` : spec.id;
   const safe = key.normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-zA-Z0-9.]+/g, "-").replace(/^-+|-+$/g, "");
-  return `visvarupa-${safe || spec.type}-${format}.png`;
+  return `sutra-atlas-${safe || spec.type}-${format}.png`;
 }
 
 export async function downloadBookplate(spec: BookplateSpec, format: CardFormat, filename = bookplateFilename(spec, format)): Promise<Blob> {

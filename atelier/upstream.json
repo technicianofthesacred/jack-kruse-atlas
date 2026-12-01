@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/HimanshuMohanty-Git24/visvarupa",
+  "revision": "93ba7c1be51d440704b1ebae5b8b25567be05178",
+  "manifests": {
+    "ashtavakra-gita": "4462d92e792d96549f673d29d087ddf7d60bdeb0",
+    "bhagavad-gita": "28161663621ec020d0f1651e9c4ee47c4ca63e78",
+    "devi-mahatmya": "861f945aa1d048b30eac0b7902c5a21cb74a506c",
+    "kashmiri-shaivism": "b42c1ceb270d7154039518e21a09eb29fde8ca77",
+    "mahabharata": "3cbc33b411abbeca3a25c389f0e994ec1cfda44c",
+    "ramayana": "308326806cadbbd223d622cbcaf6d6ad7f6a614f",
+    "upanishads": "0076d7a704a69601aeb2ab2a749d9bf85c5166c6",
+    "vedas": "7b514d16f33c50e51ea703c5147379e83c4b0ccc",
+    "yoga-sutras": "4e50a7c7c44c72eed23cb8535beb02fffdeccd9d"
+  }
+}
