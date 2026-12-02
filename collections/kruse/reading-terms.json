@@ -87,7 +87,8 @@
     "aliases": [
       "suprachiasmatic nucleus",
       "vasoactive intestinal peptide",
-      "SCN"
+      "SCN",
+      "VIP"
     ],
     "paragraphs": [
       "The suprachiasmatic nucleus (SCN) is a cluster of clock cells in the brain. Vasoactive intestinal peptide (VIP) is one of the chemical messages those cells exchange. Sara Aton and colleagues recorded individual neurons from mice missing VIP or its receptor. Many cells lost their daily firing rhythm. Others still cycled but drifted apart. This explains why the essay gives a messenger between cells so much attention."
@@ -339,7 +340,8 @@
     "aliases": [
       "polarization of light",
       "polarized light",
-      "polarizing filter"
+      "polarizing filter",
+      "polarization effect"
     ],
     "paragraphs": [
       "Polarization describes the direction in which the electric field of a light wave oscillates. A polarizing filter selects a direction, and reflection from a surface can partly polarize light. These optical properties give readers a way to test Kruse’s distinction between sunlight and manufactured light. His health interpretation is a separate claim."
@@ -425,5 +427,692 @@
     "source": "https://www.govinfo.gov/app/details/PLAW-107publ56",
     "label": "U.S. Government Publishing Office, Public Law 107-56",
     "graphConceptId": "patriot-act"
+  },
+  "dive-reflex": {
+    "title": "Dive reflex",
+    "aliases": [
+      "dive reflex",
+      "diving reflex",
+      "diving response"
+    ],
+    "paragraphs": [
+      "The heartbeat can slow when the face meets cold water, especially during a breath hold. Blood vessels in parts of the body can also narrow. These changes help conserve oxygen during submersion.",
+      "In the interview, the host asks Kruse to explain this reflex during a discussion of cold exposure. A useful distinction is what you would measure: a slower pulse is evidence for a cardiovascular response; extra heat production is a different outcome. The adult immersion experiments linked here measured the heart response."
+    ],
+    "source": "https://pubmed.ncbi.nlm.nih.gov/636078/",
+    "label": "Human diving-reflex experiment",
+    "next": [
+      "thermogenesis",
+      "ct7"
+    ]
+  },
+  "abraham-flexner": {
+    "title": "Abraham Flexner",
+    "aliases": [
+      "Abraham Flexner"
+    ],
+    "paragraphs": [
+      "Abraham Flexner was the educator who investigated medical schools in the United States and Canada for the Carnegie Foundation. His 1910 report compared schools’ admissions requirements, laboratories, teaching and opportunities to learn from patients.",
+      "The interviewer asks what Flexner actually did. The report itself lets a reader see his judgments about particular schools and the standards behind them. A separate historical question is who paid for later reforms and how those changes affected access to medical training."
+    ],
+    "source": "https://archive.carnegiefoundation.org/publications/pdfs/elibrary/Carnegie_Flexner_Report.pdf",
+    "label": "Flexner’s original 1910 report",
+    "next": [
+      "flexner-report",
+      "carnegie-foundation"
+    ]
+  },
+  "erwin-schrodinger": {
+    "title": "Erwin Schrödinger",
+    "aliases": [
+      "Erwin Schrödinger",
+      "Erwin Schrodinger",
+      "Schrödinger",
+      "Schrodinger"
+    ],
+    "paragraphs": [
+      "Erwin Schrödinger was a physicist who asked how a tiny piece of matter could preserve hereditary information across generations. In his 1944 book What Is Life?, he imagined an “aperiodic crystal”: a durable structure whose parts could form a sequence varied enough to carry instructions.",
+      "Kruse brings the book into a discussion of the origins of quantum biology. The sequence idea explains its appeal to biologists before the structure of DNA was known. It is a conceptual argument about heredity; a proposed effect of light on cells still requires its own experimental evidence."
+    ],
+    "source": "https://www.cambridge.org/core/books/what-is-life/A876185F2DB06FF5C2CC67C9A60DAD7F",
+    "label": "Schrödinger’s What Is Life?, Cambridge University Press",
+    "next": []
+  },
+  "cambrian-explosion": {
+    "title": "Cambrian explosion",
+    "aliases": [
+      "Cambrian explosion"
+    ],
+    "paragraphs": [
+      "The Cambrian explosion is the relatively rapid appearance and diversification of many animal groups in the fossil record beginning roughly 540 million years ago. “Rapid” here means millions of years. Fossils preserve traces of earlier animals as well.",
+      "Kruse moves from oxygen and sunlight to the emergence of animal forms. Keep two clocks in view: this diversification occurred much later than the major rise of atmospheric oxygen roughly 2.4 billion years ago. A fossil record of diversification identifies a pattern; it takes additional evidence to isolate its causes."
+    ],
+    "source": "https://naturalhistory.si.edu/education/teaching-resources/life-science/early-life-earth-animal-origins",
+    "label": "Smithsonian timeline of early animal life",
+    "next": []
+  },
+  "tca-cycle": {
+    "title": "TCA cycle",
+    "aliases": [
+      "TCA cycle",
+      "TCA",
+      "citric acid cycle",
+      "Krebs cycle"
+    ],
+    "paragraphs": [
+      "The tricarboxylic acid cycle, also called the citric acid or Krebs cycle, is a repeating sequence of chemical reactions. In human cells, it takes in carbon from fuels and transfers electrons to carriers. Other reactions use the carriers to help make ATP, the cell’s readily usable energy currency.",
+      "Kruse mentions the cycle before discussing a historical proposal about proteins behaving as semiconductors. Recognizing the name tells you when the topic changes: tracing how carbon and electrons move during metabolism is a different experiment from measuring electrical conduction in a protein."
+    ],
+    "source": "https://www.nobelprize.org/uploads/2018/06/krebs-lecture.pdf",
+    "label": "Hans Krebs’s Nobel lecture on the citric acid cycle",
+    "next": []
+  },
+  "acdf": {
+    "title": "Anterior cervical discectomy and fusion (ACDF)",
+    "aliases": [
+      "ACDF",
+      "anterior cervical discectomy and fusion"
+    ],
+    "paragraphs": [
+      "The name describes a neck operation. “Anterior” means the surgeon approaches from the front. “Discectomy” means removing a disc. “Fusion” means joining the neighboring vertebrae so that they heal together. Removing the disc can give a compressed nerve more room.",
+      "Kruse uses the abbreviation while discussing how hospitals pay for spine surgery. His account includes his own operating times and estimates of hospital revenue. Understanding the operation helps separate that financial argument from the clinical reason a particular patient might undergo surgery."
+    ],
+    "source": "https://www.orthoinfo.org/bodypart/neck/cervical-radiculopathy-surgical-treatment-options/",
+    "label": "American Academy of Orthopaedic Surgeons guide to cervical surgery",
+    "next": []
+  },
+  "qed": {
+    "title": "Quantum electrodynamics (QED)",
+    "aliases": [
+      "QED",
+      "quantum electrodynamics"
+    ],
+    "paragraphs": [
+      "Quantum electrodynamics is the theory of how light and electrically charged matter interact. For example, it lets physicists calculate how likely a photon is to scatter from an electron. An account of photons exchanging energy with electrons is one way quantum physics enters everyday optics.",
+      "Kruse names Richard Feynman and the 1965 physics prize when explaining his intellectual influences. Feynman shared that prize with Sin-Itiro Tomonaga and Julian Schwinger. Applying their theory to a specific tissue calls for identifying which light and which molecules interact, and what would count as a measurable result."
+    ],
+    "source": "https://www.feynmanlectures.caltech.edu/info/other/Feynmans_Nobel_Lecture.pdf",
+    "label": "Feynman’s Nobel lecture on quantum electrodynamics",
+    "next": [
+      "photoelectric-effect",
+      "erwin-schrodinger"
+    ]
+  },
+  "rpe": {
+    "title": "Retinal pigment epithelium (RPE)",
+    "aliases": [
+      "RPE",
+      "retinal pigment epithelium"
+    ],
+    "paragraphs": [
+      "The retinal pigment epithelium is a thin sheet of pigmented cells immediately behind the retina’s light-sensing cells. It supports those cells, including by clearing shed material from their outer segments. Its location helps explain why damage to a supporting layer can affect vision.",
+      "In the interview, Kruse asks what is pigmented at the back of the eye and compares its response to light with chlorophyll. A map of human RPE cells shows their shape and position. It does not test the proposed rotation in light or show that the eye carries out photosynthesis."
+    ],
+    "source": "https://www.nih.gov/news-events/news-releases/retinal-cell-map-could-advance-precise-therapies-blinding-diseases",
+    "label": "NIH account of the human retinal pigment epithelium map",
+    "next": []
+  },
+  "alexander-hamilton": {
+    "title": "Alexander Hamilton",
+    "aliases": [
+      "Alexander Hamilton"
+    ],
+    "paragraphs": [
+      "As the first U.S. secretary of the Treasury, Alexander Hamilton proposed a national bank. The First Bank of the United States received its charter in 1791. Its functions included handling federal funds and supporting the young nation’s financial system.",
+      "The conversation invokes Hamilton and Thomas Jefferson during a much broader argument about money. Their disagreement concerned, among other issues, whether the Constitution authorized Congress to establish a bank. That historical dispute gives context for the reference; claims about modern inflation need evidence from a different period."
+    ],
+    "source": "https://www.federalreservehistory.org/essays/first-bank-of-the-us",
+    "label": "Federal Reserve History on the First Bank",
+    "next": [
+      "federalist-papers"
+    ]
+  },
+  "andrew-wakefield": {
+    "title": "Andrew Wakefield",
+    "aliases": [
+      "Andy Wakefield",
+      "Andrew Wakefield"
+    ],
+    "paragraphs": [
+      "Andy is a familiar form of Andrew. Here both names refer to Andrew Wakefield, a coauthor of a 1998 medical case series that became associated with the claim that the measles, mumps and rubella (MMR) vaccine causes autism. The Lancet fully retracted the paper in 2010.",
+      "The speaker’s reference identifies a person at an event. The separate scientific question is whether rates of autism differ after vaccination. A large Danish cohort study comparing vaccinated and unvaccinated children found no association between MMR vaccination and autism."
+    ],
+    "source": "https://pubmed.ncbi.nlm.nih.gov/12421889/",
+    "label": "Danish population study of MMR vaccination and autism",
+    "next": []
+  },
+  "etf": {
+    "title": "Exchange-traded fund (ETF)",
+    "aliases": [
+      "ETF",
+      "exchange-traded fund"
+    ],
+    "paragraphs": [
+      "An exchange-traded fund pools assets and divides ownership into shares that trade on an exchange. In Bitcoin discussions, the everyday label “ETF” can also refer to a spot Bitcoin exchange-traded product structured as a trust. Its shares give investors exposure to the asset’s market price.",
+      "The speaker calls this “paper Bitcoin” and proposes that the product suppresses Bitcoin’s price. Shares in a trust and coins held directly are indeed different things. Testing the price claim would require evidence about trades and price formation beyond identifying the product’s legal structure."
+    ],
+    "source": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/ETPBulletinSeptember2024",
+    "label": "SEC investor bulletin on Bitcoin and Ether exchange-traded products",
+    "next": []
+  },
+  "placebo-effect": {
+    "title": "Placebo and nocebo effects",
+    "aliases": [
+      "placebo effect",
+      "nocebo effect"
+    ],
+    "paragraphs": [
+      "Expectations and the setting in which care is given can change how symptoms are experienced. A beneficial change attributable to that context is called a placebo effect. A worsening linked to negative expectations is called a nocebo effect. Researchers can compare responses while holding the treatment dose constant.",
+      "The speaker uses “placebo effect” for the distressing expectations a prognosis can create. Nocebo is the closer term for the direction of that effect. In one controlled study, expectations altered the pain relief people reported from the same opioid dose. The outcome was pain relief; the study cannot tell us how belief affects cancer survival."
+    ],
+    "source": "https://pubmed.ncbi.nlm.nih.gov/21325618/",
+    "label": "Bingel and colleagues’ experiment on expectation and analgesia",
+    "next": []
+  },
+  "bank-secrecy-act": {
+    "title": "Bank Secrecy Act",
+    "aliases": [
+      "Bank Secrecy Act"
+    ],
+    "paragraphs": [
+      "The U.S. Bank Secrecy Act of 1970 established recordkeeping and reporting requirements for financial institutions. FinCEN uses reports made under this framework to help trace financial transactions relevant to investigations. Later laws expanded the framework.",
+      "In the recording, the speaker links passage of the law to specific individuals and a computer back door. The statute’s date and reporting purpose can be checked against the government record. Establishing a particular individual’s role in its passage would require additional historical documentation."
+    ],
+    "source": "https://www.fincen.gov/resources/statutes-and-regulations/bank-secrecy-act",
+    "label": "FinCEN overview of the Bank Secrecy Act",
+    "next": [
+      "patriot-act"
+    ]
+  },
+  "manhattan-project": {
+    "title": "Manhattan Project",
+    "aliases": [
+      "Manhattan Project"
+    ],
+    "paragraphs": [
+      "The Manhattan Project was the U.S.-led World War II program to develop the first atomic bombs. General Leslie Groves took charge in 1942, overseeing a large network of sites and personnel. The name refers to a wartime organization as well as its scientific and industrial work.",
+      "Kruse invokes the project while moving between wartime secrecy and subsequent biomedical research. Its organization and dates establish the wartime reference. Demonstrating a connection to a later medical project would require records linking the people, funding or work across those periods."
+    ],
+    "source": "https://www.energy.gov/lm/manhattan-project-background-information-and-preservation-work",
+    "label": "U.S. Department of Energy history of the Manhattan Project",
+    "next": []
+  },
+  "mtor-pathway": {
+    "title": "mTOR pathway",
+    "aliases": [
+      "mTOR pathway",
+      "mTORC1",
+      "mechanistic target of rapamycin"
+    ],
+    "paragraphs": [
+      "mTOR is an enzyme involved in coordinating cell growth with available resources. In a group of proteins called mTOR complex 1 (mTORC1), it helps a cell adjust processes such as protein synthesis in response to nutrient signals.",
+      "The conversation jumps from David Sabatini’s research to claims about longevity. One experiment from his group showed that Rag proteins connect amino-acid availability to mTORC1 signaling in cells. That experiment addressed a cellular mechanism; it did not measure human lifespan or test a supplement."
+    ],
+    "source": "https://pubmed.ncbi.nlm.nih.gov/18497260/",
+    "label": "Sancak and colleagues on amino-acid signaling to mTORC1",
+    "next": []
+  },
+  "great-oxidation-event": {
+    "title": "Great Oxidation Event",
+    "aliases": [
+      "Great Oxidation Event",
+      "Great Oxygenation Event"
+    ],
+    "paragraphs": [
+      "The Great Oxidation Event marks the first major accumulation of oxygen in Earth’s atmosphere, starting roughly 2.4 billion years ago. Researchers reconstruct this history from ancient rocks. Chemical signatures in sulfur can reveal whether the atmosphere allowed particular sunlight-driven reactions to occur.",
+      "Kruse describes the transition as a sharp turning point. Rock records suggest oxygen levels fluctuated before sustained oxygenation took hold. This distinguishes the geological evidence for changing atmospheric chemistry from the speaker’s more detailed account of how methane, cold and biology interacted."
+    ],
+    "source": "https://www.nature.com/articles/s41586-021-03393-7",
+    "label": "Poulton and colleagues on the timing of atmospheric oxygenation",
+    "next": []
+  },
+  "heart-rate-variability": {
+    "title": "Heart rate variability (HRV)",
+    "aliases": [
+      "HRV",
+      "heart rate variability",
+      "heart-rate variability"
+    ],
+    "paragraphs": [
+      "Even when your pulse averages 60 beats per minute, the gaps between beats need not be exactly one second each. HRV describes how much those intervals vary. Breathing and the nerves that regulate the heart contribute to that variation.",
+      "The speakers name HRV while discussing what a wearable measures, then turn to radio emissions. A change in an HRV reading can have several explanations, including a change in breathing. The number alone cannot identify which exposure caused it."
+    ],
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11539922/",
+    "label": "Society for Psychophysiological Research, foundations of HRV measurement",
+    "next": []
+  },
+  "in-vitro-fertilisation": {
+    "title": "In vitro fertilisation (IVF)",
+    "aliases": [
+      "IVF",
+      "in vitro fertilisation",
+      "in vitro fertilization"
+    ],
+    "paragraphs": [
+      "During IVF, an egg and sperm are brought together in a laboratory. If an embryo develops, it can be transferred to the uterus. Egg freezing is a separate step that allows someone to store an unfertilised egg for possible later use.",
+      "The speaker moves from frozen eggs to concerns about technology and fertility. To assess that claim, a reader would need to know what exposure was measured, which eggs or patients were compared, and what outcome was tracked. The mention of IVF supplies none of those comparisons."
+    ],
+    "source": "https://www.nhs.uk/tests-and-treatments/ivf/",
+    "label": "NHS guide to IVF",
+    "next": []
+  },
+  "meyer-lansky": {
+    "title": "Meyer Lansky",
+    "aliases": [
+      "Myer Lansky",
+      "Meyer Lansky",
+      "Meer Lansky"
+    ],
+    "paragraphs": [
+      "Meyer Lansky was a figure in twentieth-century organized crime associated with gambling operations and Benjamin “Bugsy” Siegel. His ability to organize the finances of these businesses helps explain why historical accounts call him the mob’s accountant.",
+      "The caption’s “Myer Lansky” fits that identity. In the interview, the speaker also attributes the expression “money laundering” to mob-owned laundromats. Establishing a word’s origin would require dated examples of the phrase in use. Lansky’s biography establishes the person and his associations."
+    ],
+    "source": "https://themobmuseum.org/notable_names/meyer-lansky/",
+    "label": "The Mob Museum, Meyer Lansky",
+    "next": []
+  },
+  "richard-dawkins": {
+    "title": "Richard Dawkins",
+    "aliases": [
+      "Richard Dawkins"
+    ],
+    "paragraphs": [
+      "Richard Dawkins is an evolutionary biologist whose book The Selfish Gene explains natural selection from the perspective of genes passed between generations. A gene can become more common when its inherited effects help copies reach later generations.",
+      "In the interview his name stands for a view of evolution that Kruse challenges when discussing the Cambrian fossil record. Dawkins’s book identifies the argument associated with him. Evaluating the timing of animal diversification requires fossil and geological evidence of its own."
+    ],
+    "source": "https://india.oup.com/product/the-selfish-gene-9780198788607",
+    "label": "Oxford University Press, The Selfish Gene",
+    "next": [
+      "cambrian-explosion"
+    ]
+  },
+  "simplified-employee-pension": {
+    "title": "Simplified Employee Pension (SEP)",
+    "aliases": [
+      "SEP",
+      "SEP IRA",
+      "SEP-IRA",
+      "Simplified Employee Pension"
+    ],
+    "paragraphs": [
+      "A SEP is a US retirement plan in which an employer, including a self-employed person, can contribute to individual retirement accounts for eligible employees. The plan and the individual accounts receiving its contributions are related but distinct.",
+      "The speaker groups Roth and SEP IRAs together and tells a story about why retirement savings were encouraged. The IRS description clarifies who contributes and where the money goes. The proposed historical motive would require a separate legislative source."
+    ],
+    "source": "https://www.irs.gov/retirement-plans/plan-sponsor/simplified-employee-pension-plan-sep",
+    "label": "Internal Revenue Service, SEP plans",
+    "next": []
+  },
+  "uncertainty-principle": {
+    "title": "Heisenberg uncertainty principle",
+    "aliases": [
+      "uncertainty principle",
+      "Heisenberg uncertainty principle"
+    ],
+    "paragraphs": [
+      "Quantum theory sets a lower bound on the product of the spreads in position and momentum for a quantum state. Imagine preparing many particles in the same way. Making their positions more narrowly distributed limits how narrowly their momenta can also be distributed.",
+      "The speaker mentions Niels Bohr and sums up quantum measurement as interfering with what you observe. The result named for Werner Heisenberg has a more precise meaning: even an ideal preparation has this trade-off. Accidental disturbance by a measuring instrument is a different question."
+    ],
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/7-2-the-heisenberg-uncertainty-principle",
+    "label": "OpenStax University Physics, the Heisenberg uncertainty principle",
+    "next": [
+      "niels-bohr"
+    ]
+  },
+  "clint-ober": {
+    "title": "Clint Ober and “earthing”",
+    "aliases": [
+      "Clint Ober"
+    ],
+    "paragraphs": [
+      "Clint Ober promotes a practice he calls earthing: making electrical contact with the ground, directly or through a conductive connection. He features in The Earthing Movie, which presents the advocates’ account of the practice.",
+      "The interviewer mentions having hosted Ober and asks whether grounding improves oxygen uptake or affects heart rate variability. Those are two different measurements. Testing the suggestion would require recording a specified outcome under grounded and comparable control conditions. The film documents the advocacy."
+    ],
+    "source": "https://www.earthingmovie.com/",
+    "label": "The Earthing Movie, official film site",
+    "next": []
+  },
+  "iran-contra": {
+    "title": "Iran–Contra affair",
+    "aliases": [
+      "Iran Contra",
+      "Iran-Contra",
+      "Iran–Contra"
+    ],
+    "paragraphs": [
+      "In the 1980s, US officials secretly facilitated arms sales to Iran. Part of the proceeds was diverted to support the Contras, armed opponents of Nicaragua’s government. Following the money explains why events in two countries appear in the same name.",
+      "Kruse invokes the affair in a broader argument about control of drug-trafficking routes. Independent Counsel Lawrence Walsh’s report documents the arms transactions, diversion and investigation. The additional claim about cartel routes requires evidence specific to those routes."
+    ],
+    "source": "https://irp.fas.org/offdocs/walsh/execsum.htm",
+    "label": "Independent Counsel Lawrence Walsh, executive summary of the Iran–Contra investigation",
+    "next": []
+  },
+  "jack-kruse": {
+    "title": "Jack Kruse",
+    "aliases": [
+      "Jack Kruse",
+      "Dr. Jack Kruse"
+    ],
+    "paragraphs": [
+      "Jack Kruse is the speaker and essay author whose work this Atlas follows. One example is Cold Thermogenesis 7, in which he relates a 24-hour day to light, temperature and seasonal change.",
+      "This candidate surfaced in an Atlas explanation of CT7. Following the author’s name leads to the essay where he develops the argument. The linked recording passages and studies let a reader distinguish his interpretation from the findings each study actually measured."
+    ],
+    "source": "https://jackkruse.com/cold-thermogenesis-7/",
+    "label": "Jack Kruse, Cold Thermogenesis 7",
+    "next": [
+      "ct7"
+    ]
+  },
+  "oliver-north": {
+    "title": "Oliver North",
+    "aliases": [
+      "Oliver North"
+    ],
+    "paragraphs": [
+      "Oliver North was a US Marine officer assigned to the National Security Council staff. He helped organize support for the Nicaraguan Contras and participated in the secret Iran arms operation. His actions were investigated during the Iran–Contra inquiry.",
+      "North’s name helps locate the recording’s account of the 1980s. The independent counsel’s chapter on his case reconstructs actions, documents and testimony. It provides a way to check his role separately from the interview’s broader theory about drug trafficking."
+    ],
+    "source": "https://irp.fas.org/offdocs/walsh/chap_02.htm",
+    "label": "Independent Counsel Lawrence Walsh, United States v. Oliver L. North",
+    "next": [
+      "iran-contra"
+    ]
+  },
+  "hal-finney": {
+    "title": "Hal Finney",
+    "aliases": [
+      "Hal Finny",
+      "Hal Finney"
+    ],
+    "paragraphs": [
+      "Hal Finney was a cryptography programmer and an early Bitcoin participant. In his own account he describes running the software and receiving a test transfer of ten bitcoins from its creator, known as Satoshi Nakamoto.",
+      "The caption spells his name “Hal Finny” in a list of people linked to cryptography. His account identifies concrete activities, including work on privacy software and the Bitcoin test. Naming him alongside other people in the interview does not establish the speaker’s proposed connection to organized crime."
+    ],
+    "source": "https://bitcointalk.org/index.php?topic=155054.0",
+    "label": "Hal Finney, Bitcoin and me",
+    "next": [
+      "adam-back"
+    ]
+  },
+  "inflammasome": {
+    "title": "Inflammasome",
+    "aliases": [
+      "inflammosome pathway",
+      "inflammasome",
+      "inflammasome pathway"
+    ],
+    "paragraphs": [
+      "An inflammasome is a group of proteins that assemble inside an immune cell and help trigger an inflammatory response. In the original molecular study, the researchers described a complex that activated enzymes involved in processing a precursor into an inflammatory messenger.",
+      "The caption’s “inflammosome pathway” likely refers to this complex. The speaker also mentions DNA sensing and cancer. Detecting an immune response, showing that DNA was fragmented, and demonstrating that an exposure caused cancer are three different findings. The cited experiment addresses activation of inflammatory enzymes."
+    ],
+    "source": "https://pubmed.ncbi.nlm.nih.gov/12191486/",
+    "label": "Martinon, Burns and Tschopp, the inflammasome (2002)",
+    "next": []
+  },
+  "ldl": {
+    "title": "Low-density lipoprotein (LDL)",
+    "aliases": [
+      "LDL",
+      "low-density lipoprotein",
+      "LDL cholesterol"
+    ],
+    "paragraphs": [
+      "Cholesterol travels through blood in particles called lipoproteins. LDL is one type of carrier. On a standard blood test, LDL cholesterol describes the amount of cholesterol in those particles. High levels can contribute to plaque building up in arteries.",
+      "In this passage Kruse links vitamin D, LDL, HDL and prescribing decisions. Knowing what the lab test measures clarifies the claim. Assessing whether a particular intervention changes LDL requires measurements before and after it and a suitable comparison group."
+    ],
+    "source": "https://www.cdc.gov/cholesterol/about/ldl-and-hdl-cholesterol-and-triglycerides.html",
+    "label": "CDC guide to LDL, HDL and triglycerides",
+    "next": []
+  },
+  "sara-aton": {
+    "title": "Sara Aton",
+    "aliases": [
+      "Sara Aton",
+      "Sara J. Aton"
+    ],
+    "paragraphs": [
+      "Sara Aton was first author of a study on how individual cells in the brain’s central clock keep time together. Her team studied mice lacking VIP, a chemical messenger, or its receptor, and recorded rhythms of electrical activity in clock neurons.",
+      "Her name appears in an Atlas explanation. Many neurons in the experiments lost their daily firing rhythm, and the remaining rhythmic neurons became less coordinated. That distinction helps a reader ask two questions: can one cell keep time, and do many cells agree on the hour?"
+    ],
+    "source": "https://pubmed.ncbi.nlm.nih.gov/15750589/",
+    "label": "Aton and colleagues, VIP and mammalian clock neurons (2005)",
+    "next": [
+      "scn-vip",
+      "clock"
+    ]
+  },
+  "schumann-resonance": {
+    "title": "Schumann resonances",
+    "aliases": [
+      "Schuman resonance",
+      "Schumann resonance",
+      "Schumann resonances"
+    ],
+    "paragraphs": [
+      "Lightning excites very low frequency electromagnetic waves in the space between Earth’s surface and its electrically conducting upper atmosphere. Waves at particular frequencies reinforce one another. The lowest resonance is near eight cycles per second.",
+      "The speaker links shielding from these fields to changes in people’s mental state. Satellite electric-field measurements support the existence of the atmospheric resonances. Testing the proposed biological link would require measuring both the fields reaching participants and their responses under controlled conditions."
+    ],
+    "source": "https://doi.org/10.1029/2011GL049668",
+    "label": "Simões and colleagues, satellite observations of Schumann resonances",
+    "next": [
+      "rf-shielding"
+    ]
+  },
+  "federalist-papers": {
+    "title": "The Federalist Papers",
+    "aliases": [
+      "Federalist Papers",
+      "The Federalist Papers"
+    ],
+    "paragraphs": [
+      "In 1787 and 1788, a series of essays signed “Publius” argued for ratifying the proposed U.S. Constitution. Alexander Hamilton, James Madison and John Jay used this shared pen name to address objections to the new plan of government.",
+      "The speaker imagines how Thomas Jefferson would react and credits him with writing in this series. The Library of Congress collection identifies the three authors. This corrects the attribution and gives readers the essays themselves to check a claim against."
+    ],
+    "source": "https://guides.loc.gov/federalist-papers/full-text",
+    "label": "Library of Congress · read the Federalist essays",
+    "next": []
+  },
+  "frank-scheer": {
+    "title": "Frank Scheer and circadian misalignment",
+    "aliases": [
+      "Frank Scheer"
+    ],
+    "paragraphs": [
+      "Frank Scheer is the lead author of a human experiment that pulled sleep and meals out of step with the participants’ internal clocks. Ten adults followed repeating 28-hour schedules. The researchers could compare what happened when meals and sleep landed at different biological times.",
+      "His name appears in the Atlas explanation of CT7. The study measured lower leptin and higher glucose when the schedule was misaligned. It helps explain how meal timing can matter. It leaves the effect of cold exposure an open question."
+    ],
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2657421/",
+    "label": "Scheer and colleagues · 2009 human circadian study",
+    "next": [
+      "clock",
+      "leptin",
+      "ct7"
+    ]
+  },
+  "glioblastoma": {
+    "title": "Glioblastoma (GBM)",
+    "aliases": [
+      "glioblastoma",
+      "GBM",
+      "glioblastoma multiforme"
+    ],
+    "paragraphs": [
+      "GBM stands for glioblastoma, a fast-growing cancer of the brain or spinal cord. The abbreviation condenses the older name “glioblastoma multiforme.” It tells you which disease the speaker means.",
+      "In this passage Kruse imagines delivering a diagnosis in order to convey urgency about an economic issue. The one-year figure belongs to that hypothetical scene. The passage contains no individual patient history or study from which to estimate a person's survival."
+    ],
+    "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/gbm",
+    "label": "National Cancer Institute · GBM",
+    "next": []
+  },
+  "carnegie-foundation": {
+    "title": "Carnegie Foundation for the Advancement of Teaching",
+    "aliases": [
+      "Carnegie Foundation",
+      "Carnegie Foundation for the Advancement of Teaching"
+    ],
+    "paragraphs": [
+      "This education foundation published Abraham Flexner’s 1910 survey of medical education in the United States and Canada as its Bulletin Number Four. The title page distinguishes the institution that published the study from the author who surveyed the schools.",
+      "The name appears in the Atlas explanation of the Flexner Report. The report lets readers check what Flexner wrote about individual schools and what changes he recommended. A claim about the private motives of a donor or administrator would need additional records."
+    ],
+    "source": "https://archive.carnegiefoundation.org/publications/medical-education-united-states-and-canada-bulletin-number-four-flexner-report.html",
+    "label": "Carnegie Foundation archive · the original Flexner report",
+    "next": [
+      "flexner-report"
+    ]
+  },
+  "central-bank-digital-currency": {
+    "title": "Central bank digital currency (CBDC)",
+    "aliases": [
+      "CBDC",
+      "central bank digital currency"
+    ],
+    "paragraphs": [
+      "A CBDC is money in digital form that is a direct liability of a central bank. The key question is who owes the holder the money. An ordinary checking-account balance is a liability of the commercial bank even if every payment is made electronically.",
+      "The speaker links CBDCs to programmable money and to Meyer Lansky. The Federal Reserve’s definition tells you what would make something a CBDC. It does not establish that origin story or specify which rules a particular payment system would impose."
+    ],
+    "source": "https://www.federalreserve.gov/central-bank-digital-currency.htm",
+    "label": "Federal Reserve · central bank digital currency",
+    "next": []
+  },
+  "icd": {
+    "title": "International Classification of Diseases (ICD)",
+    "aliases": [
+      "ICD",
+      "International Classification of Diseases"
+    ],
+    "paragraphs": [
+      "ICD is a system maintained by the World Health Organization for recording diseases, injuries and causes of death using standardized codes. Two hospitals can use different words for the same diagnosis and still count cases under the same code.",
+      "In the interview, ICD appears alongside diagnosis-related groups (DRGs). A diagnosis code describes a condition; a DRG groups hospital stays for purposes such as payment. Understanding those separate jobs helps evaluate the speaker’s claim about how billing shaped clinical work. WHO’s history places disease classification well before the 1986 date in the passage."
+    ],
+    "source": "https://www.who.int/standards/classifications/classification-of-diseases",
+    "label": "World Health Organization · purpose and history of ICD",
+    "next": []
+  },
+  "inner-hair-cell": {
+    "title": "Inner hair cell (IHC)",
+    "aliases": [
+      "IHC",
+      "inner hair cell",
+      "inner hair cells"
+    ],
+    "paragraphs": [
+      "In the hearing figure, IHC means inner hair cell. These sensory cells form a single row along the mammalian cochlea. As vibration moves a cell’s hair bundle, its electrical state changes. It can then release a chemical messenger to the nerve fibers that carry sound information toward the brain.",
+      "Use the IHC label to locate this row in the mouse micrograph. The neighboring OHC labels mark outer hair cells, which have a different role in adjusting the mechanical response. These labels come from the linked anatomical figure."
+    ],
+    "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0030577",
+    "label": "Taylor, Jagger and Forge · mouse cochlear anatomy, Figure 1",
+    "next": [
+      "hair-cell",
+      "basilar-membrane",
+      "cochlea",
+      "outer-hair-cell"
+    ]
+  },
+  "cytochrome-p450": {
+    "title": "Cytochrome P450 enzymes",
+    "aliases": [
+      "P450",
+      "cytochrome P450"
+    ],
+    "paragraphs": [
+      "Cytochrome P450 names a family of enzymes. Each uses a structure called heme, which holds an iron atom at the reaction site. Different members help the body change drugs into other compounds or make molecules such as steroid hormones. Iron’s ability to change its electronic state is part of how the enzyme performs chemistry.",
+      "In the interview, Kruse moves from iron in P450 to an assertion about electromagnetic exposure and fertility. The structure explains why iron matters to these enzymes. Testing the fertility assertion would require measurements of exposure, enzyme activity and reproductive outcomes."
+    ],
+    "source": "https://pdb101.rcsb.org/motm/82",
+    "label": "RCSB Protein Data Bank · see the P450 structure",
+    "next": []
+  },
+  "cold-thermogenesis-protocol": {
+    "title": "Kruse’s Cold Thermogenesis Protocol",
+    "aliases": [
+      "thermogenesis protocol",
+      "cold thermogenesis protocol"
+    ],
+    "paragraphs": [
+      "Kruse uses this title for his written regimen of cold exposure. Thermogenesis means producing heat; for example, shivering muscles generate heat. The word “protocol” here identifies a proposed practice. CT7 is a separate essay that develops his interpretation of timing and the environment.",
+      "In his introductory recording he names the protocol as an early reading assignment and invokes the Hall effect. His article is the primary source for the regimen he describes. Establishing its proposed cellular mechanism would require an experiment that measured that mechanism during cooling."
+    ],
+    "source": "https://jackkruse.com/the-evolution-of-the-leptin-rx/",
+    "label": "Jack Kruse · the original Cold Thermogenesis Protocol",
+    "next": [
+      "thermogenesis",
+      "hall",
+      "ct7"
+    ]
+  },
+  "wim-hof": {
+    "title": "Wim Hof and cold-exposure training",
+    "aliases": [
+      "Wim Hof",
+      "Wim Hoff"
+    ],
+    "paragraphs": [
+      "Wim Hof is the person associated with a training approach combining cold exposure, breathing exercises and meditation. In a controlled human study, researchers compared people trained in the combination with an untrained group during an experimentally induced inflammatory response.",
+      "The caption spells his surname “Hoff.” Kruse raises a question about who used a protocol first and criticizes the breathing technique. The study reports physiology during a particular challenge. Its design does not establish priority or separate the contribution of cold from each other part of the training."
+    ],
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4034215/",
+    "label": "Kox and colleagues · original controlled training study",
+    "next": [
+      "thermogenesis"
+    ]
+  },
+  "adam-back": {
+    "title": "Adam Back and Hashcash",
+    "aliases": [
+      "Adam Back",
+      "Hashcash"
+    ],
+    "paragraphs": [
+      "Adam Back described Hashcash, a proof-of-work scheme. To produce a valid digital stamp a computer must try many possibilities. A recipient can check the stamp quickly. Back proposed using that imbalance to make sending bulk unsolicited messages more costly.",
+      "His name comes up among people associated with the history of cryptocurrency. Back’s paper gives you a concrete technical contribution to follow. Its purpose and authorship are documented independently of the recording’s broader story about who controlled Bitcoin."
+    ],
+    "source": "https://inet.haw-hamburg.de/teaching/ws-2018-19/technik-und-technologie-vernetzter-systeme/papers/hashcash2002.pdf",
+    "label": "Adam Back · Hashcash paper (2002)",
+    "next": []
+  },
+  "human-genome-project": {
+    "title": "Human Genome Project",
+    "aliases": [
+      "Human Genome Project"
+    ],
+    "paragraphs": [
+      "The Human Genome Project was an international effort, formally begun in 1990 and completed in 2003, to map and sequence human DNA. The resulting reference gave researchers a common coordinate system for comparing pieces of DNA, much as a shared map lets different surveyors describe the same location.",
+      "The speaker mentions the project while describing someone’s background. The project history explains what the name refers to. A person’s specific role or the merits of a separate scientific claim require their own evidence."
+    ],
+    "source": "https://www.genome.gov/human-genome-project",
+    "label": "National Human Genome Research Institute · project history",
+    "next": []
+  },
+  "niels-bohr": {
+    "title": "Niels Bohr and the question of life",
+    "aliases": [
+      "Niels Bohr"
+    ],
+    "paragraphs": [
+      "Niels Bohr was a physicist known for his work on atomic structure. In his lecture “Light and Life” he asked how experiments from physics might bear on the study of living things and where the comparison might reach its limits.",
+      "The conversation dates a follow-up paper to 1929 without giving its title. Bohr’s “Light and Life” was published in Nature in 1933. It provides a documented example of him addressing biology. Identifying the specific 1929 reference would require a separate citation."
+    ],
+    "source": "https://www.nature.com/articles/131457a0",
+    "label": "Niels Bohr · Light and Life, Nature (1933)",
+    "next": []
+  },
+  "outer-hair-cell": {
+    "title": "Outer hair cell (OHC)",
+    "aliases": [
+      "OHC",
+      "outer hair cell",
+      "outer hair cells"
+    ],
+    "paragraphs": [
+      "OHC stands for outer hair cell. These cells can change length when their electrical state changes. The motor protein prestin contributes to that motion. The cells feed mechanical energy back into the cochlea, helping small vibrations become detectable and sharpening the response to different frequencies.",
+      "The mouse image labels outer hair cells in rows beside the inner hair cells. Read OHC as the part that helps adjust the movement; follow IHC to the sensory cell that passes most sound information to auditory nerve fibers. The figure locates the cells and the prestin paper investigates the motor."
+    ],
+    "source": "https://pubmed.ncbi.nlm.nih.gov/10821263/",
+    "label": "Zheng and colleagues · identifying the outer hair cell motor prestin",
+    "next": [
+      "hair-cell",
+      "basilar-membrane",
+      "cochlea",
+      "inner-hair-cell"
+    ]
   }
 }

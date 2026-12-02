@@ -1,0 +1,27 @@
+{
+  "selectionRevision": "be0a71c",
+  "selection": "First 50 explain decisions in saved result order; ties retained in original order.",
+  "startedAt": "2026-12-02T04:34:42.863Z",
+  "verifiedAt": "2026-12-02T04:38:55.180Z",
+  "elapsedSecondsToVerifiedPreview": 252.317,
+  "scope": "Wall time from freezing the ranked selection through sourcing, writing, integration, local builds and browser verification. Work overlapped. Excludes subsequent git publication.",
+  "reviewedRanks": 50,
+  "distinctDestinations": 48,
+  "newDefinitions": 45,
+  "previouslyPresentDefinitions": 3,
+  "duplicateRankRows": 2,
+  "transcriptOrigins": 42,
+  "glossaryParagraphOrigins": 8,
+  "externalPaidApiCalls": 0,
+  "newMeteredApiCostUsd": 0,
+  "priorFullTriageUsageCostUsd": 0.019599888,
+  "unavailableCosts": "Session execution, web research included in the session, and electricity have no attributable invoice available here.",
+  "remainingOriginalExplainDecisions": 279,
+  "straightLineRemainingSeconds": 1407.92886,
+  "estimateAssumption": "Same batch throughput, parallelism and source complexity. No independent expert review was timed.",
+  "atelier": {
+    "url": "/data/atelier/ontology.json",
+    "assertions": 327,
+    "reviewedTerms": 71
+  }
+}

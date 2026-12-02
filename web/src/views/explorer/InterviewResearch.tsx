@@ -1,3 +1,4 @@
+import ReviewedBatch from "./ReviewedBatch";
 import {GlossaryScope,GlossaryText} from "./TermLocation";
 import { useMemo, useState } from "react";
 import { getJSON } from "../../lib/data";
@@ -75,7 +76,7 @@ export default function InterviewResearch({dossierId}:{dossierId?:string}) {
   const data=useLoad("kruse-research",()=>Promise.all([
     getJSON<Research[]>(base+"research.json"), getJSON<Discovery>(base+"discovery.json"), getJSON<{videos: Video[]}>(base+"index.json")
   ]));
-  const [mode,setMode]=useState<"checks"|"leads"|"terms">(() => ["terms","jev"].includes(new URLSearchParams(location.search).get("sel")??"") ? "terms" : "checks");
+  const [mode,setMode]=useState<"checks"|"leads"|"terms"|"batch">(() => new URLSearchParams(location.search).get("sel")==="top50"?"batch":["terms","jev"].includes(new URLSearchParams(location.search).get("sel")??"") ? "terms" : "checks");
   const [query,setQuery]=useState("");
   const [page,setPage]=useState(0);
   const [selected,setSelected]=useState("");
@@ -104,9 +105,10 @@ export default function InterviewResearch({dossierId}:{dossierId?:string}) {
     <div className="research-tools"><div role="group" aria-label="Research material" className="research-modes">
       <button className="btn" aria-pressed={inChecks} onClick={()=>{setMode("checks");reset();setQuery("");}}>Source checks ({checks.length})</button>
       <button className="btn" aria-pressed={mode==="leads"} onClick={()=>{setMode("leads");reset();setQuery("");}}>Research leads ({discovery.candidates.length})</button>
-      <button className="btn" aria-pressed={mode==="terms"} onClick={()=>setMode("terms")}>Unfamiliar terms</button></div>
-      {mode!=="terms" && <input aria-label={inChecks?"Search source checks":"Search research leads"} type="search" placeholder={inChecks?"Search claims and sources":"Search terms and references"} value={query} onChange={e=>{setQuery(e.target.value);reset();}}/>}</div>
-    {mode==="terms" ? <TermCandidates file={base+"term-candidates.json"} ontologyFile={base+"term-ontology.json"} graphHref={sel=>href({...pack,sel})} videoTitle={id=>videos.get(id)?.title ?? id} transcriptHref={(videoId,start)=>href({...pack,read:videoId,locus:String(start)})}/> : <>
+      <button className="btn" aria-pressed={mode==="terms"} onClick={()=>setMode("terms")}>Unfamiliar terms</button>
+      <button className="btn" aria-pressed={mode==="batch"} onClick={()=>setMode("batch")}>Reviewed top 50</button></div>
+      {mode!=="terms" && mode!=="batch" && <input aria-label={inChecks?"Search source checks":"Search research leads"} type="search" placeholder={inChecks?"Search claims and sources":"Search terms and references"} value={query} onChange={e=>{setQuery(e.target.value);reset();}}/>}</div>
+    {mode==="batch" ? <ReviewedBatch/> : mode==="terms" ? <TermCandidates file={base+"term-candidates.json"} ontologyFile={base+"term-ontology.json"} graphHref={sel=>href({...pack,sel})} videoTitle={id=>videos.get(id)?.title ?? id} transcriptHref={(videoId,start)=>href({...pack,read:videoId,locus:String(start)})}/> : <>
     {!inChecks && <p className="small muted">Automatically identified across {discovery.coverage.videos} recordings. Use the surrounding speech to verify names and meanings.</p>}
     {slice.length===0 ? <p role="status">No matching entries.</p> : <div className="research-grid">
       <nav className="research-list" aria-label={inChecks?"Source checks":"Research leads"}>{slice.map(item=><button key={item.id} aria-current={item.id===id?"true":undefined} onClick={()=>{setSelected(item.id);setMentionPage(0);}}><strong>{item.title}</strong><small>{item.meta}</small></button>)}

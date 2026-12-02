@@ -17,7 +17,7 @@ export PYTHONUTF8=1
 echo "› compiling packs + bridges → web/public/data"
 node atelier/interviews.mjs
 node atelier/topic-readings.mjs
-cp collections/kruse/{thermogenesis-account,ct7-essay,reading-terms,knowledge-paths}.json web/public/data/interviews/kruse/
+cp collections/kruse/{thermogenesis-account,ct7-essay,reading-terms,knowledge-paths,jev-top50}.json web/public/data/interviews/kruse/
 node atelier/term-discovery.mjs web/public/data/interviews/kruse/index.json collections/kruse/reading-terms.json web/public/data/interviews/kruse/term-candidates.json
 if [[ -f collections/kruse/jev-results.json ]]; then
   cp collections/kruse/jev-results.json web/public/data/interviews/kruse/jev-results.json

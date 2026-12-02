@@ -167,3 +167,16 @@ test('reader coverage agrees with the compiled glossary and its local illustrati
     for(const figure of term.figures??[])assert.ok(readFileSync(join(root,'web/public',figure.src)).length>0,figure.src);
   }
 });
+
+test('the 50 reviewed Jev picks resolve to definitions and to their original cue or explanation',()=>{
+  const prefix='interviews/kruse/';
+  const picks=read(prefix+'jev-top50.json'), terms=read(prefix+'term-ontology.json'), dictionary=read(prefix+'reading-terms.json');
+  assert.deepEqual(picks.map(p=>p.rank),Array.from({length:50},(_,i)=>i+1));
+  for(const p of picks){
+    assert.ok(dictionary[p.id].source && dictionary[p.id].paragraphs.length,p.term);
+    const place=terms[p.id];
+    assert.ok(place?.nodeId,p.term);
+    if(p.videoId)assert.ok(place.mentions.some(m=>m.videoId===p.videoId && m.start===p.start),p.term);
+    else assert.ok(dictionary[p.termId]?.paragraphs[p.paragraph],p.term);
+  }
+});

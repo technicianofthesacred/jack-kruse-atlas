@@ -94,6 +94,7 @@ for (const dossier of read('research.json')) {
 // its written entry; it never inherits a transcript timestamp as evidence.
 const dictionary = read('reading-terms.json');
 const reviewed = new Map(read('term-candidates.json').candidates.filter(c => c.reviewedId).map(c => [c.reviewedId,c]));
+const batch = read('jev-top50.json');
 const termGraph = {}, glossaryUnits = [], glossaryPassages = [], editorial = new Map();
 const recordingSources = sources.map(s => s.id);
 const glossarySource = 'src:reader-glossary';
@@ -113,7 +114,9 @@ for (const [termId, entry] of Object.entries(dictionary)) {
   else nodes.push({id:nodeId,kind:'term',label:entry.title,desc:entry.paragraphs[0],basis:'editorial',status:'approved',prov});
   const graph = termGraph[termId] = {termId,nodeId,title:entry.title,neighbors:[],mentions:[]};
   const records = new Map();
-  for (const mention of reviewed.get(termId)?.mentions ?? []) {
+  const matches=[...(reviewed.get(termId)?.mentions ?? []),...batch.filter(row=>row.id===termId && row.videoId)];
+  const uniqueMatches=new Map(matches.map(m=>[m.videoId+'@'+m.start,m]));
+  for (const mention of uniqueMatches.values()) {
     const video = videos.get(mention.videoId);
     const cue = video?.track[video.times.get(mention.start)];
     assert.ok(cue,'Missing term mention anchor '+termId);
@@ -123,7 +126,7 @@ for (const [termId, entry] of Object.entries(dictionary)) {
     records.get(video.id).push(item);
   }
   for (const [record,prov] of records) {
-    edges.push({s:record,p:'MENTIONS_TERM',t:nodeId,basis:'adapter',status:'auto',why:'Caption matches a reviewed spelling.',prov});
+    edges.push({s:record,p:'MENTIONS_TERM',t:nodeId,basis:'adapter',status:'auto',why:'Caption matches a reviewed spelling or is an explicitly reviewed passage.',prov});
     graph.neighbors.push({nodeId:record,title:titleOf(record),relation:'Mentioned in'});
   }
 }
@@ -152,6 +155,15 @@ for (const [id,entry] of Object.entries(dictionary)) {
     edges.push({s:from.nodeId,p:'ESSAY_ON',t:topic,why:entry.paragraphs[0],prov:editorial.get(id),basis:'editorial',status:'approved'});
     from.neighbors.push({nodeId:topic,title:titleOf(topic),relation:'Essay in this topic'});
   }
+}
+for(const row of batch.filter(p=>p.termId && p.id!==p.termId)){
+  const parent=termGraph[row.termId], child=termGraph[row.id];
+  const locus='gl:'+row.termId.replaceAll('-','')+'.'+(row.paragraph+1);
+  assert.ok(parent && child && glossaryPassages.some(p=>p.locus===locus),'Invalid reviewed origin '+row.term);
+  edges.push({s:parent.nodeId,p:'INTRODUCES_TERM',t:child.nodeId,why:'This paragraph introduces '+child.title+'.',
+    basis:'editorial',status:'approved',prov:[{locus,src:glossarySource,cite:dictionary[row.termId].source}]});
+  parent.neighbors.push({nodeId:child.nodeId,title:child.title,relation:'Introduces term'});
+  child.neighbors.push({nodeId:parent.nodeId,title:parent.title,relation:'Appears in explanation'});
 }
 writeFileSync(join(input,'term-ontology.json'),JSON.stringify(termGraph)+'\n');
 write('corpus/gl.structure.json',{corpus:'gl',levels:['entry','paragraph'],units:glossaryUnits});
@@ -212,6 +224,7 @@ write('ontology.json',{extends:'core',kinds:{recording:{},research:{},term:{},fi
   AUTHORED_SOURCE:{domain:['researcher'],range:['work'],group:'semantic'},
   MEASURED_WITH:{domain:['term','concept'],range:['term','concept'],group:'semantic'},
   MENTIONS_TERM:{domain:['recording'],range:['concept','term'],group:'semantic'},
+  INTRODUCES_TERM:{domain:['term','concept'],range:['term','concept'],group:'semantic'},
   FOLLOW_UP_READING:{domain:['concept','term'],range:['concept','term'],group:'semantic'},
   ESSAY_ON:{domain:['term'],range:['concept'],group:'semantic'},
   DISCUSSES:{domain:['recording','verse'],range:['concept'],group:'semantic'},

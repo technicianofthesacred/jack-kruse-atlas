@@ -62,5 +62,34 @@
       "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0030577",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     }
+  ],
+  "rpe": [
+    {
+      "src": "/assets/nei-rpe.gif",
+      "alt": "Enlarged section of the back of the eye showing the pigment epithelium beside rods and cones.",
+      "caption": "Find the pigment epithelium in the magnified section. The light-sensitive ends of the rods and cones lie directly beside this layer.",
+      "credit": "National Eye Institute, Figure 1",
+      "url": "https://www.nei.nih.gov/research-and-training/research-labs-and-branches/figure-1-section-epithelial-and-retinal-physiology-and-disease"
+    }
+  ],
+  "outer-hair-cell": [
+    {
+      "src": "/assets/cochlea-mouse-taylor.png",
+      "alt": "Electron microscope views of a mouse cochlea with bm marking the basilar membrane and IHC and OHC marking inner and outer hair cells.",
+      "caption": "Inside a mouse cochlea, look for bm along the bottom of the cross-section. That is the basilar membrane. Above it, IHC and OHC label two kinds of hair cell.",
+      "credit": "Taylor, Jagger & Forge (2012), Fig. 1",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0030577",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "inner-hair-cell": [
+    {
+      "src": "/assets/cochlea-mouse-taylor.png",
+      "alt": "Electron microscope views of a mouse cochlea with bm marking the basilar membrane and IHC and OHC marking inner and outer hair cells.",
+      "caption": "Inside a mouse cochlea, look for bm along the bottom of the cross-section. That is the basilar membrane. Above it, IHC and OHC label two kinds of hair cell.",
+      "credit": "Taylor, Jagger & Forge (2012), Fig. 1",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0030577",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    }
   ]
 }

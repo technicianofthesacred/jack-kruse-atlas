@@ -1,0 +1,452 @@
+[
+  {
+    "rank": 1,
+    "id": "dive-reflex",
+    "term": "dive reflex",
+    "score": 0.97,
+    "key": "546350bbd3d87bdfb85f104d1d90ead848af4d703d565b4e27ba35d2d5e65b89",
+    "videoId": "SiBFtwbyv44",
+    "start": 12936.92
+  },
+  {
+    "rank": 2,
+    "id": "abraham-flexner",
+    "term": "Abraham Flexner",
+    "score": 0.96,
+    "key": "05e32ee5529700b14a880d128852f75be2ed5d74e5842f8858b45e155c98c57e",
+    "videoId": "rcX4zLNY2J4",
+    "start": 2430.16
+  },
+  {
+    "rank": 3,
+    "id": "erwin-schrodinger",
+    "term": "Erwin Schrodinger",
+    "score": 0.95,
+    "key": "b723a21813ee2342c7ccf772f6dde0f2f73f274098413737720f15ccdb8ba721",
+    "videoId": "oK9_j6fa2P4",
+    "start": 1602.8
+  },
+  {
+    "rank": 4,
+    "id": "cambrian-explosion",
+    "term": "Cambrian Explosion",
+    "score": 0.94,
+    "key": "2dbc352f906703a5dfd5529794a7877de44054162b3a645297770102f5e89360",
+    "videoId": "oK9_j6fa2P4",
+    "start": 2610.8
+  },
+  {
+    "rank": 5,
+    "id": "scn-vip",
+    "term": "VIP",
+    "score": 0.93,
+    "key": "2de56c5df66051f933492f2a985f21725107c6b3dbe7ee56013abe6d26faed3f",
+    "termId": "scn-vip",
+    "paragraph": 0
+  },
+  {
+    "rank": 6,
+    "id": "tca-cycle",
+    "term": "TCA",
+    "score": 0.92,
+    "key": "ed1fa24b5e2aae4d24344f1ef070163bd76068b8d94f35a0fcd2d2701d200f53",
+    "videoId": "oK9_j6fa2P4",
+    "start": 2758.4
+  },
+  {
+    "rank": 7,
+    "id": "acdf",
+    "term": "ACDF",
+    "score": 0.91,
+    "key": "94aa5ad618ff4a790ecbe01e0ce5b30b2a010db98f1c055f7071a4b59f4de674",
+    "videoId": "rcX4zLNY2J4",
+    "start": 3481.44
+  },
+  {
+    "rank": 8,
+    "id": "qed",
+    "term": "QED",
+    "score": 0.91,
+    "key": "b55fdc8231cf28bf029a04416f8670813261aa67ff750e9ec4a630c99e0e2d74",
+    "videoId": "oK9_j6fa2P4",
+    "start": 4913
+  },
+  {
+    "rank": 9,
+    "id": "rpe",
+    "term": "RPE",
+    "score": 0.91,
+    "key": "534596c995cfd05eb899d19e5a775a70b9e09db5293493c632fe269fe54e774d",
+    "videoId": "oK9_j6fa2P4",
+    "start": 1071.16
+  },
+  {
+    "rank": 10,
+    "id": "alexander-hamilton",
+    "term": "Alexander Hamilton",
+    "score": 0.9,
+    "key": "38e801961e0420734191debfa478ac9cd948ace72084dfc40ed96c4d5bf9fbd8",
+    "videoId": "luMHcGTAhA8",
+    "start": 3676.799
+  },
+  {
+    "rank": 11,
+    "id": "andrew-wakefield",
+    "term": "Andy Wakefield",
+    "score": 0.9,
+    "key": "d51b6d0f23128323688b9506d76179a55f6e344d5b0f49f9508b1c716882fc19",
+    "videoId": "SiBFtwbyv44",
+    "start": 41.2
+  },
+  {
+    "rank": 12,
+    "id": "etf",
+    "term": "ETF",
+    "score": 0.9,
+    "key": "e491f769298a3b490f53e0f472f131dbefb2a8149a9357d86dc95a21ce9b3a8f",
+    "videoId": "rcX4zLNY2J4",
+    "start": 6755.679
+  },
+  {
+    "rank": 13,
+    "id": "placebo-effect",
+    "term": "placebo effect",
+    "score": 0.9,
+    "key": "2783d8955f2efaf318734fe53d529d7eb1ad85166a40f0480893263af9458ff8",
+    "videoId": "rcX4zLNY2J4",
+    "start": 4184.64
+  },
+  {
+    "rank": 14,
+    "id": "bank-secrecy-act",
+    "term": "Bank Secrecy Act",
+    "score": 0.89,
+    "key": "c879001acf2dd371fa599bb55c44a4902240707ca3790e1431e8f45c0fe18aa2",
+    "videoId": "qa3FaUXZFSc",
+    "start": 4607.52
+  },
+  {
+    "rank": 15,
+    "id": "manhattan-project",
+    "term": "Manhattan Project",
+    "score": 0.89,
+    "key": "0a10d5da2c53750af15194dd4616579c774ff026ebb82b4e005f5a185de92d93",
+    "videoId": "SiBFtwbyv44",
+    "start": 480.08
+  },
+  {
+    "rank": 16,
+    "id": "mtor-pathway",
+    "term": "mtor pathway",
+    "score": 0.89,
+    "key": "402cda3bd1d6b76cf7542fc195b146d3100c5f4a00c2d660ab66b7b29e59d60d",
+    "videoId": "rcX4zLNY2J4",
+    "start": 5976.48
+  },
+  {
+    "rank": 17,
+    "id": "great-oxidation-event",
+    "term": "Great Oxidation Event",
+    "score": 0.87,
+    "key": "de89db824e814bf83abc07ce5d4153c29443e4203e7da61df58e20048f5f82ca",
+    "videoId": "oK9_j6fa2P4",
+    "start": 2382.16
+  },
+  {
+    "rank": 18,
+    "id": "heart-rate-variability",
+    "term": "HRV",
+    "score": 0.87,
+    "key": "d8e9d5fb97bad65107d8739a823ecf3754f2f789c2e3a5eda3b3940b2433508e",
+    "videoId": "gXjj2EoElFg",
+    "start": 4493.679
+  },
+  {
+    "rank": 19,
+    "id": "in-vitro-fertilisation",
+    "term": "IVF",
+    "score": 0.87,
+    "key": "a691af41d240522e6ec7e45ef5feb75156d45cacbf67c8115fa7c590906980cd",
+    "videoId": "SiBFtwbyv44",
+    "start": 14026.52
+  },
+  {
+    "rank": 20,
+    "id": "meyer-lansky",
+    "term": "Myer Lansky",
+    "score": 0.87,
+    "key": "ef7c9b938cf2759f3c42d333f3d955fdc3a9e20f861b217b747d82148854988f",
+    "videoId": "SiBFtwbyv44",
+    "start": 1953
+  },
+  {
+    "rank": 21,
+    "id": "polarization",
+    "term": "polarization effect",
+    "score": 0.87,
+    "key": "93fcd5c843ea530ecbd3ce5e4bf34e96b7151fee9bc489c19437d239aa4bdb3a",
+    "videoId": "SiBFtwbyv44",
+    "start": 11830.16
+  },
+  {
+    "rank": 22,
+    "id": "richard-dawkins",
+    "term": "Richard Dawkins",
+    "score": 0.87,
+    "key": "9f71660674b33325eb66f1112f7e9a1fd831ef785ffe1aed5e0ff0bace8b6eff",
+    "videoId": "oK9_j6fa2P4",
+    "start": 2612.72
+  },
+  {
+    "rank": 23,
+    "id": "simplified-employee-pension",
+    "term": "SEP",
+    "score": 0.87,
+    "key": "2ffc09569b32da0e3044de1c3b0f767d664d731ff16e78ad50610a56c5cfb167",
+    "videoId": "SiBFtwbyv44",
+    "start": 5753.28
+  },
+  {
+    "rank": 24,
+    "id": "uncertainty-principle",
+    "term": "uncertainty principle",
+    "score": 0.87,
+    "key": "542421847b126d98a1cd2d54b6e3b8220f56169a1932b8ccdf7d48e7ab1a8020",
+    "videoId": "oK9_j6fa2P4",
+    "start": 1765.04
+  },
+  {
+    "rank": 25,
+    "id": "clint-ober",
+    "term": "Clint Ober",
+    "score": 0.86,
+    "key": "de45bf01a1f03747844badc860c543a2a7a582162962f8a978f78df8ed3f6d67",
+    "videoId": "luMHcGTAhA8",
+    "start": 4555.159
+  },
+  {
+    "rank": 26,
+    "id": "iran-contra",
+    "term": "Iran Contra",
+    "score": 0.86,
+    "key": "1b04ba45dcd8daa152278f84cece078c20b2d6464dd0a57a6ee201585f099027",
+    "videoId": "SiBFtwbyv44",
+    "start": 5657.88
+  },
+  {
+    "rank": 27,
+    "id": "jack-kruse",
+    "term": "Jack Kruse",
+    "score": 0.86,
+    "key": "68536874e2c849df396d6a9b638c8b4c1df9dec093a42717f01ddb77ffe7ae05",
+    "termId": "ct7",
+    "paragraph": 0
+  },
+  {
+    "rank": 28,
+    "id": "oliver-north",
+    "term": "Oliver North",
+    "score": 0.86,
+    "key": "f20f7dd15ded69f0746d360ac989d4a9a7792c12c149231ba71d88b6bb1409d9",
+    "videoId": "SiBFtwbyv44",
+    "start": 5660.96
+  },
+  {
+    "rank": 29,
+    "id": "andrew-wakefield",
+    "term": "Andrew Wakefield",
+    "score": 0.85,
+    "key": "3039fdf787cee7c7d56520502131b36f3592824135bd6ae4ba0e3569d6255e8a",
+    "videoId": "SiBFtwbyv44",
+    "start": 14121.76
+  },
+  {
+    "rank": 30,
+    "id": "hal-finney",
+    "term": "Hal Finny",
+    "score": 0.85,
+    "key": "592ab4a36c12c2f555c46df14f077a06f19652489f0f5e92cc52e9128541eee3",
+    "videoId": "qa3FaUXZFSc",
+    "start": 4836.64
+  },
+  {
+    "rank": 31,
+    "id": "inflammasome",
+    "term": "inflammosome pathway",
+    "score": 0.85,
+    "key": "ef8c1fad17740aae6abcabaf92be1eea45cca7b210a7cde4106d36f3bb161a46",
+    "videoId": "rcX4zLNY2J4",
+    "start": 1673.679
+  },
+  {
+    "rank": 32,
+    "id": "ldl",
+    "term": "LDL",
+    "score": 0.85,
+    "key": "c33c9bc7980c51d78429c0802f71a6a6e4e363ac8b9f24280343f141953742e3",
+    "videoId": "luMHcGTAhA8",
+    "start": 4069.039
+  },
+  {
+    "rank": 33,
+    "id": "sara-aton",
+    "term": "Sara Aton",
+    "score": 0.85,
+    "key": "06ce8ad4872a783040312a197f11e018a55b287d1aec9b7c957508fd630e8293",
+    "termId": "scn-vip",
+    "paragraph": 0
+  },
+  {
+    "rank": 34,
+    "id": "schumann-resonance",
+    "term": "Schuman resonance",
+    "score": 0.85,
+    "key": "586947dabd478d28320ce1fb8ae12ccb6ccab2ddab83c07769ac517a0c86b194",
+    "videoId": "luMHcGTAhA8",
+    "start": 2744.079
+  },
+  {
+    "rank": 35,
+    "id": "erwin-schrodinger",
+    "term": "But Schrodinger",
+    "score": 0.84,
+    "key": "fe008e7af4c37d65bd7dd22c1298a531460b2d896a519012e0a92962236cb02c",
+    "videoId": "oK9_j6fa2P4",
+    "start": 1675.88
+  },
+  {
+    "rank": 36,
+    "id": "federalist-papers",
+    "term": "Federalist Papers",
+    "score": 0.84,
+    "key": "fe9da7cf4f51f7542fb56781c4680571cc787b459569c3ce26502bc586bd879f",
+    "videoId": "qa3FaUXZFSc",
+    "start": 2891.92
+  },
+  {
+    "rank": 37,
+    "id": "frank-scheer",
+    "term": "Frank Scheer",
+    "score": 0.84,
+    "key": "e9c8835830b7da13a313ce941ac19b30b18e4a5fb76457ce3067e315a8d20533",
+    "termId": "leptin",
+    "paragraph": 0
+  },
+  {
+    "rank": 38,
+    "id": "glioblastoma",
+    "term": "GBM",
+    "score": 0.84,
+    "key": "9d896859e956e5385fb831535b68fe0dae879d444e65001b223d3f24acb8b998",
+    "videoId": "SiBFtwbyv44",
+    "start": 7842.48
+  },
+  {
+    "rank": 39,
+    "id": "carnegie-foundation",
+    "term": "Carnegie Foundation",
+    "score": 0.83,
+    "key": "33f11dad209d9f15c6926ff40c425bea3ec860366fca205bc0bb3bd7f90f9d0c",
+    "termId": "flexner-report",
+    "paragraph": 0
+  },
+  {
+    "rank": 40,
+    "id": "central-bank-digital-currency",
+    "term": "CBDC",
+    "score": 0.83,
+    "key": "fe17670d1ea5eca643f48d19f33619f28b752e862701c0251acf069ee15c0b08",
+    "videoId": "qa3FaUXZFSc",
+    "start": 4677.28
+  },
+  {
+    "rank": 41,
+    "id": "icd",
+    "term": "ICD",
+    "score": 0.83,
+    "key": "9723629df11e48b05ae351fe87b2cf718d77760af7d7e46b44956855ad76a893",
+    "videoId": "rcX4zLNY2J4",
+    "start": 3261.04
+  },
+  {
+    "rank": 42,
+    "id": "inner-hair-cell",
+    "term": "IHC",
+    "score": 0.83,
+    "key": "e6ffa4e7cb82cf66d36632f23898d36709809b2cb2900ad0ee487b93927695db",
+    "termId": "hair-cell",
+    "paragraph": 1
+  },
+  {
+    "rank": 43,
+    "id": "patriot-act",
+    "term": "PATRIOT",
+    "score": 0.83,
+    "key": "c51dccf5b18de1670523d2f1116189e6abb099f6ff76797c038e3db28c60c80b",
+    "termId": "patriot-act",
+    "paragraph": 0
+  },
+  {
+    "rank": 44,
+    "id": "cytochrome-p450",
+    "term": "P450",
+    "score": 0.82,
+    "key": "8ebdf4ab17f9fffabed6c37f70b69bd1a27aef3d9de124a2b0ef64843ef14c97",
+    "videoId": "rcX4zLNY2J4",
+    "start": 10094.08
+  },
+  {
+    "rank": 45,
+    "id": "cold-thermogenesis-protocol",
+    "term": "thermogenesis protocol",
+    "score": 0.82,
+    "key": "e8fcc78598c1ab5bf65a37fd27f5bc05eba1d01e943f3a463ef8f5c19bb0dd24",
+    "videoId": "XAES7WtI-s0",
+    "start": 172.04
+  },
+  {
+    "rank": 46,
+    "id": "wim-hof",
+    "term": "Wim Hoff",
+    "score": 0.82,
+    "key": "4e3c3d4377356bb5a3d79909a853b9c930905796afe2ea413b86ff1b3047e86d",
+    "videoId": "SiBFtwbyv44",
+    "start": 12882.68
+  },
+  {
+    "rank": 47,
+    "id": "adam-back",
+    "term": "Adam Back",
+    "score": 0.81,
+    "key": "0d23d2fd05ac2cd1880f77f2cc8798e0a292f496edb8fbe06c2792c973ffa41c",
+    "videoId": "qa3FaUXZFSc",
+    "start": 4836.64
+  },
+  {
+    "rank": 48,
+    "id": "human-genome-project",
+    "term": "Human Genome Project",
+    "score": 0.81,
+    "key": "ea40b724fd66751b9f2169644d95bf6982ec7965bf68ddc416abd1aeb66ff885",
+    "videoId": "gXjj2EoElFg",
+    "start": 10916.64
+  },
+  {
+    "rank": 49,
+    "id": "niels-bohr",
+    "term": "Niels Bohr",
+    "score": 0.81,
+    "key": "0376bb2e361bc64e9c4483e436c17d757931592a6f043c57dc75fa7419cf633f",
+    "videoId": "oK9_j6fa2P4",
+    "start": 1575.16
+  },
+  {
+    "rank": 50,
+    "id": "outer-hair-cell",
+    "term": "OHC",
+    "score": 0.81,
+    "key": "9960ea230766885588e980bec0a5679ce153a1226b88d9951ff48964503d60b7",
+    "termId": "hair-cell",
+    "paragraph": 1
+  }
+]

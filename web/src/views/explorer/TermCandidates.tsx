@@ -40,6 +40,9 @@ export default function TermCandidates({ file, ontologyFile, graphHref, videoTit
   const ontology = useLoad(ontologyFile, () => getJSON<Record<string, AtlasTerm>>(ontologyFile));
   const jevFile=file.replace(/[^/]+$/,"jev-results.json");
   const jev=useLoad(jevFile,()=>getJSON<JevResult>(jevFile));
+  const publishedFile=file.replace(/[^/]+$/,"jev-top50.json");
+  const published=useLoad(publishedFile,()=>getJSON<{term:string}[]>(publishedFile));
+  const publishedTerms=useMemo(()=>new Set(published.data?.map(p=>p.term)),[published.data]);
   const scores=useMemo(()=>new Map(jev.data?.results.map(r=>[r.term,r])),[jev.data]);
   const [scope,setScope] = useState<"atlas"|"all"|"jev">(()=>new URLSearchParams(location.search).get("sel")==="jev"?"jev":"atlas");
   const [query, setQuery] = useState("");
@@ -53,9 +56,9 @@ export default function TermCandidates({ file, ontologyFile, graphHref, videoTit
     const curated:Candidate[] = Object.entries(ontology.data ?? {}).filter(([id])=>!detected.has(id)).map(([id,node])=>({
       reviewedId:id, term:node.title, reasons:["Introduced as a follow-up in a reviewed explanation."], mentions:[]
     }));
-    if(scope==="jev")return candidates.filter(c=>!c.reviewedId && scores.get(c.term)?.decision==="explain" && c.term.toLowerCase().includes(term)).sort((a,b)=>scores.get(b.term)!.score-scores.get(a.term)!.score);
+    if(scope==="jev")return candidates.filter(c=>!c.reviewedId && !publishedTerms.has(c.term) && scores.get(c.term)?.decision==="explain" && c.term.toLowerCase().includes(term)).sort((a,b)=>scores.get(b.term)!.score-scores.get(a.term)!.score);
     return [...candidates,...curated].filter(c => (scope==="all" || c.reviewedId) && c.term.toLowerCase().includes(term));
-  }, [data.data, ontology.data, query, scope,scores]);
+  }, [data.data, ontology.data, query, scope,scores,publishedTerms]);
   if (data.error) return <Failure what="the unfamiliar-term index" error={data.error}/>;
   if (!data.data) return <p role="status">Finding unfamiliar terms…</p>;
   const chunk = results.slice(page * 8, (page + 1) * 8);
