@@ -9,6 +9,7 @@ import { lazy, Suspense, useLayoutEffect, useMemo, useRef, useState, type CSSPro
 import { titled, useTitle } from "../../lib/title";
 import NotFound, { nearestIn } from "../../pages/NotFound";
 import { Loading, LocusBadge, Pill } from "../../components/Bits";
+import InterviewEvidence from "./InterviewEvidence";
 import { CrossText } from "../../components/CrossText";
 import { ShareActions } from "../../components/ShareCard";
 import { packAccent } from "../../lib/bookplateCard";
@@ -73,8 +74,8 @@ export default function Focus({ slug, id }: { slug: string; id: string }) {
   const d = useLoad(`focus|${slug}|${id}`, () =>
     Promise.all([packBySlug(slug), entityTable(slug), loadEgo(slug, id), loadBooks(slug).catch(() => null),
       loadManifest(slug).catch(() => null)]));
-  const hubsL = useLoad("hubs", () => loadHubs().catch(() => [] as Hub[]));
-  const packsL = useLoad("packs", packs);
+  const hubsL = useLoad(slug === "jack-kruse" ? null : "hubs", () => loadHubs().catch(() => [] as Hub[]));
+  const packsL = useLoad(slug === "jack-kruse" ? null : "packs", packs);
   const hl = useHighlight();
   const myHubs = useMemo(() => (hubsL.data ?? []).filter((h) => h.members.some((m) => m.id === id)), [hubsL.data, id]);
   const allPacks = useMemo(() => packsL.data ?? [], [packsL.data]);
@@ -211,10 +212,10 @@ function FocusBody({ pack, table, ego, books, manifest, id, hubs, hubsReady, all
     <>
       <div className={`page ex${live ? " ex-page-tight" : ""}`} style={pkStyle(slug)}>
         <ExBar crumbs={[
-          { label: "All texts", to: { view: "explore" } },
+          ...(slug === "jack-kruse" ? [] : [{ label: "All texts", to: { view: "explore" as const } }]),
           { label: pack.title.en ?? slug, to: { view: "explore", slug } },
           { label: ctx.label },
-        ]} level="Focus" />
+        ]} level={slug === "jack-kruse" ? undefined : "Focus"} />
 
         <header className="ex-focushead">
           <div className="stack" style={{ gap: 12 }}>
@@ -224,7 +225,7 @@ function FocusBody({ pack, table, ego, books, manifest, id, hubs, hubsReady, all
             </div>
             <h1 className={`display-1${hl.has(id) ? " ex-lit-text" : ""}`}>{ctx.label}</h1>
             <div className="row">
-              {ctx.degree !== null ? <span className="ex-stat" title="Every link here names the verse it comes from"><span className="num">{fmt(ctx.degree)}</span> verse-cited links</span> : null}
+              {ctx.degree !== null ? <span className="ex-stat" title="Every link names its source passage"><span className="num">{fmt(ctx.degree)}</span> passage-cited links</span> : null}
               {ctx.first ? <span className="row" style={{ gap: 6 }}><span className="small muted">first named at</span><LocusBadge locus={ctx.first} /></span> : null}
             </div>
           </div>
@@ -242,12 +243,12 @@ function FocusBody({ pack, table, ego, books, manifest, id, hubs, hubsReady, all
               })} />
           </div>
         </header>
-        <section className="ex-brief" aria-label={`${ctx.label} in brief`}>
+        {slug === "jack-kruse" ? <section className="ex-brief" aria-label="Learn from this interview reference"><InterviewEvidence id={id}/></section> : <section className="ex-brief" aria-label={`${ctx.label} in brief`}>
           <span className="eyebrow">In brief</span>
           <p className="ex-brief-lede">
             <b>{ctx.label}</b> is {article(kindNoun(ctx.kind, ctx.cls))} {kindNoun(ctx.kind, ctx.cls)} in the{" "}
             {(pack.title.en ?? pack.slug).replace(/^The\s+/, "")}.
-            {ctx.degree !== null ? <> The graph records <b>{fmt(ctx.degree)}</b> links for {ctx.label}, each tied to the verse it comes from.</> : null}
+            {ctx.degree !== null ? <> The graph records <b>{fmt(ctx.degree)}</b> links for {ctx.label}, each tied to its source passage.</> : null}
           </p>
           {peers.length ? (
             <div className="ex-brief-row">
@@ -262,12 +263,12 @@ function FocusBody({ pack, table, ego, books, manifest, id, hubs, hubsReady, all
             </div>
           ) : null}
           <p className="ex-brief-how">
-            <b>Reading the cards below:</b> each card is one link recorded in a verse. On the left, how others relate to {ctx.label}; on
-            the right, how {ctx.label} relates to others. Click a name to open it, or the small link label under it to see its verse.
+            <b>Reading the cards below:</b> each card is one link recorded in a passage. On the left, how others relate to {ctx.label}; on
+            the right, how {ctx.label} relates to others. Click a name to open it, or the small link label under it to see its source.
           </p>
-        </section>
+        </section>}
 
-        <div className="ex-focus-xt"><CrossText entity={id} max={6} /></div>
+        {slug !== "jack-kruse" && <div className="ex-focus-xt"><CrossText entity={id} max={6} /></div>}
 
         <div className="ex-controls" role="toolbar" aria-label="What to show">
           <div className="seg ex-mode" role="group" aria-label="View">
@@ -285,10 +286,10 @@ function FocusBody({ pack, table, ego, books, manifest, id, hubs, hubsReady, all
                 <Swatch layer={k} /> {plainLayer(k, labels)} <span className="ex-count">{counts.by[k] ?? 0}</span>
               </button>
             ))}
-            <button className={!off.has("bridge") ? "on" : ""} aria-pressed={!off.has("bridge")} disabled={hubsReady && !hubs.length}
+            {slug !== "jack-kruse" && <button className={!off.has("bridge") ? "on" : ""} aria-pressed={!off.has("bridge")} disabled={hubsReady && !hubs.length}
               onClick={() => toggle("bridge")} title="The same figure or idea in other Sacred Texts">
               <Swatch layer="bridge" /> In other texts <span className="ex-count">{hubs.length}</span>
-            </button>
+            </button>}
           </div>
           <button className={`btn${showReview ? "" : " ex-off"}`} aria-pressed={showReview} onClick={() => setShowReview(!showReview)}
             disabled={!counts.review} title="Links still being checked are drawn dashed">
@@ -528,7 +529,7 @@ function Board({ ctx, left, right, hubs, ego, hl }: {
             {lay.wires.map((w) => w.edge ? (
               <path key={`hit-${w.key}`} d={w.d} className="ex-hit" onClick={() => openEdge(w.edge!)}
                 onMouseEnter={() => setHover(w.key)} onMouseLeave={() => setHover(null)}>
-                <title>{`${humanPred(w.edge.p)} · see the verse`}</title>
+                <title>{`${humanPred(w.edge.p)} · see the passage`}</title>
               </path>
             ) : null)}
           </svg>
@@ -625,7 +626,7 @@ function NbCard({ nb, ctx, side, lit, hot, onHover, onEdge, style }: {
           <span className="ex-card-label">{nb.label}</span>
         </button>
       )}
-      <button className="ex-card-edge" onClick={() => onEdge(nb)} title={`See the verse: ${s} ${humanPred(nb.p)} ${t}`}>
+      <button className="ex-card-edge" onClick={() => onEdge(nb)} title={`See the passage: ${s} ${humanPred(nb.p)} ${t}`}>
         <span>{plainPred(nb.p)}</span>
         {nb.locus && nb.locus !== nb.tid ? <span className="mono">{nb.locus}</span> : null}
         {nb.review ? <span className="ex-rv">under review</span> : null}

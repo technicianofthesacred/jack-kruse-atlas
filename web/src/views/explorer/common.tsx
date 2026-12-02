@@ -80,7 +80,7 @@ export interface Crumb {
 }
 
 /** Breadcrumb trail on the left, semantic-zoom ladder on the right. */
-export function ExBar({ crumbs, level }: { crumbs: Crumb[]; level: ZoomLevel }) {
+export function ExBar({ crumbs, level }: { crumbs: Crumb[]; level?: ZoomLevel }) {
   return (
     <div className="ex-bar">
       <nav className="ex-crumbs" aria-label="Breadcrumb">
@@ -92,9 +92,9 @@ export function ExBar({ crumbs, level }: { crumbs: Crumb[]; level: ZoomLevel }) 
           ))}
         </ol>
       </nav>
-      <div className="ex-ladder" aria-label={`You are at: ${LEVEL_LABEL[level]}`}>
+      {level && <div className="ex-ladder" aria-label={`You are at: ${LEVEL_LABEL[level]}`}>
         {LEVELS.map((l) => <span key={l} className={l === level ? "on" : ""}>{LEVEL_LABEL[l]}</span>)}
-      </div>
+      </div>}
     </div>
   );
 }

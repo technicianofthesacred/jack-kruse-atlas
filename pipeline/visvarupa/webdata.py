@@ -229,7 +229,8 @@ def compile_all(pack_dirs: list[Path], out: Path) -> dict:
     packs3d: dict[str, dict] = {}
     api_packs: dict[str, dict] = {}
     links_p = root / "bridges/links.json"
-    links_all = read_json(links_p)["links"] if links_p.exists() else []
+    interview_edition = [d.name for d in pack_dirs] == ["jack-kruse"]
+    links_all = read_json(links_p)["links"] if links_p.exists() and not interview_edition else []
     need_loci = textual_loci(links_all)
     for d in pack_dirs:
         pack = load_pack(d)
@@ -284,7 +285,7 @@ def compile_all(pack_dirs: list[Path], out: Path) -> dict:
     textual: dict[str, list] = {}
     api_textual: list[dict] = []
     if links_p.exists():
-        hubs = read_json(root / "bridges/hubs.json")["hubs"]
+        hubs = [] if interview_edition else read_json(root / "bridges/hubs.json")["hubs"]
         links = links_all
         members = defaultdict(list)
         textual = defaultdict(list)
@@ -360,7 +361,7 @@ def compile_all(pack_dirs: list[Path], out: Path) -> dict:
     live = {row["slug"] for row in index} | {row["id"] for row in index}
     cov = {"updated": None, "epics": {}, "packs": [],
            "ungraphed": [{**u, **({"closes": awaiting[u["awaits"]]} if u.get("awaits") in awaiting else {})}
-                         for u in UNGRAPHED if u["slug"] not in live]}
+                         for u in UNGRAPHED if not interview_edition and u["slug"] not in live]}
     for d in pack_dirs:
         cp = d / "coverage.json"
         if cp.exists():

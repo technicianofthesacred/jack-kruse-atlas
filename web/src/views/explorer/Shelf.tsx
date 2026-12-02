@@ -5,7 +5,7 @@
 import { useMemo, useState } from "react";
 import { Icon, iconFor } from "../../components/Asset";
 import { EntityChip, Loading, SectionHead } from "../../components/Bits";
-import { entityTable, loadBooks, loadCoverage, loadOverview, readRoute, type EntityTable } from "../../lib/data";
+import { entityTable, getJSON, loadBooks, loadCoverage, loadOverview, readRoute, type EntityTable } from "../../lib/data";
 import { fmt, kindGlyph, kindNoun, kindVar } from "../../lib/format";
 import { Reveal } from "../../lib/motion";
 import { href } from "../../lib/router";
@@ -15,7 +15,22 @@ import {
   type BookInfo, type Books, type Highlight,
 } from "./common";
 
-export default function ShelfTab({ pack, metrics }: { pack: PackIndexEntry; metrics?: Metrics }) {
+type ShelfProps = { pack: PackIndexEntry; metrics?: Metrics };
+export default function ShelfTab(props: ShelfProps) {
+  return props.pack.slug === "jack-kruse" ? <RecordingShelf/> : <BookShelf {...props}/>;
+}
+
+function RecordingShelf() {
+  const slug = "jack-kruse";
+  const {data,error} = useLoad("kruse-recording-shelf", () => getJSON<{videos:{id:string;order:number;title:string;channel:string;duration:number}[]}>("interviews/kruse/index.json"));
+  return <section className="page ex kruse-recordings"><h2>Recordings &amp; transcripts</h2>
+    {error ? <p role="alert">The recordings could not be loaded.</p> : !data ? <Loading h={180}/> :
+      <ul>{data.videos.map(v => <li key={v.id}><a href={href({view:"explore",slug,read:String(v.order)})}>{v.title}</a>
+        <span>{v.channel} · {Math.round(v.duration / 60)} min</span></li>)}</ul>}
+  </section>;
+}
+
+function BookShelf({ pack, metrics }: ShelfProps) {
   const slug = pack.slug;
   const shelf = useLoad(`pack-books|${slug}`, () => loadBooks(slug));
   const cov = useLoad("coverage", loadCoverage);

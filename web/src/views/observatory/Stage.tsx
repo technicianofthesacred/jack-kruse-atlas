@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, 
 import { Icon } from "../../components/Asset";
 import { StudyInspector } from "../../components/StudyInspector";
 import type { Canon, PathResult } from "../../lib/canon";
-import { entityTable, loadUniverse, packs as loadPacks, readRoute } from "../../lib/data";
+import { entityTable, loadFullGraph, loadUniverse, packs as loadPacks, readRoute } from "../../lib/data";
 import { Drone } from "../../lib/drone";
 import { appPath, BRIDGE_TEXT, cap } from "../paths/bridge";
 import { fmt, orderPacks } from "../../lib/format";
@@ -13,7 +13,7 @@ import { spell, spellCap } from "../home/words";
 import { href } from "../../lib/router";
 import type { DrawerState } from "../../lib/store";
 import type { PackIndexEntry } from "../../lib/types";
-import { buildModel, hasWebGL, packIndexOfId, resolvePalette, type Model, type Palette } from "./model";
+import { buildModel, interviewUniverse, hasWebGL, packIndexOfId, resolvePalette, type Model, type Palette } from "./model";
 import type { ColorBy, Pick, SceneApi, ViewState } from "./types";
 import "./observatory.css";
 
@@ -79,6 +79,7 @@ function pathPicks(m: Model, r: PathResult, canon: Canon): Pick[] {
 }
 
 export default function Stage({ slug, focus, onSelect, variant, height, onRoute, path, onPathClear }: StageProps) {
+  const interviews = slug === "jack-kruse";
   const studioRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const glRef = useRef<HTMLDivElement>(null);
@@ -135,7 +136,7 @@ export default function Stage({ slug, focus, onSelect, variant, height, onRoute,
     let api: SceneApi | null = null;
     (async () => {
       if (!hasWebGL()) throw new Error("no webgl");
-      const [u, mod] = await Promise.all([loadUniverse(), import("./scene")]);
+      const [u, mod] = await Promise.all([interviews ? loadFullGraph("jack-kruse").then(interviewUniverse) : loadUniverse(), import("./scene")]);
       if (dead || !hostRef.current || !glRef.current || !labelsRef.current) return;
       const mdl = buildModel(u);
       const palette = resolvePalette(hostRef.current, u);
@@ -186,7 +187,7 @@ export default function Stage({ slug, focus, onSelect, variant, height, onRoute,
       api?.dispose();
       apiRef.current = null;
     };
-  }, []);
+  }, [interviews]);
 
   // the opening glide, once the HUD exists (its band shapes the framing)
   useEffect(() => {
@@ -199,8 +200,8 @@ export default function Stage({ slug, focus, onSelect, variant, height, onRoute,
   }, [status]);
 
   useEffect(() => {
-    if (status === "nogl") loadPacks().then((ps) => setFallbackPacks(orderPacks(ps))).catch(() => {});
-  }, [status]);
+    if (status === "nogl" && !interviews) loadPacks().then((ps) => setFallbackPacks(orderPacks(ps))).catch(() => {});
+  }, [status, interviews]);
 
   // ── props → state (route / host driven) ───────────────────────────────────────────────────────────
   useEffect(() => {
@@ -263,7 +264,7 @@ export default function Stage({ slug, focus, onSelect, variant, height, onRoute,
   compactRef.current = compact;
   useEffect(() => {
     if (status !== "ready" || !model) return;
-    if (!path) {
+    if (!path || interviews) {
       setPathRes(null);
       setPathErr(null);
       if (pathShown.current) apiRef.current?.setPath(null, false);
@@ -292,7 +293,7 @@ export default function Stage({ slug, focus, onSelect, variant, height, onRoute,
     return () => {
       dead = true;
     };
-  }, [path, status, model]);
+  }, [path, status, model, interviews]);
 
   // ── ♪ Drone: off by default; fades out on leaving the Cosmos or hiding the tab ──────────────────────
   useEffect(() => {
@@ -417,12 +418,12 @@ export default function Stage({ slug, focus, onSelect, variant, height, onRoute,
 
   // ── actions ───────────────────────────────────────────────────────────────────────────────────────
   const isolate = useCallback((i: number | null) => {
-    setIso(i);
+    setIso(interviews ? 0 : i);
     if (i !== null && model && sel?.type === "node" && model.pack[sel.index] !== i) {
       userAct.current = true;
       setSel(null);
     }
-  }, [model, sel]);
+  }, [model, sel, interviews]);
   /** the camera bar: fly into a galaxy (or back out to all of them); the same choice again re-frames it */
   const goGalaxy = useCallback((i: number | null) => {
     if (i === iso) apiRef.current?.fit();
@@ -444,7 +445,12 @@ export default function Stage({ slug, focus, onSelect, variant, height, onRoute,
     () => (info?.type === "node" ? { type: "node", slug: info.slug, id: info.id } : info?.type === "hub" ? { type: "hub", id: info.id } : null),
     [info],
   );
-  const header: ReactNode = info?.type === "node" ? (
+  const header: ReactNode = interviews && info?.type === "node" ? (
+    <div className="row obs-actions">
+      <a className="btn gilt" href={href({view:"explore",slug:info.slug,sel:info.id})}>Explore this connection →</a>
+      {info.id.startsWith("kruse:research/") && <a className="btn" href={href({view:"explore",slug:info.slug,tab:"research",sel:"research:"+info.id.slice(15)})}>Read the research →</a>}
+    </div>
+  ) : info?.type === "node" ? (
     <div className="row obs-actions">
       {info.first ? (
         <a className="btn gilt" href={href(readRoute(info.slug, info.first))} title={`Read ${info.first}, where it is first named`}>
@@ -481,6 +487,14 @@ export default function Stage({ slug, focus, onSelect, variant, height, onRoute,
     return c;
   }, [model, iso, hiddenGroups, totalEdges]);
 
+  if (status === "nogl" && interviews) return (
+    <div className="obs-fallback obsidian" data-theme="dark"><div className="obs-fallback-in">
+      <h2 className="display-2">Explore the interviews in 2D</h2>
+      <p>This device could not open the 3D scene. The interview graph includes the same concepts and recordings.</p>
+      <a className="btn gilt" href={href({view:"explore",slug:"jack-kruse",sel:focus})}>Open the interview graph →</a>
+    </div></div>
+  );
+
   if (status === "nogl") {
     return (
       <div className="obs-fallback obsidian" data-theme="dark" style={variant === "embed" ? { height } : undefined}>
@@ -506,7 +520,7 @@ export default function Stage({ slug, focus, onSelect, variant, height, onRoute,
 
   const counts = ready ? (
     <span className="obs-counts" aria-live="polite">
-      <span><b>{fmt(shown)}</b>{shown !== totalEntities ? ` of ${fmt(totalEntities)}` : ""} people &amp; ideas</span>
+      <span><b>{fmt(shown)}</b>{shown !== totalEntities ? ` of ${fmt(totalEntities)}` : ""} {interviews ? "topics and sources" : "people & ideas"}</span>
       <span><b>{fmt(shownEdges)}</b>{shownEdges !== totalEdges ? ` of ${fmt(totalEdges)}` : ""} links</span>
       {iso === null ? <span><b>{fmt(u.stats.hubs)}</b> shared across texts</span> : null}
     </span>
@@ -535,11 +549,11 @@ export default function Stage({ slug, focus, onSelect, variant, height, onRoute,
           <div className="obs-title" data-obs-avoid={compact ? undefined : ""} data-obs-inset={compact ? undefined : ""}>
             <div className="eyebrow">3D Cosmos</div>
             <h1 className="obs-h1">
-              {isoTitle ?? <>Sūtra Atlas <i>· all {spell(u?.packs.length ?? 0)} Sacred Texts</i></>}
+              {isoTitle ?? (interviews ? "Jack Kruse interviews" : <>Sūtra Atlas <i>· all {spell(u?.packs.length ?? 0)} Sacred Texts</i></>)}
             </h1>
           </div>
 
-          {ready ? (
+          {ready && !interviews ? (
             <div ref={barRef} className="obs-galaxybar" role="group" aria-label="Fly the camera to a Sacred Text" data-obs-avoid="" data-obs-inset="">
               <button className={iso === null ? "on" : ""} aria-pressed={iso === null} onClick={() => goGalaxy(null)}
                 title={`All ${spell(u.packs.length)} Sacred Texts · ${fmt(u.stats.entities)} people, places & ideas`}>
@@ -583,11 +597,12 @@ export default function Stage({ slug, focus, onSelect, variant, height, onRoute,
         {status === "loading" ? (
           <div className="obs-loading" role="status">
             <span className="obs-loading-ring" />
-            <span className="eyebrow">Gathering the Sacred Texts</span>
+            <span className="eyebrow">{interviews ? "Loading the interview graph" : "Gathering the Sacred Texts"}</span>
           </div>
         ) : null}
 
-        {ready ? (
+        {ready && interviews ? <div className="hud obs-hud" data-obs-avoid="">{counts}</div> : null}
+        {ready && !interviews ? (
           <div className={`hud obs-hud${hudOpen ? " is-open" : ""}`} data-obs-avoid="" data-obs-inset={compact && hudOpen ? undefined : ""}>
             <div className="obs-bar">
               <button className={`btn obs-hud-toggle${hudOpen ? " on" : ""}`} aria-expanded={hudOpen} onClick={() => setHudOpen((v) => !v)}
@@ -668,7 +683,7 @@ export default function Stage({ slug, focus, onSelect, variant, height, onRoute,
           onClose={clear}
           header={header}
           label="3D Cosmos"
-          empty={ready ? <Legend model={model} pal={pal} iso={iso} onGalaxy={goGalaxy} /> : null}
+          empty={ready && interviews ? <div className="stack obs-legend"><h3 className="display-3">Follow an interview idea</h3><p>Select a point to see its connections. Open a research record to trace a claim to the original study.</p><a href={href({view:"explore",slug:"jack-kruse",tab:"research"})}>Browse the research →</a></div> : ready ? <Legend model={model} pal={pal} iso={iso} onGalaxy={goGalaxy} /> : null}
         />
       )}
     </div>

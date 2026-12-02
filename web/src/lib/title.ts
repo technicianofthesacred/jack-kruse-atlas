@@ -3,8 +3,8 @@
 // its path with useTitle, and the shell's default never overwrites a claimed path afterwards.
 import { useEffect } from "react";
 
-export const SITE = "Sūtra Atlas";
-export const HOME_TITLE = "Sūtra Atlas · An atlas of Sanskrit literature";
+export const SITE = "Jack Kruse Atlas";
+export const HOME_TITLE = "Learn · Jack Kruse Atlas";
 
 let owner: string | null = null; // the path whose page has set its own title
 

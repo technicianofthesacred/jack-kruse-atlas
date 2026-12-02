@@ -1078,3 +1078,10 @@ button.ex-card-main:hover .ex-card-label { color: var(--gilt-2); }
 .ex-reader .ex-verse { border-bottom-color: var(--line-2); }
 
 @media(max-width:500px){.interview-tablist .ex-tab svg{display:none}.interview-tablist .ex-tab{min-width:0;padding-inline:3px}}
+
+.kruse-pack-heading { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem var(--gutter, 4vw); flex-wrap:wrap; }
+.kruse-pack-heading h1 { margin:0; font-size:clamp(1.4rem,3vw,2.25rem); }
+.kruse-pack-heading a, .kruse-recordings a { color:var(--gilt); }
+.kruse-recordings ul { list-style:none; margin:1rem 0; padding:0; }
+.kruse-recordings li { border-top:1px solid var(--line); padding:.8rem 0; display:grid; gap:.25rem; }
+.kruse-recordings li span { color:var(--text-3); font-size:.875rem; }

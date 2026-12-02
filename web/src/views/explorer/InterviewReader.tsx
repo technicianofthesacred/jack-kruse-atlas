@@ -49,7 +49,7 @@ function Reading({video,cues,concepts,locus}:{video:Video;cues:Cue[];concepts:Co
   const playback=(s:number)=>video.url+"&t="+Math.floor(s)+"s";
   const related=concepts.filter(c=>c.moments.some(m=>m.videoId===video.id));
   return <div className="page ex" style={pkStyle(route.slug)}>
-    <ExBar level="Reader" crumbs={[{label:"Library",to:{view:"explore"}},{label:"Jack Kruse",to:route},{label:"Recording",to:graph},{label:"Transcript"}]}/>
+    <ExBar crumbs={[{label:"Recordings",to:{...route,tab:"shelf"}},{label:"Transcript"}]}/>
     <header className="ex-readhead"><div className="stack"><div className="eyebrow">{video.channel} · Recording</div>
       <h1 className="display-1">{video.title}</h1><div className="row"><span className="ex-stat">{clock(video.duration)}</span>
       <a className="btn" href={href(graph)}>Recording in graph</a><a className="btn" href={playback(selected?.start??0)}>Watch on YouTube ↗</a></div></div></header>

@@ -477,7 +477,7 @@ function StudioLegend({ pack, fg, stats, kindCounts, layerCounts, reviewCount, c
       <div className="stack" style={{ gap: 8 }}>
         <div className="eyebrow">{pack.slug === "jack-kruse" ? "The interview collection" : "The whole Sacred Text, at once"}</div>
         <p className="ex-legend-lede">
-          {pack.slug === "jack-kruse" ? "Each dot is a concept or recording. Select one to see its connections and open the source at the cited time." : <>Every dot is one of the {fmt(fg.nodes.length)} people, places and ideas in {/^the /i.test(pack.title.en ?? "") ? pack.title.en!.replace(/^The /, "the ") : `the ${pack.title.en}`}.
+          {pack.slug === "jack-kruse" ? "Each dot represents an idea, a recording, or a research dossier. Select one to see its connections and open the source at the cited time." : <>Every dot is one of the {fmt(fg.nodes.length)} people, places and ideas in {/^the /i.test(pack.title.en ?? "") ? pack.title.en!.replace(/^The /, "the ") : `the ${pack.title.en}`}.
           Lines join those that verses link together; stronger links are drawn darker. Click any dot to see what it is and read its
           verses here.</>}
         </p>
@@ -704,8 +704,8 @@ function ConnectionsNote({ pack, fg, stats }: { pack: PackIndexEntry; fg: FullGr
     <p className="ex-legend-note">
       <b className="num">{fmt(drawn)}</b> lines drawn{pairs > drawn ? <> (the strongest of <b className="num">{fmt(pairs)}</b>)</> : null}
       {represented ? <>, resting on <b className="num">{fmt(represented)}</b> {pack.slug === "jack-kruse" ? "passage-cited" : "verse-cited"} links between two dots</> : null}
-      {stats.mention_edges ? <>{represented ? "; " : ". "}<b className="num">{fmt(stats.mention_edges)}</b> more links tie a verse to
-        just one person or idea</> : null}. In all, this text has <span className="num">{fmt(pack.counts.edges)}</span> {pack.slug === "jack-kruse" ? "passage-cited" : "verse-cited"} links.
+      {stats.mention_edges ? <>{represented ? "; " : ". "}<b className="num">{fmt(stats.mention_edges)}</b> more links tie a {pack.slug === "jack-kruse" ? "passage" : "verse"} to
+        just one person or idea</> : null}. In all, this {pack.slug === "jack-kruse" ? "collection" : "text"} has <span className="num">{fmt(pack.counts.edges)}</span> {pack.slug === "jack-kruse" ? "passage-cited" : "verse-cited"} links.
     </p>
   );
 }

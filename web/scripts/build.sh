@@ -19,7 +19,18 @@ node atelier/interviews.mjs
 node atelier/research.mjs
 node atelier/interview-pack.mjs
 uv run --frozen visvarupa validate build/interview-packs/jack-kruse
-uv run --frozen visvarupa compile packs build/interview-packs/jack-kruse --out web/public/data
+# Remove obsolete generated pack shards left by earlier multi-corpus builds.
+for source in packs/*/manifest.json; do
+  slug="$(basename "$(dirname "$source")")"
+  rm -rf "web/public/data/$slug"
+done
+uv run --frozen visvarupa compile build/interview-packs/jack-kruse --out web/public/data
+cat > web/public/llms.txt <<'EOF'
+# Jack Kruse Atlas
+
+Explore lessons at /, recordings at /explore/jack-kruse?tab=shelf, and source assessments at /explore/jack-kruse?tab=research.
+Interview metadata and timed transcripts are under /data/interviews/kruse/. Each research dossier records a passage, the claim, primary sources, their findings and limitations, and open questions. Discovery leads are unverified.
+EOF
 cp build/interview-packs/jack-kruse/interview-loci.json web/public/data/jack-kruse/interview-loci.json
 
 # Project the source manifests through Atelier before packaging the site.

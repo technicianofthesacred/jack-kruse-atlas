@@ -16,7 +16,9 @@ const hash = read(slug + '/latest.json').hash;
 const packFile = name => read(slug + '/' + hash + '/' + name);
 
 test('the index, search API, layout, and universe share the compiled interview entities', () => {
-  const matches = read('index.json').packs.filter(p => p.slug === slug);
+  const matches = read('index.json').packs;
+  assert.deepEqual(matches.map(p => p.slug), [slug]);
+  assert.deepEqual(read('atelier.json').packs.map(p => p.slug), [slug]);
   assert.equal(matches.length, 1);
   assert.equal(matches[0].hash, hash);
   const graph = packFile('fullgraph.json'), entities = packFile('entities.json').rows;

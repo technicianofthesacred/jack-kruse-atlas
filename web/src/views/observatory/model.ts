@@ -6,7 +6,7 @@
 // `packs[].radius` is used when present; otherwise the radius is measured from the node positions.
 import { iconFor, type IconName } from "../../components/Asset";
 import { kindVar } from "../../lib/format";
-import type { Universe } from "../../lib/types";
+import type { FullGraph, Universe } from "../../lib/types";
 
 export interface KindGroup {
   key: IconName | "other";
@@ -111,6 +111,20 @@ function csr(n: number, pairs: number, keyA: (i: number) => number, val: (i: num
 }
 
 const clamp = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x));
+
+/** Project the interview pack's own graph into three dimensions. A community shares a
+ * depth plane, preserving the same node indices and citations as the 2D graph. */
+export function interviewUniverse(graph: FullGraph): Universe {
+  const nodes: Universe["nodes"] = graph.nodes.map(([x, y, community, kind, rank], i) =>
+    [x, -y, community * 120, 0, kind, rank, i]);
+  const edges: Universe["edges"] = graph.edges.map(([a, b, , , review]) => [a, b, review]);
+  return {
+    packs: [{ slug: "jack-kruse", id: "kruse", title: "Jack Kruse interviews", center: [0, 0, 0], offset: 0, count: nodes.length }],
+    kinds: graph.kinds, labels: graph.labels, node_cols: ["x","y","z","pack","kind","rank","entity"],
+    nodes, edges, hubs: [], hub_ids: [], hub_labels: [], hub_arcs: [], pack_arcs: [],
+    stats: { entities: nodes.length, edges: edges.length, hubs: 0, hub_arcs: 0 },
+  };
+}
 
 export function buildModel(u: Universe): Model {
   const n = u.nodes.length;

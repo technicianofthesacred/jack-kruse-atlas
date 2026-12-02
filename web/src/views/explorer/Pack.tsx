@@ -63,7 +63,7 @@ export default function PackView({ route }: { route: ExploreRoute }) {
 
   return (
     <div className="ex ex-packpage">
-      {pack ? <PackHeader pack={pack} metrics={metrics} onTab={openTab} /> : (
+      {interviews && pack ? <header className="kruse-pack-heading"><h1>Jack Kruse interviews</h1><a href="/">Learn from the interviews →</a></header> : pack ? <PackHeader pack={pack} metrics={metrics} onTab={openTab} /> : (
         <div className="page ex"><div className="skeleton" style={{ height: 18, width: 260, marginBottom: 40 }} /><Loading h={300} /></div>
       )}
 
