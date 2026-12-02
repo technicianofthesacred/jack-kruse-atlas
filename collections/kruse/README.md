@@ -13,3 +13,9 @@ In `fan-guides.json`, each reviewed concept links to one of its cited passages. 
 Open **Research** to search checked claims or investigate leads across the transcripts. Each checked dossier is a selectable node in the map. From “Who discovered melanopsin?” you can read the 1998 discovery, the 2000 localization study and the 2002 functional test alongside their separate methods and limits. The dossier includes the original recording time and the remaining historical question about the meeting. Choose a candidate in Research leads to inspect the actual cue before deciding whether it refers to the same person or work.
 
 The collection stores the detailed records in Git. See [research record conventions](dossiers/README.md) and the [discovery workflow](discovery/README.md).
+
+### Jev ingestion and Atelier
+
+Run `npm run ingest:jev` with `TYPESAFE_API_KEY` available to the process to triage the unreviewed candidates. The review screen offers **Jev picks** beside **In the graph** and **All discoveries** when results are available. A pick is a suggestion to explain a term. Its original transcript passage remains available for checking the meaning and caption spelling. Production builds consume the saved decisions without contacting Jev.
+
+The Atelier build enrolls each reviewed term at its canonical node, plus its directed relationships and their evidence. Its public catalog at `/data/atelier.json` points to the compiled ontology. In that ontology, each relationship has its own record carrying the native predicate, subject, object and provenance. This preserves the distinction between an editorial reading suggestion and a sourced claim.

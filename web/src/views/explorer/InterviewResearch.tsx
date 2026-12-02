@@ -75,7 +75,7 @@ export default function InterviewResearch({dossierId}:{dossierId?:string}) {
   const data=useLoad("kruse-research",()=>Promise.all([
     getJSON<Research[]>(base+"research.json"), getJSON<Discovery>(base+"discovery.json"), getJSON<{videos: Video[]}>(base+"index.json")
   ]));
-  const [mode,setMode]=useState<"checks"|"leads"|"terms">(() => new URLSearchParams(location.search).get("sel")==="terms" ? "terms" : "checks");
+  const [mode,setMode]=useState<"checks"|"leads"|"terms">(() => ["terms","jev"].includes(new URLSearchParams(location.search).get("sel")??"") ? "terms" : "checks");
   const [query,setQuery]=useState("");
   const [page,setPage]=useState(0);
   const [selected,setSelected]=useState("");

@@ -7,6 +7,7 @@
   "scripts": {
     "test": "node --test \"api/_tests/*.test.js\"",
     "build:atelier": "node atelier/build.mjs",
+    "ingest:jev": "node atelier/interviews.mjs && node atelier/term-discovery.mjs web/public/data/interviews/kruse/index.json collections/kruse/reading-terms.json web/public/data/interviews/kruse/term-candidates.json && node atelier/jev-triage.mjs web/public/data/interviews/kruse/term-candidates.json collections/kruse/jev-results.json",
     "test:atelier": "node --test atelier/build.test.mjs",
     "dev": "npm --prefix web run dev -- --host 127.0.0.1 --port 4186 --strictPort",
     "start": "npm --prefix web run preview -- --host 127.0.0.1 --port 4186 --strictPort",

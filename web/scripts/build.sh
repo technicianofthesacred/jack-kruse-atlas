@@ -19,6 +19,11 @@ node atelier/interviews.mjs
 node atelier/topic-readings.mjs
 cp collections/kruse/{thermogenesis-account,ct7-essay,reading-terms,knowledge-paths}.json web/public/data/interviews/kruse/
 node atelier/term-discovery.mjs web/public/data/interviews/kruse/index.json collections/kruse/reading-terms.json web/public/data/interviews/kruse/term-candidates.json
+if [[ -f collections/kruse/jev-results.json ]]; then
+  cp collections/kruse/jev-results.json web/public/data/interviews/kruse/jev-results.json
+else
+  printf '%s\n' '{"summary":null,"results":[]}' > web/public/data/interviews/kruse/jev-results.json
+fi
 node atelier/publish-reader.mjs collections/kruse web/public/data/interviews/kruse web/public
 node atelier/research.mjs
 node atelier/interview-pack.mjs

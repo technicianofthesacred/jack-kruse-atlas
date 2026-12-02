@@ -9,6 +9,10 @@ interface Candidate {
   inExplanations?: {termId: string; paragraph: number; text: string}[];
   mentions: {videoId: string; start: number; text: string}[];
 }
+interface JevResult {
+  summary:{total:number;completed:number;elapsedSeconds:number;inputTokens:number;usageCostUsd:number}|null;
+  results:{term:string;decision:"explain"|"verify"|"skip";confidence:number;score:number}[];
+}
 interface Props {
   file: string;
   ontologyFile: string;
@@ -34,7 +38,10 @@ export default function TermCandidates({ file, ontologyFile, graphHref, videoTit
   const coverageFile=file.replace(/[^/]+$/,"reader-coverage.json");
   const coverage=useLoad(coverageFile,()=>getJSON<{concepts:number;coveredConcepts:number;illustratedTerms:number;unreviewedCandidates:number}>(coverageFile));
   const ontology = useLoad(ontologyFile, () => getJSON<Record<string, AtlasTerm>>(ontologyFile));
-  const [scope,setScope] = useState<"atlas"|"all">("atlas");
+  const jevFile=file.replace(/[^/]+$/,"jev-results.json");
+  const jev=useLoad(jevFile,()=>getJSON<JevResult>(jevFile));
+  const scores=useMemo(()=>new Map(jev.data?.results.map(r=>[r.term,r])),[jev.data]);
+  const [scope,setScope] = useState<"atlas"|"all"|"jev">(()=>new URLSearchParams(location.search).get("sel")==="jev"?"jev":"atlas");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(0);
   const [selected, setSelected] = useState("");
@@ -46,8 +53,9 @@ export default function TermCandidates({ file, ontologyFile, graphHref, videoTit
     const curated:Candidate[] = Object.entries(ontology.data ?? {}).filter(([id])=>!detected.has(id)).map(([id,node])=>({
       reviewedId:id, term:node.title, reasons:["Introduced as a follow-up in a reviewed explanation."], mentions:[]
     }));
+    if(scope==="jev")return candidates.filter(c=>!c.reviewedId && scores.get(c.term)?.decision==="explain" && c.term.toLowerCase().includes(term)).sort((a,b)=>scores.get(b.term)!.score-scores.get(a.term)!.score);
     return [...candidates,...curated].filter(c => (scope==="all" || c.reviewedId) && c.term.toLowerCase().includes(term));
-  }, [data.data, ontology.data, query, scope]);
+  }, [data.data, ontology.data, query, scope,scores]);
   if (data.error) return <Failure what="the unfamiliar-term index" error={data.error}/>;
   if (!data.data) return <p role="status">Finding unfamiliar terms…</p>;
   const chunk = results.slice(page * 8, (page + 1) * 8);
@@ -58,8 +66,9 @@ export default function TermCandidates({ file, ontologyFile, graphHref, videoTit
   return <section aria-label="Unfamiliar terms">
     {coverage.data && <p>{coverage.data.coveredConcepts} of {coverage.data.concepts} topic concepts have reader explanations. {coverage.data.illustratedTerms} glossary entries include illustrations. {coverage.data.unreviewedCandidates} discoveries await review.</p>}
     <div className="research-tools"><label>Find a term <input type="search" value={query} onChange={e=>{setQuery(e.target.value);changePage(0);}}/></label>
-      <div className="research-modes" role="group" aria-label="Term scope">{(["atlas","all"] as const).map(value=><button className="btn" key={value} aria-pressed={scope===value} onClick={()=>{setScope(value);changePage(0);}}>{value==="atlas"?"In the graph":"All discoveries"}</button>)}</div>
+      <div className="research-modes" role="group" aria-label="Term scope">{(["atlas","all","jev"] as const).filter(value=>value!=="jev" || jev.data?.summary).map(value=><button className="btn" key={value} aria-pressed={scope===value} onClick={()=>{setScope(value);changePage(0);}}>{value==="atlas"?"In the graph":value==="jev"?"Jev picks":"All discoveries"}</button>)}</div>
       <span role="status">{results.length} {results.length === 1 ? "term" : "terms"}</span></div>
+    {scope==="jev" && jev.data?.summary && <p>{jev.data.summary.completed} decisions · {jev.data.summary.elapsedSeconds.toFixed(1)} s · {jev.data.summary.inputTokens.toLocaleString()} metered input tokens · ${jev.data.summary.usageCostUsd.toFixed(5)} usage cost</p>}
     {candidate && <div className="research-grid">
       <nav className="research-list" aria-label="Term candidates">
         {chunk.map(c => <button key={c.term} aria-current={candidate===c?"true":undefined} onClick={()=>{setSelected(c.term);setMentionPage(0);}}>{c.term}</button>)}
@@ -72,6 +81,7 @@ export default function TermCandidates({ file, ontologyFile, graphHref, videoTit
           <a className="btn" href={graphHref(entry.nodeId)}>Locate {candidate.term} in the graph →</a>
           {entry.neighbors.length>0 && <><h4>Connected in the atlas</h4><ul>{entry.neighbors.map(n=><li key={n.relation+n.nodeId}>{n.relation.replaceAll("_"," ").toLowerCase()} · <a href={graphHref(n.nodeId)}>{n.title}</a></li>)}</ul></>}
         </section> : <p>{candidate.reviewedId ? ontology.error ? "Graph location unavailable." : "Loading graph location…" : "Awaiting review for inclusion in the graph."}</p>}
+        {scores.has(candidate.term) && <p>Jev decision · {scores.get(candidate.term)!.decision}</p>}
         <h4>Why this term surfaced</h4>
         <ul>{candidate.reasons.map(reason=><li key={reason}>{reason}</li>)}</ul>
         {candidate.inExplanations?.map(origin=><section className="research-mention" key={origin.termId+"-"+origin.paragraph}>

@@ -60,9 +60,60 @@ function enroll(records, name, type, data, relations) {
   write(file, data)
   write(file + '.kg.json', {
     schema: 'mnstry.source-sidecar@v1', asset: path.basename(file), title: data.title,
-    summary: '', tags: [],
-    kg: { id: 'atlas:' + name, type, domain: 'bibliography', lifecycle: 'source', status: 'active', audience: 'public', relations }
+    summary: data.description ?? '', tags: data.predicate ? [data.predicate] : [],
+    kg: { id: 'atlas:' + name, type, domain: type === 'artifact' || type === 'evidence' ? 'interview-ontology' : 'bibliography', lifecycle: 'source', status: 'active', audience: 'public', relations }
   })
+}
+
+const jsonLines = file => fs.readFileSync(file,'utf8').trim().split('\n').filter(Boolean).map(line => JSON.parse(line))
+
+// Atelier has a fixed sidecar relation vocabulary. Enroll each native assertion
+// as evidence so directed predicates, parallel relations and citations survive.
+export function enrollNativeGraph(workspace, manifest, packDir, termEntries, termLocations) {
+  const records = path.join(workspace, 'records')
+  const name = nativeId => 'ontology/' + manifest.id + '/entities/' + nativeId.replace(':','/')
+  const entities = new Map(jsonLines(path.join(packDir,'nodes/entities.jsonl')).map(node =>
+    [node.id, {nativeId:node.id,title:node.label,description:node.desc,kind:node.kind,provenance:node.prov}]))
+  const edges = jsonLines(path.join(packDir,'edges/relationships.jsonl'))
+  const passageByLocus = new Map()
+  for (const corpus of manifest.corpora) {
+    const file = path.join(packDir,corpus.passages,'passages.jsonl')
+    for (const passage of jsonLines(file)) passageByLocus.set(passage.locus,passage)
+  }
+  for (const [key,term] of Object.entries(termEntries)) {
+    const entity = entities.get(termLocations[key]?.nodeId)
+    assert.ok(entity && !entity.readerTerm, 'Unresolved or duplicate reviewed term: ' + key)
+    entity.readerTerm = {id:key,...term}
+  }
+  const outgoing = new Map()
+  for (const edge of edges) {
+    for (const id of [edge.s,edge.t]) {
+      if (entities.has(id)) continue
+      const passage = passageByLocus.get(id)
+      assert.ok(passage,'Unknown native endpoint: '+id)
+      entities.set(id,{nativeId:id,title:'Passage '+id,description:passage.en,kind:'passage',location:passage.props})
+    }
+    const hash = createHash('sha256').update(JSON.stringify([edge.s,edge.p,edge.t])).digest('hex')
+    const claim = 'ontology/'+manifest.id+'/assertions/'+hash
+    const sources = [...new Set(edge.prov.map(p => {
+      assert.ok(manifest.sources.some(source=>source.id===p.src),'Unknown evidence source '+p.src)
+      assert.ok(passageByLocus.has(p.locus),'Unknown evidence locus '+p.locus)
+      return 'atlas:'+manifest.id+'/'+p.src.slice(4)
+    }))]
+    assert.ok(sources.length, 'Uncited assertion '+claim)
+    enroll(records,claim,'evidence',{
+      title:entities.get(edge.s).title+' · '+edge.p+' · '+entities.get(edge.t).title,
+      subject:edge.s,predicate:edge.p,object:edge.t,description:edge.why ?? '',
+      basis:edge.basis,status:edge.status,provenance:edge.prov
+    },{related:['atlas:'+name(edge.t)],depends_on:sources})
+    if (!outgoing.has(edge.s)) outgoing.set(edge.s,[])
+    outgoing.get(edge.s).push('atlas:'+claim)
+  }
+  for (const [id,entity] of entities) {
+    enroll(records,name(id),'artifact',entity,{
+      belongs_to:['atlas:packs/'+manifest.id],related:outgoing.get(id) ?? []
+    })
+  }
 }
 
 // Keep source IDs scoped to the pack. The same study-rendering ID is used by multiple packs.
@@ -104,12 +155,14 @@ export function compileWorkspace(workspace) {
   assert.deepEqual(graph.diagnostics, [], 'Atelier graph contains diagnostics')
   const sources = new Map()
   const packs = new Map()
+  const ontologyRecords = {}
   for (const node of graph.nodes) {
     assert.equal(node.audience, 'public')
     assert.equal(node.repoAccess.readBoundary, 'public')
     const data = read(path.join(workspace, 'records', node.path))
     assert.equal(node.title, data.title)
     if (node.type === 'manifest') packs.set(node.id, { ...data, sources: [] })
+    else if (node.type === 'artifact' || node.type === 'evidence') ontologyRecords[node.id] = data
     else {
       assert.equal(node.type, 'source')
       sources.set(node.id, data)
@@ -118,6 +171,7 @@ export function compileWorkspace(workspace) {
   const cited = new Set()
   for (const edge of graph.edges) {
     const pack = packs.get(edge.source)
+    if (ontologyRecords[edge.source]) continue
     const source = sources.get(edge.target)
     assert.ok(pack && source && edge.type === 'depends_on' && edge.declared, 'Unexpected graph relationship')
     assert.equal(edge.target, 'atlas:' + pack.id + '/' + source.id.slice(4), 'Source belongs to a different pack')
@@ -130,7 +184,7 @@ export function compileWorkspace(workspace) {
     schemaVersion: 1, compiler: { name: '@mnstry/atelier', version },
     revision: upstream.revision, repository: upstream.repository, packs: [...packs.values()]
   }
-  return { graph, catalog }
+  return { graph, catalog, ontologyRecords }
 }
 
 export function publishCatalog(dataDir, catalog) {
@@ -149,12 +203,24 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const manifests = readManifests(interviewPacks)
     const workspace = path.join(staging, 'sutra-atlas')
     prepareWorkspace(workspace, manifests)
-    const { graph, catalog } = compileWorkspace(workspace)
+    let nativeEdgeCount = 0
+    for (const manifest of manifests) {
+      const data = path.join(root,'web/public/data/interviews',manifest.id)
+      const packDir = path.join(interviewPacks,manifest.slug)
+      enrollNativeGraph(workspace,manifest,packDir,read(path.join(data,'reading-terms.json')),read(path.join(data,'term-ontology.json')))
+      nativeEdgeCount += jsonLines(path.join(packDir,'edges/relationships.jsonl')).length
+    }
+    const { graph, catalog, ontologyRecords } = compileWorkspace(workspace)
     assert.equal(catalog.packs.length, manifests.length)
-    assert.equal(graph.counts.edges, manifests.reduce((n, pack) => n + pack.sources.length, 0))
+    const assertions = Object.values(ontologyRecords).filter(row => row.predicate)
+    assert.equal(assertions.length,nativeEdgeCount)
+    const publicDir = path.join(root,'web/public/data/atelier')
+    publish(path.join(publicDir,'ontology.json'),{graph,records:ontologyRecords})
+    catalog.ontology = {url:'/data/atelier/ontology.json', assertions:assertions.length,
+      reviewedTerms:Object.values(ontologyRecords).filter(row=>row.readerTerm).length}
     publish(path.join(buildDir, 'knowledge.graph.json'), graph)
     publishCatalog(path.join(root, 'web/public/data'), catalog)
-    console.log('Atelier verified %d packs, %d source records and %d relationships.', catalog.packs.length, graph.counts.nodes - catalog.packs.length, graph.counts.edges)
+    console.log('Atelier verified %d packs, %d source records and %d relationships.', catalog.packs.length, catalog.packs.reduce((n,p)=>n+p.sources.length,0), graph.counts.edges)
   } finally {
     fs.rmSync(staging, { recursive: true, force: true })
   }

@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { compileWorkspace, prepareWorkspace, publishCatalog, readManifests } from './build.mjs'
+import { compileWorkspace, enrollNativeGraph, prepareWorkspace, publishCatalog, readManifests } from './build.mjs'
 
 function fixture(t) {
   const dir = fileURLToPath(new URL('../build/', import.meta.url))
@@ -88,4 +88,41 @@ test('a source reference to a different pack fails even when its node exists', t
   record.kg.relations.depends_on.push('atlas:yoga/yoga-sutras-text')
   fs.writeFileSync(file, JSON.stringify(record))
   assert.throws(() => compileWorkspace(workspace), /Source belongs to a different pack/)
+})
+
+test('Atelier traverses from reviewed Hall effect through its measurement assertion, source and target', t => {
+  const dir = fileURLToPath(new URL('../', import.meta.url))
+  const build = path.join(dir,'build')
+  fs.mkdirSync(build,{recursive:true})
+  const workspace = fs.mkdtempSync(path.join(build,'.atlas-terms-'))
+  t.after(()=>fs.rmSync(workspace,{recursive:true,force:true}))
+  const pack = path.join(workspace,'inputs/atlas')
+  const write = (file,body) => {
+    fs.mkdirSync(path.dirname(path.join(pack,file)),{recursive:true})
+    fs.writeFileSync(path.join(pack,file),body)
+  }
+  const src = 'src:reader-glossary', cite='https://www.nist.gov/', locus='gl:hall.1'
+  const hall='kruse:concept/hall-effect', meter='kruse:term/voltage'
+  const source = {id:src,title:'Glossary',role:'gloss',licence:'Editorial',redistribute:true}
+  const manifest={id:'kruse',slug:'atlas',manifestBlob:'fixture',title:{en:'Fixture'},corpora:[{sources:[src],passages:'corpus'}],sources:[source]}
+  const jsonl = items=>items.map(item=>JSON.stringify(item)).join('\n')
+  write('corpus/passages.jsonl',jsonl([{locus,en:'A voltmeter measures the Hall voltage.'},{locus:'yt:1.1',en:'The Hall effect'}]))
+  write('nodes/entities.jsonl',jsonl([{id:hall,kind:'concept',label:'Hall effect'},{id:meter,kind:'term',label:'Voltmeter'}]))
+  write('edges/relationships.jsonl',jsonl([{s:hall,p:'MEASURED_WITH',t:meter,prov:[{src,cite,locus}]},
+    {s:'yt:1.1',p:'MENTIONS_TERM',t:hall,prov:[{src,locus:'yt:1.1'}]}]))
+  const terms={hall:{title:'Hall effect'},voltage:{title:'Voltmeter'}}
+  prepareWorkspace(workspace,[manifest])
+  enrollNativeGraph(workspace,manifest,pack,terms,{hall:{nodeId:hall},voltage:{nodeId:meter}})
+  const {graph,ontologyRecords,catalog} = compileWorkspace(workspace)
+  const rows = Object.entries(ontologyRecords)
+  const node = id => rows.find(([,r])=>r.nativeId===id)?.[0]
+  assert.equal(rows.filter(([,r])=>r.readerTerm).length,Object.keys(terms).length)
+  assert.equal(catalog.packs[0].sources.length,manifest.sources.length)
+  const [claimId,claim] = rows.find(([,r])=>r.predicate==='MEASURED_WITH')
+  const linked = (source,type,target) => graph.edges.some(e=>e.source===source && e.type===type && e.target===target && e.declared)
+  assert.ok(linked(node('kruse:concept/hall-effect'),'related',claimId))
+  assert.ok(linked(claimId,'related',node('kruse:term/voltage')))
+  assert.ok(linked(claimId,'depends_on','atlas:kruse/reader-glossary'))
+  assert.match(claim.provenance[0].cite,/nist\.gov/)
+  assert.ok(rows.some(([,r])=>r.predicate==='MENTIONS_TERM' && r.provenance[0].locus.startsWith('yt:')))
 })
