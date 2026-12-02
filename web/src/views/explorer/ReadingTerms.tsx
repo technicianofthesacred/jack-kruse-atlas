@@ -1,0 +1,24 @@
+import {useEffect, useRef, useState} from "react";
+
+const nist="https://www.nist.gov/pml/nanoscale-device-characterization-division/popular-links/hall-effect/hall-effect";
+const essay="https://jackkruse.com/cold-thermogenesis-7/";
+const entries={
+  ct7:{title:"CT7 · Cold Thermogenesis 7", paragraphs:["CT7 is shorthand for the seventh essay in Jack Kruse’s Cold Thermogenesis series. Thermogenesis means producing heat. Shivering on a cold day is one familiar example: contracting muscles release heat.","Kruse gives the essay a broader question. Imagine two people eating breakfast at the same wall-clock time. One has just woken after a normal night, while the other has worked overnight. The hour matches, but the meal can land at different points in their internal day. That is the kind of timing difference he wants readers to notice.","The essay follows light, meals and temperature through a day. Kruse then proposes that winter cold can change which signals dominate the body’s timing. In his introductory recording, he assigns the cold-exposure protocol and this essay separately."],next:["clock","hall"],source:essay,label:"Kruse’s CT7 essay"},
+  hall:{title:"The Hall effect",paragraphs:["Picture a thin strip carrying electric current along its length. Put a magnet above it so the field passes through the strip. Moving electric charges feel a sideways force. A small imbalance develops between the two edges. A voltmeter connected across those edges can detect it.","Try a prediction: keep the current flowing the same way and flip the magnet. The sideways force reverses, so the voltage across the edges changes sign. That reversal is one way to recognize the effect in a measurement.","Kruse invokes this effect while discussing cold exposure. Cooling a body and detecting a Hall voltage are different observations. To connect them experimentally, you would need to identify the current and magnetic field in the proposed tissue, measure the sideways voltage, and show how changing it changes heat production. The cited interview passage supplies the proposed connection; those measurements remain open."],next:["voltage","ct7"],source:nist,label:"NIST’s illustrated Hall experiment"},
+  voltage:{title:"What does a voltmeter measure?",paragraphs:["Voltage is a difference in electrical potential: it tells you how much energy per unit charge is associated with moving between two points. A voltmeter uses two contacts because the difference depends on which points you compare.","In the Hall experiment, the current runs along the strip. Place the contacts on opposite side edges at the same distance along it. That sideways measurement is what lets you pick up the charge imbalance caused by the magnetic field."],next:["hall"],source:nist,label:"See the contact geometry at NIST"},
+  clock:{title:"What is an internal day?",paragraphs:["A circadian rhythm is a change that repeats roughly every 24 hours. Your internal day refers to the phase of that rhythm. Clock time on a wall cannot, by itself, tell you someone’s biological phase.","In a human experiment, researchers scheduled sleep and meals on repeating 28-hour days. The schedule moved out of step with participants’ internal rhythms. Hormone and glucose measurements then differed depending on how the schedule lined up. This gives the breakfast example a measurable meaning."],next:["ct7"],source:"https://pmc.ncbi.nlm.nih.gov/articles/PMC2657421/",label:"Read the human timing experiment"}
+} as const;
+type Key=keyof typeof entries;
+export function ReadingTerms({text,onTerm}:{text:string;onTerm:(id:Key)=>void}){
+  return <>{text.split(/(\bCT7\b|\bCold Thermogenesis 7\b|\bHall effect\b)/gi).map((word,i)=>/^(ct7|cold thermogenesis 7|hall effect)$/i.test(word)?<button className="reading-term" key={i} onClick={()=>onTerm(/^hall/i.test(word)?"hall":"ct7")}>{word}</button>:word)}</>;
+}
+export function useTermReader(){
+  const [trail,setTrail]=useState<Key[]>([]);
+  const ref=useRef<HTMLDialogElement>(null);
+  const key=trail.at(-1);
+  useEffect(()=>{if(key && !ref.current?.open)ref.current?.showModal();},[key]);
+  const entry=key && entries[key];
+  return {open:(k:Key)=>setTrail([k]),dialog:<dialog className="term-reader" ref={ref} aria-label="Concept explanation" onClose={()=>setTrail([])}>
+    {entry && <><nav><button className="btn" onClick={()=>ref.current?.close()}>Return to passage</button>{trail.length>1 && <button className="btn" onClick={()=>setTrail(trail.slice(0,-1))}>Previous concept</button>}</nav><h2>{entry.title}</h2>{entry.paragraphs.map(p=><p key={p}>{p}</p>)}<a href={entry.source} target="_blank" rel="noreferrer">{entry.label} ↗</a><h3>Follow the idea</h3>{entry.next.map(k=><button key={k} className="btn" onClick={()=>{setTrail([...trail,k]);ref.current?.scrollTo(0,0)}}>{entries[k].title} →</button>)}</>}
+  </dialog>};
+}

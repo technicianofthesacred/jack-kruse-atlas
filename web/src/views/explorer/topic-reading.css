@@ -9,3 +9,8 @@
 .topic-reading a{overflow-wrap:anywhere}
 .topic-related{margin-inline-start:.65rem}
 .topic-reading small{display:block}
+.reading-term{color:inherit;background:none;border:0;border-bottom:1px dotted currentColor;padding:0;font:inherit;cursor:pointer}
+.term-reader{box-sizing:border-box;width:min(40rem,94vw);max-height:85dvh;padding:clamp(1rem,4vw,2rem);background:var(--paper,#faf8f1);color:var(--ink);border:1px solid var(--line-2);line-height:1.6}
+.term-reader::backdrop{background:#10182099}
+.term-reader nav,.term-reader .btn{margin-right:.4rem}
+.term-reader h2{line-height:1.1}
