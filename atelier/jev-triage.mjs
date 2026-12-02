@@ -45,6 +45,7 @@ async function run(input,out){
   const lock=out+'.lock';
   const fd=openSync(lock,'wx');
   try{
+    writeFileSync(fd,JSON.stringify({pid:process.pid,startedAt:new Date().toISOString()}));
     const prior=existsSync(out)?read(out):{results:[],runs:[]};
     const keys=new Set(queue.map(x=>x.key));
     const cached=new Map(prior.results.filter(x=>keys.has(x.key)).map(x=>[x.key,x]));
@@ -70,7 +71,7 @@ async function run(input,out){
           const answer=await ask(payload),origin=c.mentions[0]??c.inExplanations?.[0];
           cached.set(key,{key,term:c.term,...answer,videoId:origin?.videoId,start:origin?.start,termId:origin?.termId,paragraph:origin?.paragraph,text:context[0]});
           completed++;inputTokens+=answer.inputTokens;outputTokens+=answer.outputTokens;
-          if(completed%10===0)save();
+          save();
         }catch(error){failure=error;}
       }
     }
