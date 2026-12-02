@@ -29,6 +29,7 @@ export default function Canon() {
             and ideas, and the links that tie it to the other texts. Every link names the verse it comes from.
           </p>
         </Reveal>
+        <a className="btn" href="/explore/jack-kruse">Interview collection · Dr. Jack Kruse →</a>
       </header>
       {idx.error ? <Failure what="the site index" error={idx.error} /> : null}
       {idx.loading ? (

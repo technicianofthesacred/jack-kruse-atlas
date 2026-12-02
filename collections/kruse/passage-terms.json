@@ -1,0 +1,294 @@
+{
+  "light-getting-started": [
+    {
+      "title": "Brain Gut 11",
+      "anchor": "brain got 11"
+    },
+    {
+      "title": "Artificial light",
+      "anchor": "artificial light"
+    },
+    {
+      "title": "Melatonin",
+      "anchor": "melatonin"
+    },
+    {
+      "title": "Cortisol",
+      "anchor": "cortisol"
+    }
+  ],
+  "light-welcome": [
+    {
+      "title": "Brain Gut 11",
+      "anchor": "brain got 11"
+    },
+    {
+      "title": "Artificial light",
+      "anchor": "artificial light"
+    },
+    {
+      "title": "Melatonin",
+      "anchor": "melatonin"
+    },
+    {
+      "title": "Cortisol",
+      "anchor": "cortisol"
+    }
+  ],
+  "leptin-getting-started": [
+    {
+      "title": "The Leptin Prescription",
+      "anchor": "the leptin prescription"
+    },
+    {
+      "title": "Circadian biology",
+      "anchor": "circadian biology"
+    }
+  ],
+  "leptin-welcome": [
+    {
+      "title": "The Leptin Prescription",
+      "anchor": "the leptin prescription"
+    },
+    {
+      "title": "Circadian biology",
+      "anchor": "circadian biology"
+    }
+  ],
+  "clock-getting-started": [
+    {
+      "title": "Cold Thermogenesis 7",
+      "anchor": "cold thermogenesis 7"
+    }
+  ],
+  "clock-welcome": [
+    {
+      "title": "Cold Thermogenesis 7",
+      "anchor": "cold thermogenesis 7"
+    }
+  ],
+  "rubin-ct7": [
+    {
+      "title": "Leptin–melanocortin pathway",
+      "anchor": "Leptin-Milano Court and Pathway"
+    },
+    {
+      "title": "Cold Thermogenesis 7",
+      "anchor": "Cold Thermogenesis 7"
+    }
+  ],
+  "cold-getting-started": [
+    {
+      "title": "Cold thermogenesis protocol",
+      "anchor": "cold thermogenesis protocol"
+    }
+  ],
+  "cold-welcome": [
+    {
+      "title": "Cold thermogenesis protocol",
+      "anchor": "cold thermogenesis protocol"
+    }
+  ],
+  "hall-getting-started": [
+    {
+      "title": "Cold thermogenesis protocol",
+      "anchor": "cold thermogenesis protocol"
+    },
+    {
+      "title": "Hall effect",
+      "anchor": "Hall effect"
+    }
+  ],
+  "hall-welcome": [
+    {
+      "title": "Cold thermogenesis protocol",
+      "anchor": "cold thermogenesis protocol"
+    },
+    {
+      "title": "Hall effect",
+      "anchor": "Hall effect"
+    }
+  ],
+  "physics-getting-started": [
+    {
+      "title": "Energy and Epigenetics 4",
+      "anchor": "energy and epigenetics for"
+    },
+    {
+      "title": "Magnetism",
+      "anchor": "magnetism"
+    },
+    {
+      "title": "Photoelectric effect",
+      "anchor": "photoelectric effect"
+    },
+    {
+      "title": "Water chemistry",
+      "anchor": "water chemistry"
+    }
+  ],
+  "physics-welcome": [
+    {
+      "title": "Energy and Epigenetics 4",
+      "anchor": "energy and epigenetics for"
+    },
+    {
+      "title": "Magnetism",
+      "anchor": "magnetism"
+    },
+    {
+      "title": "Photoelectric effect",
+      "anchor": "photoelectric effect"
+    },
+    {
+      "title": "Water chemistry",
+      "anchor": "water chemistry"
+    }
+  ],
+  "maher-shielding": [
+    {
+      "title": "Schumann resonance",
+      "anchor": "Schuman resonance"
+    },
+    {
+      "title": "Faraday cage",
+      "anchor": "Faraday cage"
+    }
+  ],
+  "align-shielding": [
+    {
+      "title": "Faraday cage",
+      "anchor": "Faraday cage"
+    },
+    {
+      "title": "Faraday clothing",
+      "anchor": "Faraday clothing"
+    }
+  ],
+  "guest-formats": [],
+  "guest-vermont": [
+    {
+      "title": "Vermont 2017 talk",
+      "anchor": "Vermont 2017 talk"
+    }
+  ],
+  "quilt-getting-started": [
+    {
+      "title": "The Quilt",
+      "anchor": "quilt document"
+    }
+  ],
+  "quilt-welcome": [
+    {
+      "title": "The Quilt",
+      "anchor": "quilt document"
+    }
+  ],
+  "maher-lamps": [
+    {
+      "title": "Incandescent lighting",
+      "anchor": "incandescent"
+    }
+  ],
+  "align-lamps": [
+    {
+      "title": "LED lighting",
+      "anchor": "LED lights"
+    },
+    {
+      "title": "Migraine",
+      "anchor": "migraines"
+    }
+  ],
+  "rubin-leptin": [
+    {
+      "title": "Amgen",
+      "anchor": "Amgen"
+    },
+    {
+      "title": "Leptin",
+      "anchor": "leptin"
+    }
+  ],
+  "return-leptin": [
+    {
+      "title": "Leptin",
+      "anchor": "leptin"
+    },
+    {
+      "title": "Rockefeller University",
+      "anchor": "Rockefeller University"
+    }
+  ],
+  "jones-leptin": [
+    {
+      "title": "Leptin",
+      "anchor": "leptin"
+    }
+  ],
+  "debate-lobbying": [
+    {
+      "title": "Mercury Public Affairs",
+      "anchor": "Mercury public affairs"
+    },
+    {
+      "title": "Edelman",
+      "anchor": "Edelman"
+    }
+  ],
+  "maher-evening": [
+    {
+      "title": "Melatonin",
+      "anchor": "melatonin"
+    },
+    {
+      "title": "Red light",
+      "anchor": "red light"
+    }
+  ],
+  "align-polarization": [
+    {
+      "title": "Polarization of light",
+      "anchor": "Sunlight is unpolarized"
+    },
+    {
+      "title": "Electric field",
+      "anchor": "electric"
+    },
+    {
+      "title": "Magnetic field",
+      "anchor": "magnetic field"
+    }
+  ],
+  "return-flexner": [
+    {
+      "title": "Flexner Report",
+      "anchor": "Abraham Flexner and the report"
+    }
+  ],
+  "rubin-sharma": [
+    {
+      "title": "The Monk Who Sold His Ferrari",
+      "anchor": "The Monk Who Sold His Ferrari"
+    }
+  ],
+  "jones-sharma": [
+    {
+      "title": "The Monk Who Sold His Ferrari",
+      "anchor": "the monk who sold his Ferrari"
+    }
+  ],
+  "debate-public-relations": [],
+  "align-patriot-act": [
+    {
+      "title": "USA PATRIOT Act",
+      "anchor": "Patriot Act"
+    }
+  ],
+  "jones-patriot-act": [
+    {
+      "title": "USA PATRIOT Act",
+      "anchor": "Patriot Act"
+    }
+  ]
+}

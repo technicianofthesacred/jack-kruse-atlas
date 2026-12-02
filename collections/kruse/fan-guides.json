@@ -1,0 +1,372 @@
+{
+  "entries": [
+    {
+      "conceptId": "brain-gut-11",
+      "videoId": "XAES7WtI-s0",
+      "start": 195.95,
+      "passageId": "light-welcome",
+      "model": "jev-1.14.0",
+      "adequacy": 0.65,
+      "note": "Hear Kruse name his third recommended essay and explain its focus on artificial light.",
+      "orderPicks": [
+        "light-getting-started",
+        "light-welcome"
+      ],
+      "seconds": 1.011,
+      "terraReview": {
+        "best": "light-welcome",
+        "reason": "Hear Kruse name his third recommended essay and explain its focus on artificial light.",
+        "adequate": true
+      },
+      "reviewAgreement": true
+    },
+    {
+      "conceptId": "circadian-rhythms",
+      "videoId": "XAES7WtI-s0",
+      "start": 139.85,
+      "passageId": "leptin-welcome",
+      "model": "jev-1.14.0",
+      "adequacy": 0.12,
+      "note": "Hear the topic in context. The concept entry supplies the explanation.",
+      "orderPicks": [
+        "clock-getting-started",
+        "leptin-welcome"
+      ],
+      "seconds": 1.007,
+      "terraReview": {
+        "best": "leptin-getting-started",
+        "reason": "Hear why Kruse connects meal timing with circadian biology.",
+        "adequate": true
+      },
+      "reviewAgreement": false
+    },
+    {
+      "conceptId": "thermogenesis",
+      "videoId": "oK9_j6fa2P4",
+      "start": 173.92,
+      "passageId": "rubin-ct7",
+      "model": "jev-1.14.0",
+      "adequacy": 0.03,
+      "note": "Hear the story behind his well-known Cold Thermogenesis 7 essay.",
+      "orderPicks": [
+        "clock-getting-started",
+        "hall-welcome"
+      ],
+      "seconds": 1.019,
+      "terraReview": {
+        "best": "rubin-ct7",
+        "reason": "Hear the story behind his well-known Cold Thermogenesis 7 essay.",
+        "adequate": true
+      },
+      "reviewAgreement": true
+    },
+    {
+      "conceptId": "energy-epigenetics",
+      "videoId": "ucebefPfnNw",
+      "start": 242.12,
+      "passageId": "physics-getting-started",
+      "model": "jev-1.14.0",
+      "adequacy": 0.16,
+      "note": "Hear Kruse introduce the essay and the three subjects he associates with it.",
+      "orderPicks": [
+        "physics-getting-started",
+        "physics-welcome"
+      ],
+      "seconds": 1.064,
+      "terraReview": {
+        "best": "physics-getting-started",
+        "reason": "Hear Kruse introduce the essay and the three subjects he associates with it.",
+        "adequate": true
+      },
+      "reviewAgreement": true
+    },
+    {
+      "conceptId": "rf-shielding",
+      "videoId": "qa3FaUXZFSc",
+      "start": 3514.64,
+      "passageId": "align-shielding",
+      "model": "jev-1.14.0",
+      "adequacy": 0.04,
+      "note": "Hear the topic in context. The concept entry supplies the explanation.",
+      "orderPicks": [
+        "align-shielding",
+        "align-shielding"
+      ],
+      "seconds": 0.962,
+      "terraReview": {
+        "best": "maher-shielding",
+        "reason": "Hear him discuss the perceived benefits and trade-offs of a Faraday cage.",
+        "adequate": true
+      },
+      "reviewAgreement": false
+    },
+    {
+      "conceptId": "learning-routes",
+      "videoId": "ucebefPfnNw",
+      "start": 104.38,
+      "passageId": "quilt-getting-started",
+      "model": "jev-1.14.0",
+      "adequacy": 0.52,
+      "note": "Hear Kruse describe his ordered index as a starting point for his work.",
+      "orderPicks": [
+        "quilt-getting-started",
+        "quilt-welcome"
+      ],
+      "seconds": 0.939,
+      "terraReview": {
+        "best": "quilt-getting-started",
+        "reason": "Hear Kruse describe his ordered index as a starting point for his work.",
+        "adequate": true
+      },
+      "reviewAgreement": true
+    },
+    {
+      "conceptId": "hall-effect",
+      "videoId": "XAES7WtI-s0",
+      "start": 172.04,
+      "passageId": "hall-welcome",
+      "model": "jev-1.14.0",
+      "adequacy": 0.02,
+      "note": "Hear the topic in context. The concept entry supplies the explanation.",
+      "orderPicks": [
+        "hall-getting-started",
+        "hall-welcome"
+      ],
+      "seconds": 0.956,
+      "terraReview": {
+        "best": "hall-getting-started",
+        "reason": "Hear how Kruse invokes the Hall effect in his cold protocol.",
+        "adequate": true
+      },
+      "reviewAgreement": false
+    },
+    {
+      "conceptId": "lamp-spectra",
+      "videoId": "luMHcGTAhA8",
+      "start": 566.44,
+      "passageId": "maher-lamps",
+      "model": "jev-1.14.0",
+      "adequacy": 0.1,
+      "note": "Hear his comparison of the colors in incandescent and newer lighting.",
+      "orderPicks": [
+        "maher-lamps",
+        "maher-lamps"
+      ],
+      "seconds": 0.98,
+      "terraReview": {
+        "best": "maher-lamps",
+        "reason": "Hear his comparison of the colors in incandescent and newer lighting.",
+        "adequate": true
+      },
+      "reviewAgreement": true
+    },
+    {
+      "conceptId": "leptin",
+      "videoId": "SiBFtwbyv44",
+      "start": 139.44,
+      "passageId": "jones-leptin",
+      "model": "jev-1.14.0",
+      "adequacy": 0.04,
+      "note": "Hear Kruse introduce leptin as a hormone he encountered after medical school.",
+      "orderPicks": [
+        "leptin-getting-started",
+        "leptin-welcome"
+      ],
+      "seconds": 0.965,
+      "terraReview": {
+        "best": "jones-leptin",
+        "reason": "Hear Kruse introduce leptin as a hormone he encountered after medical school.",
+        "adequate": true
+      },
+      "reviewAgreement": true
+    },
+    {
+      "conceptId": "lobbying",
+      "videoId": "gXjj2EoElFg",
+      "start": 2419.96,
+      "passageId": "debate-lobbying",
+      "model": "jev-1.14.0",
+      "adequacy": 0.13,
+      "note": "Hear Means describe his own entry into public affairs and lobbying.",
+      "orderPicks": [],
+      "seconds": 0.313,
+      "terraReview": {
+        "best": "debate-lobbying",
+        "reason": "Hear Means describe his own entry into public affairs and lobbying.",
+        "adequate": true
+      },
+      "reviewAgreement": true
+    },
+    {
+      "conceptId": "melatonin",
+      "videoId": "luMHcGTAhA8",
+      "start": 829.24,
+      "passageId": "maher-evening",
+      "model": "jev-1.14.0",
+      "adequacy": 0.12,
+      "note": "Hear the topic in context. The concept entry supplies the explanation.",
+      "orderPicks": [
+        "light-getting-started",
+        "maher-evening"
+      ],
+      "seconds": 0.979,
+      "terraReview": {
+        "best": "light-welcome",
+        "reason": "Hear Kruse connect artificial light, melatonin and sleep while naming his essay.",
+        "adequate": true
+      },
+      "reviewAgreement": false
+    },
+    {
+      "conceptId": "vermont-2017",
+      "videoId": "q7GCQuufzxg",
+      "start": 37.739,
+      "passageId": "guest-vermont",
+      "model": "jev-1.14.0",
+      "adequacy": 0.02,
+      "note": "Hear the guest recommend the Vermont 2017 talk directly.",
+      "orderPicks": [],
+      "seconds": 0.324,
+      "terraReview": {
+        "best": "guest-vermont",
+        "reason": "Hear the guest recommend the Vermont 2017 talk directly.",
+        "adequate": true
+      },
+      "reviewAgreement": true
+    },
+    {
+      "conceptId": "photoelectric-effect",
+      "videoId": "ucebefPfnNw",
+      "start": 242.12,
+      "passageId": "physics-getting-started",
+      "model": "jev-1.14.0",
+      "adequacy": 0.03,
+      "note": "Hear where Kruse places the photoelectric effect in his recommended reading.",
+      "orderPicks": [
+        "physics-getting-started",
+        "physics-welcome"
+      ],
+      "seconds": 0.947,
+      "terraReview": {
+        "best": "physics-getting-started",
+        "reason": "Hear where Kruse places the photoelectric effect in his recommended reading.",
+        "adequate": true
+      },
+      "reviewAgreement": true
+    },
+    {
+      "conceptId": "polarization",
+      "videoId": "qa3FaUXZFSc",
+      "start": 166.56,
+      "passageId": "align-polarization",
+      "model": "jev-1.14.0",
+      "adequacy": 0.16,
+      "note": "Hear his distinction between sunlight and artificial light in his own words.",
+      "orderPicks": [],
+      "seconds": 0.314,
+      "terraReview": {
+        "best": "align-polarization",
+        "reason": "Hear his distinction between sunlight and artificial light in his own words.",
+        "adequate": true
+      },
+      "reviewAgreement": true
+    },
+    {
+      "conceptId": "flexner-report",
+      "videoId": "rcX4zLNY2J4",
+      "start": 2428.079,
+      "passageId": "return-flexner",
+      "model": "jev-1.14.0",
+      "adequacy": 0.05,
+      "note": "Hear the interview introduce the Flexner Report and its funding.",
+      "orderPicks": [],
+      "seconds": 0.296,
+      "terraReview": {
+        "best": "return-flexner",
+        "reason": "Hear the interview introduce the Flexner Report and its funding.",
+        "adequate": true
+      },
+      "reviewAgreement": true
+    },
+    {
+      "conceptId": "sharma-fable",
+      "videoId": "oK9_j6fa2P4",
+      "start": 546.68,
+      "passageId": "rubin-sharma",
+      "model": "jev-1.14.0",
+      "adequacy": 0.5,
+      "note": "Hear Kruse name the book and explain why it preceded the papers he received.",
+      "orderPicks": [
+        "rubin-sharma",
+        "rubin-sharma"
+      ],
+      "seconds": 0.939,
+      "terraReview": {
+        "best": "rubin-sharma",
+        "reason": "Hear Kruse name the book and explain why it preceded the papers he received.",
+        "adequate": true
+      },
+      "reviewAgreement": true
+    },
+    {
+      "conceptId": "quilt",
+      "videoId": "XAES7WtI-s0",
+      "start": 99.29,
+      "passageId": "quilt-welcome",
+      "model": "jev-1.14.0",
+      "adequacy": 0.39,
+      "note": "Hear the topic in context. The concept entry supplies the explanation.",
+      "orderPicks": [
+        "quilt-getting-started",
+        "quilt-welcome"
+      ],
+      "seconds": 1.007,
+      "terraReview": {
+        "best": "quilt-getting-started",
+        "reason": "Hear Kruse explain how the Quilt orders his key topics.",
+        "adequate": true
+      },
+      "reviewAgreement": false
+    },
+    {
+      "conceptId": "industry-documents",
+      "videoId": "gXjj2EoElFg",
+      "start": 2109.04,
+      "passageId": "debate-public-relations",
+      "model": "jev-1.14.0",
+      "adequacy": 0.41,
+      "note": "Hear Means describe his claim about public-relations strategies moving between industries.",
+      "orderPicks": [],
+      "seconds": 0.361,
+      "terraReview": {
+        "best": "debate-public-relations",
+        "reason": "Hear Means describe his claim about public-relations strategies moving between industries.",
+        "adequate": true
+      },
+      "reviewAgreement": true
+    },
+    {
+      "conceptId": "patriot-act",
+      "videoId": "qa3FaUXZFSc",
+      "start": 523.599,
+      "passageId": "align-patriot-act",
+      "model": "jev-1.14.0",
+      "adequacy": 0.05,
+      "note": "Hear the topic in context. The concept entry supplies the explanation.",
+      "orderPicks": [
+        "align-patriot-act",
+        "align-patriot-act"
+      ],
+      "seconds": 0.958,
+      "terraReview": {
+        "best": "jones-patriot-act",
+        "reason": "Hear the specific historical claim that invites comparison with the official record.",
+        "adequate": true
+      },
+      "reviewAgreement": false
+    }
+  ],
+  "seconds": 5.503,
+  "reviewModel": "gpt-6.1-terra (low)",
+  "method": "Jev compared candidate passages in forward and reverse order and combined choice probabilities. A separate request evaluated whether the selected source excerpt offers a standalone explanation. Terra reviewed the existing excerpts independently; its note is used only where its passage selection agrees."
+}
