@@ -126,5 +126,54 @@
     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2657421/",
     "label": "Read the original study",
     "graphConceptId": "leptin"
+  },
+  "cochlea": {
+    "title": "Cochlea",
+    "aliases": [
+      "cochlea",
+      "cochlear"
+    ],
+    "paragraphs": [
+      "The cochlea is the coiled, fluid-filled part of the inner ear used for hearing. Picture a tiny snail shell. Vibration from the middle ear sets fluid inside the coil in motion. To follow what happens next, look inside one turn of the coil."
+    ],
+    "next": [
+      "basilar-membrane"
+    ],
+    "source": "https://www.nidcd.nih.gov/health/how-do-we-hear",
+    "label": "NIH guide to hearing"
+  },
+  "basilar-membrane": {
+    "title": "Basilar membrane",
+    "aliases": [
+      "basilar membrane"
+    ],
+    "paragraphs": [
+      "Inside the coil runs a flexible strip called the basilar membrane. It supports the structure that houses the sensory hair cells. A sound sets up a traveling wave along this strip.",
+      "Where the wave reaches its largest motion depends on pitch. High notes peak near the entrance to the cochlea. Low notes peak farther along the coil. That position helps encode which pitch you hear."
+    ],
+    "next": [
+      "cochlea",
+      "hair-cell"
+    ],
+    "source": "https://www.nidcd.nih.gov/health/how-do-we-hear",
+    "label": "NIH guide to hearing"
+  },
+  "hair-cell": {
+    "title": "Hair cell",
+    "aliases": [
+      "hair cell",
+      "hair cells",
+      "hair bundle",
+      "hair bundles"
+    ],
+    "paragraphs": [
+      "A hair cell senses motion. Its “hair bundle” is a set of tiny projections on top of the cell. Bending the bundle changes which ion channels are open. This changes the electrical signal in the cell.",
+      "In the mouse micrographs, IHC marks an inner hair cell and OHC marks an outer hair cell. The label bm marks the basilar membrane beneath the sensory structure."
+    ],
+    "next": [
+      "basilar-membrane"
+    ],
+    "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0030577",
+    "label": "See the original microscopy study"
   }
 }

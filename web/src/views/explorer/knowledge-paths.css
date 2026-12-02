@@ -13,3 +13,6 @@
 .knowledge-paths article section p{white-space:pre-line}
 .knowledge-paths article nav{display:flex;flex-wrap:wrap;gap:.25rem 1rem;font-size:.9rem}
 @media(max-width:720px){.knowledge-paths{grid-template-columns:1fr;gap:1.25rem}.knowledge-paths aside{padding:0;border:0}.knowledge-paths aside nav a{padding:.3rem 0}.knowledge-paths aside .kp-experiment{margin-top:.4rem}}
+.kp-figure{margin:1rem 0;max-width:42rem}
+.kp-figure img{width:auto;max-width:100%;max-height:22rem;display:block}
+.kp-figure figcaption{font-size:.93rem;line-height:1.5;margin-top:.5rem}

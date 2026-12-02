@@ -64,7 +64,7 @@
   {
     "id": "sound-to-signal",
     "title": "How does a vibration become an electrical signal?",
-    "intro": "A name in a conversation about hearing can stand for several discoveries made decades apart. Trace the signal through two physical scales: motion inside the cochlea, then the response of an individual sensory cell.",
+    "intro": "Sound reaches the cochlea, the small spiral in your inner ear. Inside it, a flexible strip called the basilar membrane moves. Follow that motion from the whole ear down to one hair cell.",
     "steps": [
       {
         "title": "Recover the researcher behind the caption",
@@ -72,13 +72,28 @@
         "nodeId": "kruse:recording/6",
         "videoId": "oK9_j6fa2P4",
         "start": 4124,
-        "source": "https://www.nobelprize.org/uploads/2018/06/bekesy-lecture.pdf"
+        "source": "https://www.nobelprize.org/uploads/2018/06/bekesy-lecture.pdf",
+        "figure": {
+          "src": "/assets/hearing-ear-nidcd.jpg",
+          "alt": "Labeled anatomy of the outer, middle and inner ear, showing the coiled cochlea.",
+          "caption": "Find the snail-shaped cochlea in the inner ear. The next image takes you inside it.",
+          "credit": "NIH/NIDCD",
+          "url": "https://www.nidcd.nih.gov/health/how-do-we-hear"
+        }
       },
       {
         "title": "Follow the wave along the cochlea",
         "text": "Békésy investigated how vibration travels along the basilar membrane inside the cochlea. Different sound frequencies produced different patterns of vibration along it. Imagine being able to watch where the membrane moves most as the pitch changes. That observation helps explain how the ear sorts frequencies. The next question is how motion at one location becomes a signal a cell can transmit.",
         "nodeId": "kruse:work/8886ce315269ce61586fc94b",
-        "source": "https://www.nobelprize.org/uploads/2018/06/bekesy-lecture.pdf"
+        "source": "https://www.nobelprize.org/uploads/2018/06/bekesy-lecture.pdf",
+        "figure": {
+          "src": "/assets/cochlea-mouse-taylor.png",
+          "alt": "Electron microscope views of a mouse cochlea with bm marking the basilar membrane and IHC and OHC marking inner and outer hair cells.",
+          "caption": "Inside a mouse cochlea, look for bm along the bottom of the cross-section. That is the basilar membrane. Above it, IHC and OHC label two kinds of hair cell.",
+          "credit": "Taylor, Jagger & Forge (2012), Fig. 1",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0030577",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        }
       },
       {
         "title": "Change the direction of motion and read the cell",
