@@ -1,0 +1,69 @@
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import test from 'node:test';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const base = join(root, 'web/public/data');
+const read = path => JSON.parse(readFileSync(join(base,path), 'utf8'));
+const slug = 'jack-kruse';
+const source = read('interviews/kruse/index.json');
+const hash = read(slug + '/latest.json').hash;
+const packFile = name => read(slug + '/' + hash + '/' + name);
+
+test('the index, search API, layout, and universe share the compiled interview entities', () => {
+  const matches = read('index.json').packs.filter(p => p.slug === slug);
+  assert.equal(matches.length, 1);
+  assert.equal(matches[0].hash, hash);
+  const graph = packFile('fullgraph.json'), entities = packFile('entities.json').rows;
+  assert.equal(graph.nodes.length, source.videos.length + source.concepts.length);
+  assert.deepEqual(graph.labels, entities.map(r => r[1]));
+  const universe = read('universe-3d.json');
+  const constellation = universe.packs.find(p => p.slug === slug);
+  assert.equal(constellation.count, entities.length);
+  assert.deepEqual(universe.labels.slice(constellation.offset,constellation.offset+constellation.count), graph.labels);
+  const api = read('api-index.json');
+  const apiPack = api.packs.find(p => p.slug === slug);
+  assert.deepEqual(api.ents.slice(apiPack.offset,apiPack.offset+apiPack.n).map(r=>r[0]), entities.map(r=>r[0]));
+  const register = read('atelier.json').packs.find(p => p.slug === slug);
+  assert.equal(register.sources.length, source.videos.length);
+});
+
+test('graph evidence and source moments resolve to the original recording cues', () => {
+  const loci = read(slug + '/interview-loci.json');
+  const tracks = new Map(source.videos.map(v => [String(v.order),read('interviews/kruse/' + v.transcript)]));
+  const orders = new Map(source.videos.map(v=>[v.id,String(v.order)]));
+  for (const concept of source.concepts) for (const moment of concept.moments) {
+    const [unit, index] = loci[moment.videoId][moment.start].slice(3).split('.');
+    assert.equal(unit, orders.get(moment.videoId));
+    assert.equal(tracks.get(unit)[Number(index)-1].start, moment.start);
+  }
+  const manifest = packFile('manifest.json');
+  let count = 0;
+  for(let i=0;i<manifest.prov_buckets;i++) for (const edge of Object.values(packFile('prov/' + i + '.json'))) {
+    assert.ok(edge.prov.length);
+    for(const p of edge.prov) {
+      const [unit,n] = p.locus.slice(3).split('.');
+      assert.ok(tracks.get(unit)[Number(n)-1].text);
+    }
+    count++;
+  }
+  assert.equal(count, manifest.counts.edges);
+});
+
+test('regenerating the native pack from the same records is deterministic', () => {
+  const dir=join(root,'build/interview-packs',slug);
+  function digest() {
+    const hash=createHash('sha256');
+    for(const name of readdirSync(dir,{recursive:true}).sort()) {
+      if(name.endsWith('.json') || name.endsWith('.jsonl')) hash.update(name).update(readFileSync(join(dir,name)));
+    }
+    return hash.digest('hex');
+  }
+  const before=digest();
+  execFileSync(process.execPath,['atelier/interview-pack.mjs'],{cwd:root});
+  assert.equal(digest(),before);
+});

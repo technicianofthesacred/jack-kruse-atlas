@@ -33,6 +33,7 @@ const hasChains = (p?: PackIndexEntry) => !!p && p.counts.karma_chains > 0;
 
 export default function PackView({ route }: { route: ExploreRoute }) {
   const slug = route.slug!;
+  const interviews = slug === "jack-kruse";
   const head = useLoad(`pack-head|${slug}`, () => Promise.all([packBySlug(slug), loadMetrics(slug).catch(() => undefined)]));
   const nTexts = useLoad("index", loadIndex).data?.packs.length ?? 0;
   const pack0 = head.data?.[0];
@@ -67,12 +68,12 @@ export default function PackView({ route }: { route: ExploreRoute }) {
       <section className="ex-workspace" ref={ws} aria-label="Interactive study workspace">
         <div className="ex-tabs">
           <div className="ex-tabs-inner">
-            <span className="eyebrow ex-tabs-eyebrow">Explore this text</span>
+            <span className="eyebrow ex-tabs-eyebrow">{interviews ? "Explore the interviews" : "Explore this text"}</span>
             <div className="ex-tablist" role="tablist" aria-label="Workspace views">
               {tabs.map((t) => (
                 <button key={t.key} role="tab" id={`ex-tab-${t.key}`} aria-selected={tab === t.key} aria-controls="ex-tabpanel"
                   className={`ex-tab${tab === t.key ? " on" : ""}`} onClick={() => setTab(t.key)}>
-                  {t.icon}<span className="long">{t.long}</span><span className="short">{t.short}</span>
+                  {t.icon}<span className="long">{interviews && t.key === "shelf" ? "Recordings & transcripts" : t.long}</span><span className="short">{interviews && t.key === "shelf" ? "Recordings" : t.short}</span>
                 </button>
               ))}
             </div>
@@ -104,6 +105,7 @@ export default function PackView({ route }: { route: ExploreRoute }) {
 
 function tabNote(tab: PackTab, pack: PackIndexEntry, nTexts: number): string {
   if (tab === "sources") return "";
+  if (pack.slug === "jack-kruse") return tab === "graph" ? "Select a concept or recording to see its sources" : tab === "shelf" ? "Open a recording to read its transcript" : "Concepts and recordings in 3D";
   if (tab === "graph") return "Every person, place and idea in this text · click a dot to see its verses";
   if (tab === "3d") return `${pack.title.en ?? pack.slug} among ${nTexts ? `the ${spell(nTexts)}` : "all the"} Sacred Texts`;
   if (tab === "chains") return `${fmt(pack.counts.karma_chains)} chains of curses, boons, vows and conflicts · every link cites a verse`;
@@ -148,6 +150,7 @@ function TabGlyph({ d, dots }: { d: string; dots?: [number, number][] }) {
 
 // ---------------------------------------------------------------- header
 function PackHeader({ pack, metrics, onTab }: { pack: PackIndexEntry; metrics?: Metrics; onTab: (t: PackTab) => void }) {
+  const interviews = pack.slug === "jack-kruse";
   const layers = metrics ? Object.entries(metrics.by_layer).sort((a, b) => b[1] - a[1]) : [];
   const spine = pack.counts.spine_verses ?? metrics?.spine_verses;
   const cited = pack.counts.cited_verses ?? metrics?.cited_verses;
@@ -170,7 +173,7 @@ function PackHeader({ pack, metrics, onTab }: { pack: PackIndexEntry; metrics?: 
         <Reveal delay={3}><p className="lede ex-packhead-thesis">{pack.thesis}</p></Reveal>
         <Reveal delay={4} className="ex-packhead-cta">
           {start ? <a className="btn solid" href={href(start)}>Start reading <span aria-hidden>→</span></a> : null}
-          <button type="button" className="btn gilt" onClick={() => onTab("shelf")}>Browse the chapters</button>
+          <button type="button" className="btn gilt" onClick={() => onTab("shelf")}>{interviews ? "Browse the recordings" : "Browse the chapters"}</button>
           <button type="button" className="btn" onClick={() => onTab("graph")}>See the map</button>
         </Reveal>
         <Reveal delay={5} className="ex-packhead-corpora">
@@ -180,15 +183,15 @@ function PackHeader({ pack, metrics, onTab }: { pack: PackIndexEntry; metrics?: 
 
       <dl className="ex-ledger ex-packledger">
         <div><dt title="People, places, ideas and more, named in this text">People &amp; ideas</dt><dd className="num"><CountUp n={pack.counts.entities} /></dd></div>
-        <div><dt title="Every link in this text names the verse it comes from">Verse-cited links</dt><dd className="num"><CountUp n={pack.counts.edges} /></dd></div>
+        <div><dt title={interviews ? "Links supported by timed passages" : "Every link in this text names the verse it comes from"}>{interviews ? "Passage-cited links" : "Verse-cited links"}</dt><dd className="num"><CountUp n={pack.counts.edges} /></dd></div>
         {layers.map(([l, n]) => (
           <div key={l} className="ex-ledger-layer">
             <dt><span className="ex-ledger-sw" style={{ borderTopColor: layerVar(l) }} aria-hidden />{plainLayer(l, pack.layers)}</dt>
             <dd className="num"><CountUp n={n} /></dd>
           </div>
         ))}
-        {spine ? <div><dt title="Every verse in this text">Verses</dt><dd className="num"><CountUp n={spine} /></dd></div> : null}
-        {cited ? <div><dt title="Verses that at least one link points to">Verses cited</dt><dd className="num"><CountUp n={cited} /></dd></div> : null}
+        {spine ? <div><dt title={interviews ? "All timed transcript cues" : "Every verse in this text"}>{interviews ? "Transcript cues" : "Verses"}</dt><dd className="num"><CountUp n={spine} /></dd></div> : null}
+        {cited ? <div><dt title={interviews ? "Cues cited by the graph" : "Verses that at least one link points to"}>{interviews ? "Cues cited" : "Verses cited"}</dt><dd className="num"><CountUp n={cited} /></dd></div> : null}
         {pack.counts.karma_chains ? (
           <div><dt title="Curses, boons and vows traced from cause to consequence">Karma chains</dt><dd className="num">
             <a href={href({ view: "explore", slug: pack.slug, tab: "chains" })} className="gilt"

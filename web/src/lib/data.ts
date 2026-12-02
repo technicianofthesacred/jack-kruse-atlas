@@ -16,7 +16,7 @@ const IMMUTABLE = /^[^/]+\/[0-9a-f]{8,}\//;
 /** The response was not the JSON shard (404, or the static host's index.html fallback): the hash is stale. */
 class StaleShard extends Error {}
 
-function getJSON<T>(path: string, mode?: RequestCache): Promise<T> {
+export function getJSON<T>(path: string, mode?: RequestCache): Promise<T> {
   let p = cache.get(path) as Promise<T> | undefined;
   if (!p) {
     p = fetch(BASE + path, { cache: mode ?? (IMMUTABLE.test(path) ? "force-cache" : "no-cache") }).then((r) => {

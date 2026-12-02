@@ -144,7 +144,9 @@ function StudioBody({ pack, route, fg, table }: { pack: PackIndexEntry; route: E
       const bottom = Math.min(r.bottom, innerHeight * 0.42);
       if (bottom - top >= 60) y = (top + bottom) / 2 - (r.top + r.height / 2);
     }
-    ref.current?.focus(i, zoom, { y });
+    // Sparse collections need less magnification to keep the selected node’s neighbors in view.
+    const focusZoom = fg.nodes.length <= 40 ? Math.min(zoom, 1.35) : zoom;
+    ref.current?.focus(i, focusZoom, { y });
   };
   const select = (i: number | null, fly = false) => {
     if (i === null) {
@@ -307,7 +309,7 @@ function StudioBody({ pack, route, fg, table }: { pack: PackIndexEntry; route: E
         <div className="hud ex-hud-search">
           <label className="ex-search">
             <span className="ex-search-ico" aria-hidden>⌕</span>
-            <input type="search" value={query} placeholder={`Search ${fmt(fg.nodes.length)} people, places & ideas`} aria-label="Search this text"
+            <input type="search" value={query} placeholder={`Search ${fmt(fg.nodes.length)} ${slug === "jack-kruse" ? "concepts & recordings" : "people, places & ideas"}`} aria-label={slug === "jack-kruse" ? "Search concepts and recordings" : "Search this text"}
               onFocus={() => { if (!search) loadSearch(slug).then(setSearch).catch(() => {}); }}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => {
@@ -413,7 +415,7 @@ function StudioBody({ pack, route, fg, table }: { pack: PackIndexEntry; route: E
 
         <div className="ex-hud-count">
           <span aria-live="polite"><b className="num">{fmt(visN)}</b> people, places &amp; ideas · <b className="num">{fmt(vis.e)}</b> lines
-            {vis.cited ? <span className="ex-hud-cited"> · resting on <b className="num">{fmt(vis.cited)}</b> verse-cited links</span> : null}</span>
+            {vis.cited ? <span className="ex-hud-cited"> · resting on <b className="num">{fmt(vis.cited)}</b> {slug === "jack-kruse" ? "passage-cited" : "verse-cited"} links</span> : null}</span>
           {hover !== null ? (
             <span className="ex-hud-hover"><span className="dot" style={{ background: kindVar(fg.kinds[fg.nodes[hover][3]]) }} />
               {fg.labels[hover]} <i>{fg.kinds[fg.nodes[hover][3]]}</i></span>
@@ -443,7 +445,7 @@ function StudioBody({ pack, route, fg, table }: { pack: PackIndexEntry; route: E
             onPick={(i) => { setMode("graph"); select(i, true); }} />
         ) : null}
 
-        <div className="seg ex-viewseg" role="group" aria-label="Show the Sacred Text as">
+        <div className="seg ex-viewseg" role="group" aria-label="Map or list view">
           <button className={mode === "graph" ? "on" : ""} aria-pressed={mode === "graph"} onClick={() => setMode("graph")}>Graph</button>
           <button className={mode === "list" ? "on" : ""} aria-pressed={mode === "list"} onClick={() => { setMode("list"); setFiltersOpen(false); }}>List</button>
         </div>
@@ -473,11 +475,11 @@ function StudioLegend({ pack, fg, stats, kindCounts, layerCounts, reviewCount, c
   return (
     <div className="ex-legend">
       <div className="stack" style={{ gap: 8 }}>
-        <div className="eyebrow">The whole Sacred Text, at once</div>
+        <div className="eyebrow">{pack.slug === "jack-kruse" ? "The interview collection" : "The whole Sacred Text, at once"}</div>
         <p className="ex-legend-lede">
-          Every dot is one of the {fmt(fg.nodes.length)} people, places and ideas in {/^the /i.test(pack.title.en ?? "") ? pack.title.en!.replace(/^The /, "the ") : `the ${pack.title.en}`}.
+          {pack.slug === "jack-kruse" ? "Each dot is a concept or recording. Select one to see its connections and open the source at the cited time." : <>Every dot is one of the {fmt(fg.nodes.length)} people, places and ideas in {/^the /i.test(pack.title.en ?? "") ? pack.title.en!.replace(/^The /, "the ") : `the ${pack.title.en}`}.
           Lines join those that verses link together; stronger links are drawn darker. Click any dot to see what it is and read its
-          verses here.
+          verses here.</>}
         </p>
       </div>
 
@@ -536,11 +538,11 @@ function StudioLegend({ pack, fg, stats, kindCounts, layerCounts, reviewCount, c
       <section>
         <div className="eyebrow ex-legend-hd">How to use the map</div>
         <ul className="ex-legend-how">
-          <li><b>Click</b> a dot to see what it is and read its verses; <span className="kbd">Esc</span> clears it.</li>
+          <li><b>Click</b> a dot to see what it is and read its {pack.slug === "jack-kruse" ? "evidence" : "verses"}; <span className="kbd">Esc</span> clears it.</li>
           <li><b>Drag</b> to move, <b>scroll</b> or <span className="kbd">+</span> <span className="kbd">−</span> to zoom, <span className="kbd">0</span> to see everything.</li>
           <li><b>Search</b> rings every match in gold; <span className="kbd">↵</span> flies to the first.</li>
           <li><b>Kinds</b> (people, ideas …) hide or show with a click; shift-click shows just that kind.</li>
-          <li>A <b>line</b> joins two dots that verses link. One line can rest on several verses, which is why the counts in the
+          <li>A <b>line</b> joins two dots through their source passages. One line can represent several passages, which is why the counts in the
             header are larger than the number of lines.</li>
         </ul>
       </section>
@@ -701,9 +703,9 @@ function ConnectionsNote({ pack, fg, stats }: { pack: PackIndexEntry; fg: FullGr
   return (
     <p className="ex-legend-note">
       <b className="num">{fmt(drawn)}</b> lines drawn{pairs > drawn ? <> (the strongest of <b className="num">{fmt(pairs)}</b>)</> : null}
-      {represented ? <>, resting on <b className="num">{fmt(represented)}</b> verse-cited links between two dots</> : null}
+      {represented ? <>, resting on <b className="num">{fmt(represented)}</b> {pack.slug === "jack-kruse" ? "passage-cited" : "verse-cited"} links between two dots</> : null}
       {stats.mention_edges ? <>{represented ? "; " : ". "}<b className="num">{fmt(stats.mention_edges)}</b> more links tie a verse to
-        just one person or idea</> : null}. In all, this text has <span className="num">{fmt(pack.counts.edges)}</span> verse-cited links.
+        just one person or idea</> : null}. In all, this text has <span className="num">{fmt(pack.counts.edges)}</span> {pack.slug === "jack-kruse" ? "passage-cited" : "verse-cited"} links.
     </p>
   );
 }

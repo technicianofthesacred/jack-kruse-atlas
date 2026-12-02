@@ -1,7 +1,7 @@
 // node --test "api/_tests/*.test.js"  (after `uv run visvarupa compile`; reads web/public/data, no network)
 // Drives the real /api/mcp handler with Web Requests: protocol, all six tools, diacritic-free queries, error handling.
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { before, describe, test } from "node:test";
 
@@ -275,7 +275,7 @@ describe("/api/mcp", { skip: !HAVE_DATA && "run `uv run visvarupa compile` first
     assert.equal(d.endpoint, `${SITE}/api/mcp`);
     assert.equal(d.server.websiteUrl, SITE);
     assert.equal(d.tools.length, 6);
-    assert.equal(d.canon.texts, 9);
+    assert.equal(d.canon.texts, JSON.parse(readFileSync(DATA + "/index.json", "utf8")).packs.length);
     const sse = await handleMcp(new Request("http://localhost/api/mcp", { headers: { accept: "text/event-stream" } }), getCanon);
     assert.equal(sse.status, 405);
     const o = await handleMcp(new Request("http://localhost/api/mcp", { method: "OPTIONS" }), getCanon);

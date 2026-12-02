@@ -14,6 +14,7 @@ import { readRoute } from "../lib/data";
 import { useUI, type DrawerState } from "../lib/store";
 import type { FrameRow, GlossSection, Hub, PackIndexEntry, Passage, ProvRecord } from "../lib/types";
 import { EntityChip, LocusBadge, Pill } from "./Bits";
+import InterviewEvidence from "../views/explorer/InterviewEvidence";
 import { CrossText } from "./CrossText";
 
 export const drawerTitle = (d: DrawerState) =>
@@ -140,8 +141,8 @@ function NodePanel({ d, bare = false }: { d: Extract<DrawerState, { type: "node"
       <div className="row"><span style={{ color: kindVar(kind), fontSize: 18 }}>{kindGlyph(kind)}</span>
         <span className="eyebrow">{capFirst(kindNoun(kind, cls))}</span></div>
       <h3 className="display-2">{label}</h3>
-      <CrossText entity={d.id} />
-      <dl className="kv"><dt>Verse-cited links</dt><dd>{fmt(degree)}</dd>
+      {d.slug === "jack-kruse" ? <InterviewEvidence id={d.id}/> : <CrossText entity={d.id} />}
+      <dl className="kv"><dt>{d.slug === "jack-kruse" ? "Passage-cited links" : "Verse-cited links"}</dt><dd>{fmt(degree)}</dd>
         {first ? <><dt>First named at</dt><dd><LocusBadge locus={first} /></dd></> : null}
         <dt>Reference id</dt><dd className="mono">{d.id}</dd></dl>
       {hubs.length ? (

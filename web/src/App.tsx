@@ -59,8 +59,7 @@ const NAV: { view: Route["view"]; label: string; pre?: string; route: Route; als
   { view: "about", label: "About", route: { view: "about" }, hint: "Who made this, and the sources it rests on" },
 ];
 
-function Shell() {
-  const { route, pending } = useRouter();
+function Shell({route, pending}: ReturnType<typeof useRouter>) {
   const { setPaletteOpen, scholarOpen, setScholarOpen, mcpOpen, setMcpOpen, theme, toggleTheme } = useUI();
   const fullBleed = route.view === "observatory";
   const [menuOpen, setMenuOpen] = useState(false);
@@ -152,9 +151,11 @@ function Shell() {
 }
 
 export default function App() {
+  const navigation = useRouter();
+  const study = navigation.route.view === "explore" && !!navigation.route.slug;
   return (
-    <UIProvider>
-      <Shell />
+    <UIProvider study={study}>
+      <Shell {...navigation} />
     </UIProvider>
   );
 }

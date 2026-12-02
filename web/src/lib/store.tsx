@@ -1,5 +1,5 @@
 // Global UI state: provenance drawer, highlights (Scholar → explorer), overlays, theme.
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from "react";
 
 export type DrawerState =
   | { type: "edge"; slug: string; s: string; p: string; t: string }
@@ -26,7 +26,7 @@ interface UI {
 
 const Ctx = createContext<UI | null>(null);
 
-export function UIProvider({ children }: { children: ReactNode }) {
+export function UIProvider({ children, study }: { children: ReactNode; study:boolean }) {
   const [drawer, setDrawer] = useState<DrawerState | null>(null);
   const [highlight, setHighlight] = useState<string[]>([]);
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -35,6 +35,15 @@ export function UIProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<"dark" | "light">(
     () => (document.documentElement.dataset.theme as "dark" | "light") || "dark",
   );
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.toggleAttribute("data-study", study);
+    let preferred;
+    try { preferred = localStorage.getItem("vr-theme"); } catch { /* private browser */ }
+    const next = preferred === "light" || preferred === "dark" ? preferred : study ? "dark" : "light";
+    root.dataset.theme = next;
+    setTheme(next);
+  }, [study]);
   const toggleTheme = useCallback(() => {
     setTheme((t) => {
       const n = t === "dark" ? "light" : "dark";

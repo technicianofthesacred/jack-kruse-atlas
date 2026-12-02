@@ -466,9 +466,10 @@ export default function CosmicMap({ route }: { route: Route }) {
 
   useEffect(() => {
     let live = true;
-    loadIndex().then((i) => live && setIdx(i)).catch(() => undefined); // the glimpse + gallery need only the index
+    loadIndex().then((i) => live && setIdx({...i, packs:i.packs.filter(p=>p.slug !== "jack-kruse")})).catch(() => undefined); // the glimpse + gallery need only the index
     Promise.all([loadIndex(), loadHubs(), loadTextual("mbh~ram").catch(() => [] as TextualLink[])])
-      .then(([idx, hubs, ram]) => {
+      .then(([allCollections, hubs, ram]) => {
+        const idx = {...allCollections, packs:allCollections.packs.filter(p=>p.slug !== "jack-kruse")};
         if (live) setData({ idx, hubs, ram: ram.find((l) => l.p === "RETELLS") ?? ram[0] ?? null, packsById: new Map(idx.packs.map((p) => [p.id, p])) });
       })
       .catch((e) => live && setError(String(e)));

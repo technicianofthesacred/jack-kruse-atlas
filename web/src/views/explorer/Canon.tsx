@@ -19,17 +19,15 @@ export default function Canon() {
   const br = idx.data?.bridges;
   return (
     <div className="page ex ex-canonpage">
-      <ExBar crumbs={[{ label: "All texts" }]} level="Canon" />
+      <ExBar crumbs={[{ label: "Library" }]} level="Canon" />
       <header className="ex-hero">
-        <Reveal className="eyebrow">{packs.length ? `${spellCap(packs.length)} Sacred Texts` : "The Sacred Texts"}</Reveal>
-        <Reveal delay={1}><h1 className="display-1">Choose a text to read and explore</h1></Reveal>
+        <Reveal className="eyebrow">{packs.length ? `${spellCap(packs.length)} collections` : "Collections"}</Reveal>
+        <Reveal delay={1}><h1 className="display-1">Choose a collection to explore</h1></Reveal>
         <Reveal delay={2}>
           <p className="lede">
-            Each text opens with its chapters to read (the Sanskrit, with English wherever a translation exists), a map of its people
-            and ideas, and the links that tie it to the other texts. Every link names the verse it comes from.
+            Open a collection to explore its graph. Follow an idea to a verse in the Sanskrit texts or a timestamp in the interviews.
           </p>
         </Reveal>
-        <a className="btn" href="/explore/jack-kruse">Interview collection · Dr. Jack Kruse →</a>
       </header>
       {idx.error ? <Failure what="the site index" error={idx.error} /> : null}
       {idx.loading ? (
@@ -90,9 +88,9 @@ function Bookplate({ p, n, lit }: { p: PackIndexEntry; n: number; lit: boolean }
       </div>
       <p className="ex-plate-thesis">{p.thesis}</p>
       <dl className="ex-plate-ledger">
-        {p.counts.spine_verses ? <div><dt>Verses</dt><dd className="num">{fmt(p.counts.spine_verses)}</dd></div> : null}
+        {p.counts.spine_verses ? <div><dt>{p.slug === "jack-kruse" ? "Cues" : "Verses"}</dt><dd className="num">{fmt(p.counts.spine_verses)}</dd></div> : null}
         <div><dt title="People, places, ideas and more, named in this text">People &amp; ideas</dt><dd className="num">{fmt(p.counts.entities)}</dd></div>
-        <div><dt title="Every link in this text names the verse it comes from">Links</dt><dd className="num">{fmt(p.counts.edges)}</dd></div>
+        <div><dt title="Links supported by a source passage">Links</dt><dd className="num">{fmt(p.counts.edges)}</dd></div>
         {p.counts.karma_chains ? <div><dt title="Curses, boons and vows traced from cause to consequence">Karma chains</dt><dd className="num">{fmt(p.counts.karma_chains)}</dd></div> : null}
       </dl>
       <div className="ex-plate-foot">

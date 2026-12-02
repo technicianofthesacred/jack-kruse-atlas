@@ -1,6 +1,6 @@
 # Jack Kruse interview collection
 
-Open Library → Interview collection in the Veda / Sūtra Atlas beta, or visit `/explore/jack-kruse`. The collection uses the beta’s shared navigation and clean URLs. Each selected concept links to a definition, related concepts, background reading, and timed passages. Each transcript opens at the selected cue and links to the corresponding YouTube recording.
+Open the Jack Kruse collection from the Library, or visit `/explore/jack-kruse?sel=kruse%3Aconcept%2Fleptin` to start on leptin. The collection uses the same study workspace, graph canvas, and selection URL format as the Vedas. Each selected concept links to a definition, related concepts, background reading, and timed passages. Each transcript opens at the selected cue and links to the corresponding YouTube recording.
 
 The versioned index contains the Atelier export for the collection. The nine files in `transcripts/` contain full speech cues for the matching YouTube editions. See `provenance.json` for the source revision. Each recording credits its uploader and caption method.
 

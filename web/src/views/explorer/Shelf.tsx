@@ -29,7 +29,7 @@ export default function ShelfTab({ pack, metrics }: { pack: PackIndexEntry; metr
   return (
     <div className="page ex ex-shelfpage">
       <section className="ex-section first">
-        <SectionHead eyebrow="The shelf · pick a book" title={!shelf.data ? "Books" : multi ? "Books, by length" : `${levelName(groups[0]?.levels[0] ?? shelf.data.levels[0], true)}, by length`}>
+        <SectionHead eyebrow={slug === "jack-kruse" ? "The shelf · pick a recording" : "The shelf · pick a book"} title={!shelf.data ? "Books" : multi ? "Books, by length" : `${levelName(groups[0]?.levels[0] ?? shelf.data.levels[0], true)}, by length`}>
           {shelf.data ? <ShelfLegend books={shelf.data} epic={epic} pack={pack} groups={groups.length} /> : null}
         </SectionHead>
         {shelf.error ? <Failure what="the books" error={shelf.error} /> : null}
@@ -118,7 +118,7 @@ function ShelfLegend({ books, epic, pack, groups }: { books: Books; epic?: EpicC
   const others = groups > 1 ? [] : pack?.corpora.filter((c) => c.id !== shown) ?? [];
   return (
     <div className="ex-note">
-      Each book’s width shows how many verses it has · {fmt(total)} in all{groups > 1 ? `, across ${groups} collections` : ""}.
+      {pack?.slug === "jack-kruse" ? "Each recording’s width shows how many transcript cues it has" : "Each book’s width shows how many verses it has"} · {fmt(total)} in all{groups > 1 ? `, across ${groups} collections` : ""}.
       {epic ? <> <span className="ex-legend-cov" aria-hidden /> read in depth for cause and effect{groups > 1 && shown ? <> (<span className="mono">{shown}</span>)</> : null}:{" "}
         {fmt(epic.totals.pct, 1)}% of {fmt(epic.totals.batches)} batches · {fmt(epic.totals.causal_edges)} cause-and-effect links.</> : null}
       {others.length && shown ? <> The shelf shows <span className="mono">{shown}</span>; {others.map((c) => c.title).join(", ")} is cited by reference only.</> : null}
@@ -144,10 +144,10 @@ export function Shelf({ slug, books, list, levels, corpus: corpusIn, epic, hl, c
           // extraction coverage is per spine book (the epics' workqueues follow the spine corpus)
           const c = corpus === spine ? epic?.books.find((x) => String(x.n) === no) : undefined;
           const lit = hl.book(corpus, no);
-          const tip = `${/^\d+$/.test(no) && !b.name.startsWith(lvl) ? `${lvl} ${no} · ` : ""}${b.name} · ${fmt(b.chapters)} ${levelName(lv[1], b.chapters !== 1).toLowerCase()} · ${fmt(b.verses)} verses`
+          const tip = `${/^\d+$/.test(no) && !b.name.startsWith(lvl) ? `${lvl} ${no} · ` : ""}${b.name} · ${fmt(b.chapters)} ${levelName(lv[1], b.chapters !== 1).toLowerCase()} · ${fmt(b.verses)} ${slug === "jack-kruse" ? "cues" : "verses"}`
             + (c ? ` · read in depth: ${c.done} of ${c.batches} batches (${fmt(c.pct, 1)}%) · ${fmt(c.causal_edges)} cause-and-effect links, ${fmt(c.review_edges)} under review` : "");
           return (
-            <a key={b.n} href={href({ view: "explore", slug, book: b.n })} title={tip} aria-label={tip}
+            <a key={b.n} href={href(slug === "jack-kruse" ? {view:"explore",slug,read:b.n} : { view: "explore", slug, book: b.n })} title={tip} aria-label={tip}
               className={`ex-spine${current === b.n ? " on" : ""}${lit ? " hl" : ""}`} style={{ flexGrow: b.verses }}>
               {no.length <= 3 && /^\d+$/.test(no) ? <span className="ex-spine-n">{no}</span> : null}
               {compact ? null : <span className="ex-spine-name">{b.name}</span>}

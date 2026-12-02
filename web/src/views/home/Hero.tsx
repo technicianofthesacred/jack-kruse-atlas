@@ -28,7 +28,8 @@ export default function Hero({ idx }: { idx: SiteIndex | null }) {
           <p>Read the Sanskrit, then follow the people, places and ideas that connect one verse to another.</p>
           <div className="atlas-actions">
             <a className="atlas-primary" href={agni}>Explore Agni’s graph <span aria-hidden>→</span></a>
-            <a className="atlas-secondary" href={href({ view: "explore" })}>Browse texts <span aria-hidden>↗</span></a>
+            <a className="atlas-secondary" href={href({ view: "explore" })}>Browse library <span aria-hidden>↗</span></a>
+            <a className="atlas-secondary" href={href({view:"explore",slug:"jack-kruse",sel:"kruse:concept/leptin"})}>Jack Kruse graph <span aria-hidden>↗</span></a>
           </div>
         </div>
       </div>

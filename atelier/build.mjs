@@ -145,7 +145,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   fs.mkdirSync(buildDir, { recursive: true })
   const staging = fs.mkdtempSync(path.join(buildDir, '.compile-'))
   try {
-    const manifests = readManifests()
+    const interviewPacks = path.join(root, "build/interview-packs")
+    const manifests = [...readManifests(), ...(fs.existsSync(interviewPacks) ? readManifests(interviewPacks) : [])]
     const workspace = path.join(staging, 'sutra-atlas')
     prepareWorkspace(workspace, manifests)
     const { graph, catalog } = compileWorkspace(workspace)

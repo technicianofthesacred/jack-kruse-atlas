@@ -1,11 +1,13 @@
 // Explorer – semantic zoom over the canon: canon → pack → book → focus → reader.
 // Each level is a deterministic, editorial layout (no force simulation); data is fetched lazily per level.
 // The pack level opens a full-bleed study workspace (2D graph of every entity · 3D universe · books & shelf).
+import { useEffect } from "react";
+import { navigate } from "../lib/router";
 import { loadIndex } from "../lib/data";
 import type { Route } from "../lib/router";
 import NotFound, { nearestIn } from "../pages/NotFound";
 import "./explorer.css";
-import InterviewCollection from "./explorer/InterviewCollection";
+import InterviewReader from "./explorer/InterviewReader";
 import BookView from "./explorer/Book";
 import Canon from "./explorer/Canon";
 import Focus from "./explorer/Focus";
@@ -18,7 +20,8 @@ export default function Explorer({ route }: { route: Route }) {
   if (route.view !== "explore") return null;
   const { slug, book, focus, read, locus } = route;
   if (!slug) return <Canon />;
-  if (slug === "jack-kruse") return <InterviewCollection conceptId={focus} videoId={read} start={locus} />;
+  if (slug === "jack-kruse" && read) return <InterviewReader key={read+"|"+locus} videoId={read} start={locus} />;
+  if (slug === "jack-kruse" && focus && !focus.startsWith("kruse:")) return <LegacyConcept id={focus} />;
   // a Sacred Text the canon does not hold is a 404 (with the nearest texts), not a raw "could not load" error
   if (idx.data && !idx.data.packs.some((p) => p.slug === slug)) {
     return (
@@ -36,4 +39,9 @@ export default function Explorer({ route }: { route: Route }) {
   if (focus) return <Focus key={`${slug}|${focus}`} slug={slug} id={focus} />;
   if (book) return <BookView key={`${slug}|${book}`} slug={slug} book={book} />;
   return <PackView key={slug} route={route} />;
+}
+
+function LegacyConcept({id}:{id:string}) {
+  useEffect(() => navigate({view:"explore",slug:"jack-kruse",sel:"kruse:concept/"+id}, {replace:true}), [id]);
+  return null;
 }

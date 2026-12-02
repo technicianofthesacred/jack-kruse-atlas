@@ -15,12 +15,16 @@ if ! command -v uv >/dev/null 2>&1; then
 fi
 export PYTHONUTF8=1
 echo "› compiling packs + bridges → web/public/data"
-uv run --frozen visvarupa compile --out web/public/data
+node atelier/interviews.mjs
+node atelier/interview-pack.mjs
+uv run --frozen visvarupa validate build/interview-packs/jack-kruse
+uv run --frozen visvarupa compile packs build/interview-packs/jack-kruse --out web/public/data
+cp build/interview-packs/jack-kruse/interview-loci.json web/public/data/jack-kruse/interview-loci.json
 
 # Project the source manifests through Atelier before packaging the site.
 if [[ ! -d node_modules/@mnstry/atelier ]]; then npm ci --include=dev; fi
 npm run build:atelier
-node atelier/interviews.mjs
+node --test atelier/interview-pack.test.mjs
 
 cd web
 # Run the pnpm pinned in web/package.json "packageManager" (the lockfile needs it), not whatever pnpm the host

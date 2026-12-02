@@ -54,6 +54,7 @@
   --k-other: #9a927f;
   --pk-mahabharata: #c8693f;
   --pk-ramayana: #61a072;
+  --pk-jack-kruse: var(--pk-vedas);
   --pk-vedas: #d4a54b;
   --pk-bhagavad-gita: #e38d34;
   --pk-upanishads: #4fa59b;
@@ -577,14 +578,14 @@ svg.title-plate { display: block; width: 100%; height: 100%; aspect-ratio: 3 / 2
   --r: 5px;
   --nav-bar: 62px;
 }
-:root, [data-theme="dark"], .obsidian, .studio-canvas {
+:root:not([data-study]), :root:not([data-study]) :is(.obsidian, .studio-canvas) {
   --bg: #111e2d; --bg-2: #152437; --surface: #192c3c; --surface-2: #203447; --surface-3: #294154;
   --line: #abc1c51a; --line-2: #abc1c532; --line-3: #abc1c550;
   --text: #f2f0e6; --text-2: #cddbd8; --text-3: #9db4b9; --text-4: #879ca2;
   --gilt: #8bcdbf; --gilt-2: #b9e6da; --gilt-soft: #8bcdbf16; --gilt-line: #8bcdbf74;
   --bridge: #e4b467; --vignette: none;
 }
-[data-theme="light"] {
+:root[data-theme="light"]:not([data-study]) {
   --bg: var(--atlas-ivory); --bg-2: #eeeee4; --surface: #fffdf7; --surface-2: #eeeee5; --surface-3: #e2e5dc;
   --line: #21394c15; --line-2: #21394c2d; --line-3: #21394c50;
   --text: #172b3b; --text-2: #3d5156; --text-3: #526469; --text-4: #657377;
@@ -621,3 +622,9 @@ svg.title-plate { display: block; width: 100%; height: 100%; aspect-ratio: 3 / 2
   .topnav .wordmark b { font-size: 27px; }
 }
 .navsheet-brand b { font: 600 25px/1 var(--f-display); letter-spacing: -.035em; }
+
+/* The pack workspace uses the original Veda canvas and inspector palette. */
+:root[data-study] { --obsidian: #090807; --atlas-midnight: var(--bg); --atlas-mint: var(--gilt-2); --atlas-saffron: var(--gilt); }
+:root[data-study] .topnav { background: var(--bg); color:var(--text); border-bottom-color:var(--line-2); }
+:root[data-study] .topnav :is(.navlinks a,.btn,.kbd) { color:var(--text-2); }
+:root[data-study] .topnav .navlinks a.on { color:var(--gilt-2); }
