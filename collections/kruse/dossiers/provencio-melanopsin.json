@@ -1,0 +1,81 @@
+{
+  "id": "provencio-melanopsin",
+  "title": "Who discovered melanopsin, and what did that discovery show?",
+  "videoId": "oK9_j6fa2P4",
+  "start": 3700,
+  "researcher": "Ignacio Provencio and colleagues",
+  "term": "Melanopsin",
+  "plainLanguage": "Your eyes use light both to form images and to help your body keep time. Melanopsin is a light-sensitive protein involved in the second job. Melatonin, which also comes up in these interviews, is a hormone.",
+  "claim": "In the Rubin conversation, a speaker recalls seeing “Iggy Provencio” present a pigment involved in setting the body clock. The later cues name melanopsin and mention frog tissue.",
+  "assessment": "Identity resolved; experimental claim developed across several studies.",
+  "explanation": "The name, pigment and frog model point to Ignacio Provencio. His group identified the pigment and later located its mammalian counterpart. A separate team tested what happened to clock resetting when mice lacked it. The cited papers establish this sequence; the meeting anecdote remains a recollection.",
+  "relatedConceptIds": [
+    "circadian-rhythms",
+    "melatonin"
+  ],
+  "evidence": [
+    {
+      "sourceTitle": "Provencio et al. · Melanopsin: An opsin in melanophores, brain, and eye",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9419377/",
+      "year": 1998,
+      "question": "Which molecule might let a frog pigment cell sense light?",
+      "method": "The team identified an opsin in light-sensitive skin pigment cells from the African clawed frog and looked for its expression in other tissues.",
+      "result": "They found melanopsin and detected its RNA in several tissues, including the eye. This gave researchers a candidate molecule for light responses outside ordinary image formation.",
+      "scope": "Finding a molecule and its location can suggest a job. This experiment did not measure a human clock shifting in response to light.",
+      "namedAuthors": [
+        "Ignacio Provencio"
+      ]
+    },
+    {
+      "sourceTitle": "Provencio et al. · A novel human opsin in the inner retina",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10632589/",
+      "year": 2000,
+      "question": "Does a corresponding molecule exist in humans, and where do mammals express it?",
+      "method": "The authors identified human melanopsin and used probes that bind matching RNA in retinal tissue from mice and primates.",
+      "result": "Expression appeared in cells of the inner retina. That location gave the authors a specific anatomical basis for investigating nonvisual responses to light.",
+      "scope": "An RNA signal identifies cells expressing a gene. A clock-resetting experiment is needed to establish a functional contribution.",
+      "namedAuthors": [
+        "Ignacio Provencio"
+      ]
+    },
+    {
+      "sourceTitle": "Panda et al. · Melanopsin (Opn4) requirement for normal light-induced circadian phase shifting",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12481141/",
+      "year": 2002,
+      "question": "How does losing melanopsin change the response of the body clock to light?",
+      "method": "The team compared mice lacking the melanopsin gene with littermate controls. They tracked movement under 12 hours of light and 12 hours of darkness, under continuous darkness, and after brief light pulses.",
+      "result": "Figure 1 gives a useful baseline: in darkness the average activity period was 23.7 hours in both wild-type and knockout mice (6–12 mice per genotype group). Yet the knockouts shifted their activity rhythm much less after a brief light pulse. The basic clock could run even though this response to light was impaired.",
+      "scope": "This supports a contribution to normal clock resetting in mice. It leaves room for other light sensors and does not determine a lighting regimen for people.",
+      "namedAuthors": [
+        "Satchidananda Panda"
+      ]
+    }
+  ],
+  "reasoning": [
+    "The speaker supplies three independent clues: a surname, frog pigment cells and the name melanopsin. They converge on the 1998 paper.",
+    "The papers answer different questions in sequence: molecular identity, retinal location and functional effect. Crediting each team separately makes the discovery intelligible."
+  ],
+  "openQuestions": [
+    "Can a contemporary program or abstract corroborate the specific 1998 Washington meeting?",
+    "Which human experiments directly measure changes in circadian timing under different light exposures?"
+  ],
+  "nextQuestion": "Can a contemporary program or abstract corroborate the specific 1998 Washington meeting?",
+  "sources": [
+    {
+      "title": "Provencio et al. · Melanopsin: An opsin in melanophores, brain, and eye",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9419377/"
+    },
+    {
+      "title": "Provencio et al. · A novel human opsin in the inner retina",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10632589/"
+    },
+    {
+      "title": "Panda et al. · Melanopsin (Opn4) requirement for normal light-induced circadian phase shifting",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12481141/"
+    },
+    {
+      "title": "Panda laboratory · Full paper with activity traces and experimental conditions",
+      "url": "https://panda.salk.edu/wp-content/uploads/sites/30/2018/01/Opn4reqdlight.pdf"
+    }
+  ]
+}

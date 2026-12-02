@@ -72,12 +72,31 @@ for (const edge of index.edges) {
   assert.ok(prov.length);
   edges.push({s:conceptId(edge.source),p:'RELATED_TO',t:conceptId(edge.target),basis:'editorial',why:edge.reason,prov,status:'approved'});
 }
+// A research dossier is an editorial review of a recorded remark. Its edges describe
+// the review's scope; they do not attribute the linked paper or conclusion to the speaker.
+for (const dossier of read('research.json')) {
+  const id = 'kruse:research/' + dossier.id;
+  const video = videos.get(dossier.videoId);
+  const cue = video?.track[video.times.get(dossier.start)];
+  assert.ok(cue, 'Missing dossier cue for ' + dossier.id);
+  const prov = [evidence({...dossier, end:cue.end})];
+  nodes.push({id, kind:'research', label:dossier.title, desc:dossier.assessment + '. ' + dossier.plainLanguage,
+    basis:'editorial', status:'approved', prov});
+  edges.push({s:id, p:'REVIEWS_PASSAGE_FROM', t:video.id, why:dossier.claim, basis:'editorial', status:'approved', prov});
+  for (const related of dossier.relatedConceptIds) {
+    const t = conceptId(related);
+    assert.ok(nodes.some(n => n.id === t), 'Unknown concept for ' + id);
+    edges.push({s:id, p:'EXPLORES_CONCEPT', t, why:dossier.explanation, basis:'editorial', status:'approved', prov});
+  }
+}
 write('manifest.json', {contract:'visvarupa.pack/1',id:'kruse',slug:'jack-kruse',version:'1',title:{en:'Dr. Jack Kruse'},
   tradition:'interviews',thesis:'Explore the concepts, cited works and recordings in Jack Kruse’s interviews.',
   corpora:[{id:'yt',title:'Interview recordings',edition:'YouTube editions',levels:['recording','cue'],structure:'corpus/yt.structure.json',passages:'corpus/yt',sources:sources.map(s=>s.id)}],
   sources,licence:{data:'Original contributors retain their rights'},ui:{short:'Jack Kruse',order:10,accent:'#71BDAE',accent_light:'#246C63'}});
-write('ontology.json',{extends:'core',kinds:{recording:{}},predicates:{
+write('ontology.json',{extends:'core',kinds:{recording:{},research:{}},predicates:{
   DISCUSSES:{domain:['recording','verse'],range:['concept'],group:'semantic'},
+  REVIEWS_PASSAGE_FROM:{domain:['research'],range:['recording'],group:'semantic'},
+  EXPLORES_CONCEPT:{domain:['research'],range:['concept'],group:'semantic'},
   RELATED_TO:{domain:['concept'],range:['concept'],group:'semantic'}}});
 write('alias_registry.json',{contract:'visvarupa.aliases/1',entities:[]});
 write('corpus/yt.structure.json',{corpus:'yt',levels:['recording','cue'],units,books});

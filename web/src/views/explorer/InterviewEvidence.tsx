@@ -35,9 +35,20 @@ export default function InterviewEvidence({ id }: { id: string }) {
     getJSON<InterviewIndex>("interviews/kruse/index.json"),
     getJSON<Loci>("jack-kruse/interview-loci.json"),
   ]));
+  const research = useLoad("kruse-research-graph", () => getJSON<{id:string; title:string; claim:string; assessment:string; relatedConceptIds?:string[]}[]>("interviews/kruse/research.json"));
   if (!result.data) return result.error ? <p role="alert">Interview evidence is unavailable.</p> : null;
   const [data, loci] = result.data;
   const transcript = (videoId: string, start: number) => href(readRoute(slug, loci[videoId][start]));
+  if (id.startsWith("kruse:research/")) {
+    if (research.error) return <p role="alert">The research dossier could not be loaded.</p>;
+    const dossier = research.data?.find(record => id === "kruse:research/" + record.id);
+    if (!dossier) return <p role="status">{research.loading ? "Loading dossier…" : "Dossier unavailable."}</p>;
+    return <section className="stack">
+      <h4>What was said</h4><p>{dossier.claim}</p>
+      <h4>Source assessment</h4><p>{dossier.assessment}</p>
+      <a className="btn" href={href({view:"explore", slug, tab:"research", sel:"research:"+dossier.id})}>Read research dossier →</a>
+    </section>;
+  }
   const recording = data.videos.find(video => "kruse:recording/" + video.order === id);
   if (recording) return (
     <div className="stack">
@@ -48,11 +59,15 @@ export default function InterviewEvidence({ id }: { id: string }) {
 
   const concept = data.concepts.find(item => "kruse:concept/" + item.id === id);
   if (!concept) return null;
+  const dossiers = research.data?.filter(r=>r.relatedConceptIds?.some(key=>key === concept.id || key === id));
   const guide = data.fanGuides.find(item => item.conceptId === concept.id);
 
   return (
     <div className="stack">
       <p>{concept.definition}</p>
+      {!!dossiers?.length && <section><h4>Research dossiers</h4><ul>{dossiers.map(d=><li key={d.id}>
+        <a className="ex-linkbtn" href={href({view:"explore",slug,tab:"research",sel:"research:"+d.id})}>{d.title} →</a>
+      </li>)}</ul></section>}
       {guide && (
         <section>
           <h4>{guide.adequacy < 0.75 ? "Hear it in context" : "Where to start"}</h4>

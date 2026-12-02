@@ -11,6 +11,7 @@ const base = join(root, 'web/public/data');
 const read = path => JSON.parse(readFileSync(join(base,path), 'utf8'));
 const slug = 'jack-kruse';
 const source = read('interviews/kruse/index.json');
+const dossiers = read('interviews/kruse/research.json');
 const hash = read(slug + '/latest.json').hash;
 const packFile = name => read(slug + '/' + hash + '/' + name);
 
@@ -19,7 +20,8 @@ test('the index, search API, layout, and universe share the compiled interview e
   assert.equal(matches.length, 1);
   assert.equal(matches[0].hash, hash);
   const graph = packFile('fullgraph.json'), entities = packFile('entities.json').rows;
-  assert.equal(graph.nodes.length, source.videos.length + source.concepts.length);
+  assert.equal(graph.nodes.length, source.videos.length + source.concepts.length + dossiers.length);
+  for (const d of dossiers) assert.ok(entities.some(row => row[0] === 'kruse:research/' + d.id && row[1] === d.title));
   assert.deepEqual(graph.labels, entities.map(r => r[1]));
   const universe = read('universe-3d.json');
   const constellation = universe.packs.find(p => p.slug === slug);
@@ -40,6 +42,25 @@ test('graph evidence and source moments resolve to the original recording cues',
     const [unit, index] = loci[moment.videoId][moment.start].slice(3).split('.');
     assert.equal(unit, orders.get(moment.videoId));
     assert.equal(tracks.get(unit)[Number(index)-1].start, moment.start);
+  }
+  const native = join(root, 'build/interview-packs', slug);
+  const nativeEdges = readFileSync(join(native, 'edges/relationships.jsonl'), 'utf8').trim().split('\n').map(line => JSON.parse(line));
+  for (const d of dossiers) {
+    const unit = orders.get(d.videoId);
+    const cueIndex = tracks.get(unit).findIndex(cue => cue.start === d.start);
+    assert.ok(cueIndex >= 0);
+    const locus = 'yt:' + unit + '.' + (cueIndex + 1);
+    assert.equal(loci[d.videoId][d.start], locus);
+    const links = nativeEdges.filter(edge => edge.s === 'kruse:research/' + d.id);
+    const expected = [
+      ['REVIEWS_PASSAGE_FROM', 'kruse:recording/' + unit],
+      ...d.relatedConceptIds.map(id => ['EXPLORES_CONCEPT', 'kruse:concept/' + id]),
+    ];
+    assert.deepEqual(links.map(e => [e.p, e.t]).sort(), expected.sort());
+    for (const link of links) {
+      assert.equal(link.basis, 'editorial');
+      assert.deepEqual(link.prov.map(p => [p.locus, p.to]), [[locus, locus]]);
+    }
   }
   const manifest = packFile('manifest.json');
   let count = 0;
@@ -66,4 +87,21 @@ test('regenerating the native pack from the same records is deterministic', () =
   const before=digest();
   execFileSync(process.execPath,['atelier/interview-pack.mjs'],{cwd:root});
   assert.equal(digest(),before);
+});
+
+test('a reviewed attribution retains its original cue, papers, methods, inference limits and open questions', () => {
+  const dossiers = read('interviews/kruse/research.json');
+  const graph = read('interviews/kruse/research-graph.json');
+  const byId = new Map(graph.nodes.map(n=>[n.id,n]));
+  for (const edge of graph.edges) assert.ok(byId.has(edge.from) && byId.has(edge.to));
+  for (const dossier of dossiers) {
+    const edges = graph.edges.filter(edge=>edge.from==='research:'+dossier.id);
+    assert.equal(edges.filter(e=>e.relation==='assessed_with').length,dossier.evidence.length);
+    assert.equal(edges.filter(e=>e.relation==='leaves_open').length,dossier.openQuestions.length);
+    for (const edge of edges.filter(e=>e.relation==='assessed_with')) {
+      const assessment=byId.get(edge.to);
+      assert.ok(assessment.method && assessment.result && assessment.scope);
+    }
+    assert.ok(graph.nodes.some(n=>n.id==='youtube:'+dossier.videoId+'@'+dossier.start));
+  }
 });

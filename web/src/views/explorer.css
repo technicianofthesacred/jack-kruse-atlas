@@ -1076,3 +1076,5 @@ button.ex-card-main:hover .ex-card-label { color: var(--gilt-2); }
 .ex-reader .ex-sacred .ex-en { color: var(--text); }
 .ex-reader .ex-sacred .ex-iast { color: var(--gilt); }
 .ex-reader .ex-verse { border-bottom-color: var(--line-2); }
+
+@media(max-width:500px){.interview-tablist .ex-tab svg{display:none}.interview-tablist .ex-tab{min-width:0;padding-inline:3px}}

@@ -19,6 +19,7 @@ import Studio from "./Studio";
 // the 3D Cosmos chunk (three.js) loads only when this tab opens
 const ObservatoryEmbed = lazy(() => import("../observatory/Embed"));
 // the Karma Chains lens (its own builder's chunk) loads only when its tab opens
+const InterviewResearch = lazy(() => import("./InterviewResearch"));
 const ChainsLens = lazy(() => import("../chains/ChainsLens"));
 
 const TABS: { key: PackTab; long: string; short: string; icon: ReactNode }[] = [
@@ -26,6 +27,7 @@ const TABS: { key: PackTab; long: string; short: string; icon: ReactNode }[] = [
   { key: "3d", long: "3D view", short: "3D", icon: <TabGlyph d="M12 3 L20 7.5 L20 16.5 L12 21 L4 16.5 L4 7.5 Z M4 7.5 L12 12 L20 7.5 M12 12 L12 21" /> },
   { key: "shelf", long: "Books & chapters", short: "Chapters", icon: <TabGlyph d="M4 20 H20 M6 19 V6 M9.5 19 V4 M13 19 V8 M16.5 19 V5.5" /> },
   { key: "chains", long: "Karma Chains", short: "Chains", icon: <TabGlyph d="M3 12 H7 M10 12 H14 M17 12 H21 M7 9.5 L10 12 L7 14.5 M14 9.5 L17 12 L14 14.5" dots={[[3, 12], [21, 12]]} /> },
+  { key: "research", long: "Research", short: "Research", icon: <TabGlyph d="M16 16L21 21 M18 10A7 7 0 1 1 4 10A7 7 0 1 1 18 10Z" /> },
   { key: "sources", long: "Sources", short: "Sources", icon: <TabGlyph d="M4 4H10Q12 4 12 6Q12 4 14 4H20V18H14Q12 18 12 20Q12 18 10 18H4Z M12 6V20" /> },
 ];
 /** the Karma Chains tab exists only where the compiled pack has chains (the two epics) */
@@ -52,8 +54,8 @@ export default function PackView({ route }: { route: ExploreRoute }) {
   if (head.error) return <div className="page ex"><Failure what={`the pack “${slug}”`} error={head.error} /></div>;
   const pack = head.data?.[0];
   const metrics = head.data?.[1];
-  const setTab = (t: PackTab) => navigate({ ...route, tab: t === "graph" ? undefined : t }, { replace: true });
-  const tabs = TABS.filter((t) => t.key !== "chains" || hasChains(pack));
+  const setTab = (t: PackTab) => navigate({ ...route, tab: t === "graph" ? undefined : t, sel: route.sel?.startsWith("research:") ? undefined : route.sel }, { replace: true });
+  const tabs = TABS.filter((t) => (t.key !== "chains" || hasChains(pack)) && (t.key !== "research" || interviews));
   const openTab = (t: PackTab) => {
     setTab(t);
     requestAnimationFrame(() => ws.current?.scrollIntoView({ block: "start", behavior: prefersReducedMotion() ? "auto" : "smooth" }));
@@ -69,7 +71,7 @@ export default function PackView({ route }: { route: ExploreRoute }) {
         <div className="ex-tabs">
           <div className="ex-tabs-inner">
             <span className="eyebrow ex-tabs-eyebrow">{interviews ? "Explore the interviews" : "Explore this text"}</span>
-            <div className="ex-tablist" role="tablist" aria-label="Workspace views">
+            <div className={interviews ? "ex-tablist interview-tablist" : "ex-tablist"} role="tablist" aria-label="Workspace views">
               {tabs.map((t) => (
                 <button key={t.key} role="tab" id={`ex-tab-${t.key}`} aria-selected={tab === t.key} aria-controls="ex-tabpanel"
                   className={`ex-tab${tab === t.key ? " on" : ""}`} onClick={() => setTab(t.key)}>
@@ -94,6 +96,7 @@ export default function PackView({ route }: { route: ExploreRoute }) {
               </Suspense>
             </div>
           ) : null}
+          {interviews && pack && tab === "research" ? <Suspense fallback={<Loading h={300} />}><InterviewResearch dossierId={route.sel?.startsWith("research:") ? route.sel.slice(9) : undefined}/></Suspense> : null}
           {pack && tab === "sources" ? <Sources slug={slug} /> : null}
           {pack && tab === "shelf" ? <ShelfTab pack={pack} metrics={metrics} /> : null}
           {pack && tab === "chains" ? <ChainsTab pack={pack} route={route} /> : null}
@@ -104,7 +107,7 @@ export default function PackView({ route }: { route: ExploreRoute }) {
 }
 
 function tabNote(tab: PackTab, pack: PackIndexEntry, nTexts: number): string {
-  if (tab === "sources") return "";
+  if (tab === "sources" || tab === "research") return "";
   if (pack.slug === "jack-kruse") return tab === "graph" ? "Select a concept or recording to see its sources" : tab === "shelf" ? "Open a recording to read its transcript" : "Concepts and recordings in 3D";
   if (tab === "graph") return "Every person, place and idea in this text · click a dot to see its verses";
   if (tab === "3d") return `${pack.title.en ?? pack.slug} among ${nTexts ? `the ${spell(nTexts)}` : "all the"} Sacred Texts`;

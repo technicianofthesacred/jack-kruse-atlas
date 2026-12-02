@@ -1,0 +1,59 @@
+{
+  "id": "bekesy-hearing",
+  "title": "From “Van Bekasi” to the mechanics of hearing",
+  "videoId": "oK9_j6fa2P4",
+  "start": 4124,
+  "researcher": "Georg von Békésy; A. J. Hudspeth and D. P. Corey",
+  "term": "Cochlear traveling waves and hair-cell transduction",
+  "plainLanguage": "A sound moves structures in the inner ear. Sensory cells then turn small movements into electrical signals. Those are two experimental questions.",
+  "claim": "The caption says “Van Bekasi” as the conversation moves from the cochlea to bending hair cells and electrical responses.",
+  "assessment": "Likely name match; the passage compresses two lines of research.",
+  "explanation": "The acoustic spelling and cochlear context strongly suggest Georg von Békésy. His account describes movement of the basilar membrane. Later experiments directly measured the electrical consequences of bending hair bundles. The recording leaves the other researchers unnamed.",
+  "relatedConceptIds": [],
+  "evidence": [
+    {
+      "sourceTitle": "Georg von Békésy · Nobel lecture on hearing",
+      "url": "https://www.nobelprize.org/uploads/2018/06/bekesy-lecture.pdf",
+      "year": 1961,
+      "question": "How does sound set the basilar membrane in motion?",
+      "method": "In the section “The travelling wave,” Békésy described his vibration observations and physical models of the inner ear.",
+      "result": "He described waves traveling along the membrane and how the pattern of vibration varies with frequency. This explains a mechanical stage in hearing.",
+      "scope": "The lecture is a retrospective primary account. Its traveling-wave observations do not by themselves identify the cellular mechanism that produces a receptor voltage.",
+      "namedAuthors": [
+        "Georg von Békésy"
+      ]
+    },
+    {
+      "sourceTitle": "Hudspeth and Corey · Sensitivity, polarity, and conductance change in the response of vertebrate hair cells to controlled mechanical stimuli",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/329282/",
+      "year": 1977,
+      "question": "Does controlled movement of a hair bundle change the electrical response of a sensory cell?",
+      "method": "The team stimulated hair bundles in isolated bullfrog inner-ear tissue and recorded electrical changes inside the cells.",
+      "result": "The response depended on the direction of bundle movement. The measurements linked mechanical displacement to changes in cell voltage and conductance.",
+      "scope": "The preparation was the bullfrog sacculus. This is supporting evidence for the cellular mechanism; the speakers do not identify this paper or these authors.",
+      "namedAuthors": [
+        "A. J. Hudspeth",
+        "D. P. Corey"
+      ]
+    }
+  ],
+  "reasoning": [
+    "Treat the caption spelling as an unresolved transcription until the person and topic agree. Békésy is a strong historical match for cochlear mechanics.",
+    "Keep the later hair-cell experiment as independently selected background. The recording does not establish who the speaker meant by the other researchers."
+  ],
+  "openQuestions": [
+    "Does the original audio or an episode bibliography identify the other researchers?",
+    "Which experiments demonstrate the corresponding cellular response in the mammalian cochlea?"
+  ],
+  "nextQuestion": "Does the original audio or an episode bibliography identify the other researchers?",
+  "sources": [
+    {
+      "title": "Georg von Békésy · Nobel lecture on hearing",
+      "url": "https://www.nobelprize.org/uploads/2018/06/bekesy-lecture.pdf"
+    },
+    {
+      "title": "Hudspeth and Corey · Sensitivity, polarity, and conductance change in the response of vertebrate hair cells to controlled mechanical stimuli",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/329282/"
+    }
+  ]
+}

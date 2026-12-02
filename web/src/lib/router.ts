@@ -11,7 +11,7 @@ import { useEffect, useLayoutEffect, useRef, useState, useTransition } from "rea
 
 /** Pack workspace tabs: the 2D studio graph (default), the Sacred Text inside the 3D Cosmos, books & shelf, and
  *  (Mahābhārata / Rāmāyaṇa only) the Karma Chains lens – curses, boons, vows, dharma conflicts traced verse by verse. */
-export type PackTab = "graph" | "3d" | "shelf" | "chains" | "sources";
+export type PackTab = "graph" | "3d" | "shelf" | "chains" | "sources" | "research";
 
 export type Route =
   | { view: "map"; hub?: string }
@@ -55,7 +55,7 @@ export function parse(loc: { pathname: string; search: string }): Route {
       }
       if (q.get("v")) r.locus = q.get("v")!;
       const tab = q.get("tab");
-      if (tab === "graph" || tab === "3d" || tab === "shelf" || tab === "chains" || tab === "sources") r.tab = tab;
+      if (tab === "graph" || tab === "3d" || tab === "shelf" || tab === "chains" || tab === "sources" || (tab === "research" && r.slug === "jack-kruse")) r.tab = tab;
       if (q.get("sel")) r.sel = q.get("sel")!;
       if (q.get("chain")) r.chain = q.get("chain")!;
       return r;

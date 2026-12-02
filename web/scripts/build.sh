@@ -16,6 +16,7 @@ fi
 export PYTHONUTF8=1
 echo "› compiling packs + bridges → web/public/data"
 node atelier/interviews.mjs
+node atelier/research.mjs
 node atelier/interview-pack.mjs
 uv run --frozen visvarupa validate build/interview-packs/jack-kruse
 uv run --frozen visvarupa compile packs build/interview-packs/jack-kruse --out web/public/data

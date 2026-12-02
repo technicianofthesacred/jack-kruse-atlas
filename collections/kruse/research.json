@@ -1,0 +1,239 @@
+[
+  {
+    "title": "When did the FDA approve Byetta?",
+    "videoId": "rcX4zLNY2J4",
+    "start": 1376.88,
+    "claim": "During a discussion of GLP-1 drugs, the transcript dates approval to 1995 and names the drug in the next cue as “Bayetta.”",
+    "assessment": "Date contradicted by the FDA record",
+    "explanation": "The product spelling is Byetta and its active ingredient is exenatide. FDA records give April 28, 2005, for US approval of the original application, NDA 21-773. That resolves the US approval date. The interviewer's question about how long the drug had been tested requires the earlier trial history.",
+    "sources": [
+      {
+        "title": "Original regulatory document · FDA approval letter for NDA 21-773",
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2005/021773_Byetta_approv.PDF"
+      },
+      {
+        "title": "Official notice · FDA verification of the Byetta regulatory review period, 2006",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2006-10-02/pdf/FR-2006-10-02.pdf#page=114"
+      }
+    ],
+    "nextQuestion": "When did the first human exenatide trial begin, and how long did the trials supporting the original approval follow participants?",
+    "id": "byetta-approval",
+    "researcher": "US Food and Drug Administration",
+    "term": "Byetta (exenatide)",
+    "plainLanguage": "A drug can be studied for years before regulators allow it to be marketed. Those dates answer different questions.",
+    "relatedConceptIds": [],
+    "reasoning": [
+      "The interview gives a product name, so its application number anchors the check. Two FDA records tie the same application to April 28, 2005, ten years after the date in the captions."
+    ],
+    "openQuestions": [
+      "When did the first human exenatide trial begin, and how long did the trials supporting the original approval follow participants?"
+    ],
+    "evidence": [
+      {
+        "sourceTitle": "Original regulatory document · FDA approval letter for NDA 21-773",
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2005/021773_Byetta_approv.PDF",
+        "year": 2005,
+        "question": "When did Byetta receive US marketing approval?",
+        "method": "Inspect the FDA action letter for NDA 21-773 and match the product, active ingredient and regulatory action.",
+        "result": "The approved product was Byetta (exenatide) injection. FDA’s action took effect on the date of the letter.",
+        "scope": "This is a regulatory decision about a specific US application. It gives no estimate of how long patients were followed in prior studies."
+      },
+      {
+        "sourceTitle": "Official notice · FDA verification of the Byetta regulatory review period, 2006",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2006-10-02/pdf/FR-2006-10-02.pdf#page=114",
+        "year": 2006,
+        "question": "Can the effective date be checked against a second formal record?",
+        "method": "In a Federal Register notice about the regulatory-review period, FDA checked the dates submitted for the product.",
+        "result": "FDA explicitly verified April 28, 2005 as the original approval date for NDA 21-773.",
+        "scope": "The notice checks administrative milestones. It does not compare drug efficacy."
+      }
+    ]
+  },
+  {
+    "title": "What did the Rockefeller team discover in 1994?",
+    "videoId": "rcX4zLNY2J4",
+    "start": 1390.799,
+    "claim": "The conversation places leptin's discovery at Rockefeller University in 1994.",
+    "assessment": "Year and institution supported for gene discovery",
+    "explanation": "On December 1, 1994, Yiying Zhang and colleagues published the identification of the mouse ob gene and its human counterpart. Positional cloning means tracing an inherited trait to a location in the genome and then identifying the gene there. This paper establishes the genetic discovery. Determining what the encoded protein does requires an experiment that measures its effects.",
+    "sources": [
+      {
+        "title": "Original research · Zhang and colleagues, Nature, 1994",
+        "url": "https://www.nature.com/articles/372425a0"
+      },
+      {
+        "title": "Contemporary institutional account · Rockefeller University, December 1, 1994",
+        "url": "https://www.rockefeller.edu/news/4733-rockefeller-researchers-clone-gene-for-obesity/"
+      },
+      {
+        "title": "Follow-up animal experiment · Halaas and colleagues, Science, 1995",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/7624777/"
+      }
+    ],
+    "nextQuestion": "What human evidence would be needed before applying a result in genetically leptin-deficient mice to common forms of obesity?",
+    "id": "leptin-gene-1994",
+    "researcher": "Yiying Zhang, Jeffrey Friedman and colleagues",
+    "term": "Leptin discovery",
+    "plainLanguage": "One experiment identified the instructions for making a hormone. A later experiment supplied that hormone to mice and measured what happened.",
+    "relatedConceptIds": [
+      "leptin"
+    ],
+    "reasoning": [
+      "The date and university fit the gene-cloning paper. A second team experiment answers the separate question of what the protein could do in particular mice. The 1994 result alone cannot answer that second question."
+    ],
+    "openQuestions": [
+      "What human evidence would be needed before applying a result in genetically leptin-deficient mice to common forms of obesity?"
+    ],
+    "evidence": [
+      {
+        "sourceTitle": "Original research · Zhang and colleagues, Nature, 1994",
+        "url": "https://www.nature.com/articles/372425a0",
+        "year": 1994,
+        "question": "Which gene was associated with the inherited obese phenotype in mice?",
+        "method": "The authors used positional cloning in mice and identified the corresponding human sequence.",
+        "result": "They identified the mouse ob gene and its human counterpart. The gene sequence suggested a protein with a signaling role.",
+        "scope": "Identifying a sequence establishes a candidate biological mechanism. It does not measure weight change after administering the protein.",
+        "namedAuthors": [
+          "Yiying Zhang",
+          "Jeffrey Friedman"
+        ]
+      },
+      {
+        "sourceTitle": "Contemporary institutional account · Rockefeller University, December 1, 1994",
+        "url": "https://www.rockefeller.edu/news/4733-rockefeller-researchers-clone-gene-for-obesity/",
+        "year": 1994,
+        "question": "Where and when was the work reported?",
+        "method": "Rockefeller University published a release alongside the Nature paper and identified the investigators and affiliation.",
+        "result": "The university’s December 1 announcement corroborates the group, location and publication timing.",
+        "scope": "This is the originating institution’s account of the same study, rather than independent replication."
+      },
+      {
+        "sourceTitle": "Follow-up animal experiment · Halaas and colleagues, Science, 1995",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/7624777/",
+        "year": 1995,
+        "question": "What happened when researchers supplied the encoded protein?",
+        "method": "Halaas and colleagues gave daily injections of recombinant OB protein to mice with different obesity-associated mutations.",
+        "result": "The ob/ob mice lost about 30% of their body weight over two weeks. The db/db mice did not respond to the treatment.",
+        "scope": "A treatment effect in these genetic mouse models does not establish an effect in an unselected human population.",
+        "namedAuthors": [
+          "J. L. Halaas"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Which melatonin did the researchers measure?",
+    "videoId": "luMHcGTAhA8",
+    "start": 446.8,
+    "claim": "In the Mike Maher interview, Kruse says blue light disrupts melatonin production inside mitochondria. He later mentions a 2017 paper without giving its author or title.",
+    "assessment": "Possible citation identified; specific mechanism unresolved",
+    "explanation": "Two experiments help separate the questions. Brainard's group exposed volunteers' eyes to selected wavelengths at night and measured melatonin in blood. Short wavelengths were especially effective at suppressing it. Suofu's group found that isolated mouse brain mitochondria could synthesize melatonin. The latter paper fits the topic and year, but the passage does not identify it uniquely. Neither experiment directly measured how blue light affects melatonin synthesis inside human skin mitochondria.",
+    "sources": [
+      {
+        "title": "Independent background experiment · Brainard and colleagues, human light exposure, 2001",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6763155/"
+      },
+      {
+        "title": "Possible 2017 reference · Suofu and colleagues, experiments on brain mitochondria",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5617277/"
+      }
+    ],
+    "nextQuestion": "Can the 2017 paper be identified from a title or author elsewhere in the recording or show notes? Which study directly measures mitochondrial melatonin synthesis under controlled light exposure in the tissue being discussed?",
+    "id": "light-mitochondrial-melatonin",
+    "researcher": "George Brainard and Yalikun Suofu",
+    "term": "Mitochondrial melatonin",
+    "plainLanguage": "A blood test measures circulating melatonin. A measurement inside mitochondria concerns one compartment inside a cell. A change in blood cannot tell us where in the body production changed.",
+    "relatedConceptIds": [
+      "melatonin",
+      "circadian-rhythms"
+    ],
+    "reasoning": [
+      "The speaker supplies a year and a topic. Suofu’s paper fits both, but several papers could fit. Linking two findings into the proposed mechanism would require direct measurements of light exposure and mitochondrial melatonin synthesis in the same relevant tissue."
+    ],
+    "openQuestions": [
+      "Can the 2017 paper be identified from a title or author elsewhere in the recording or show notes? Which study directly measures mitochondrial melatonin synthesis under controlled light exposure in the tissue being discussed?"
+    ],
+    "evidence": [
+      {
+        "sourceTitle": "Independent background experiment · Brainard and colleagues, human light exposure, 2001",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6763155/",
+        "year": 2001,
+        "question": "Which light wavelengths most strongly suppress nighttime circulating melatonin?",
+        "method": "Brainard and colleagues tested 72 healthy volunteers. They delivered light to the eyes at different wavelengths and intensities at night and measured plasma melatonin.",
+        "result": "Short-wavelength light was especially effective at suppressing circulating melatonin under these conditions.",
+        "scope": "The measured endpoint was circulating hormone. The study did not assay mitochondrial production in skin.",
+        "namedAuthors": [
+          "George Brainard"
+        ]
+      },
+      {
+        "sourceTitle": "Possible 2017 reference · Suofu and colleagues, experiments on brain mitochondria",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5617277/",
+        "year": 2017,
+        "question": "Can brain mitochondria themselves produce melatonin?",
+        "method": "Suofu and colleagues isolated mouse brain mitochondria, supplied a labelled serotonin precursor and measured conversion to melatonin.",
+        "result": "The isolated mitochondria produced labelled melatonin. The authors also investigated melatonin receptor signaling in mitochondria.",
+        "scope": "This biochemical preparation tests production capacity. It does not test skin exposure to blue light or show that such exposure prevents mitochondrial melatonin synthesis.",
+        "namedAuthors": [
+          "Yalikun Suofu"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Who is “Spenmark,” and what did the chamber experiment test?",
+    "videoId": "rcX4zLNY2J4",
+    "start": 611.519,
+    "claim": "The speakers mention a researcher called Henrik and describe laboratory evidence connecting ionization and the formation of particles in air. The automated captions give several spellings of his surname.",
+    "assessment": "Likely person identified; laboratory finding has a narrower scope",
+    "explanation": "Henrik Svensmark coauthored chamber experiments on aerosol nucleation, the formation of tiny particles from vapours. His name and research subject fit the passage. One experiment varied ionization in purified air and measured particle formation. Later CERN CLOUD work independently examined how ions and gases affect that process. Inferring changes in actual cloud cover or global temperature requires evidence about how often these particles grow into cloud-forming seeds in the atmosphere.",
+    "sources": [
+      {
+        "title": "Original research · Enghoff, Svensmark and colleagues, chamber experiment, 2008",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18785701/"
+      },
+      {
+        "title": "Independent chamber experiment · Kirkby and the CLOUD team, Nature, 2011",
+        "url": "https://www.nature.com/articles/nature10343"
+      }
+    ],
+    "nextQuestion": "What fraction of newly formed particles survive and grow large enough to seed cloud droplets under observed atmospheric conditions?",
+    "id": "svensmark-aerosol-nucleation",
+    "researcher": "Henrik Svensmark",
+    "term": "Ion-induced aerosol nucleation",
+    "plainLanguage": "An ion is electrically charged. It can help molecules gather into a tiny particle. That particle must grow much larger before water can condense on it to form a cloud droplet.",
+    "relatedConceptIds": [],
+    "reasoning": [
+      "The first name and experiment identify a likely surname behind the garbled caption. Both groups manipulated ionization and measured particles. Estimating a change in Earth’s climate would require additional observations across much larger scales."
+    ],
+    "openQuestions": [
+      "What fraction of newly formed particles survive and grow large enough to seed cloud droplets under observed atmospheric conditions?"
+    ],
+    "evidence": [
+      {
+        "sourceTitle": "Original research · Enghoff, Svensmark and colleagues, chamber experiment, 2008",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18785701/",
+        "year": 2008,
+        "question": "Does increasing ionization change the formation of stable particle clusters?",
+        "method": "Enghoff, Svensmark and colleagues varied ionization in purified air containing trace gases and compared the particle measurements with calculations.",
+        "result": "In this chamber, tenfold higher ionization coincided with roughly threefold faster production of stable clusters.",
+        "scope": "The outcome was cluster production in a controlled gas mixture. Cloud cover and temperature were outside the measurement.",
+        "namedAuthors": [
+          "Henrik Svensmark"
+        ]
+      },
+      {
+        "sourceTitle": "Independent chamber experiment · Kirkby and the CLOUD team, Nature, 2011",
+        "url": "https://www.nature.com/articles/nature10343",
+        "year": 2011,
+        "question": "Does a second chamber show ion-enhanced aerosol formation?",
+        "method": "Kirkby and colleagues varied gases and ionization under controlled conditions in the CERN CLOUD chamber.",
+        "result": "At ground-level cosmic-ray intensities, ions enhanced nucleation by a factor of two to over ten in certain tested conditions.",
+        "scope": "The magnitude depends on the gas mixture and ion supply. An effect in a chamber does not specify the size of a climate effect.",
+        "namedAuthors": [
+          "Jasper Kirkby"
+        ]
+      }
+    ]
+  }
+]
