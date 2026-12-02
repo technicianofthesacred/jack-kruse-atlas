@@ -17,7 +17,8 @@
       "CT7",
       "CT 7",
       "Cold Thermogenesis 7"
-    ]
+    ],
+    "topicConceptId": "thermogenesis"
   },
   "hall": {
     "title": "The Hall effect",
@@ -34,6 +35,15 @@
     "label": "NIST’s illustrated Hall experiment",
     "aliases": [
       "Hall effect"
+    ],
+    "graphConceptId": "hall-effect",
+    "semanticRelations": [
+      {
+        "predicate": "MEASURED_WITH",
+        "target": "voltage",
+        "source": "https://www.nist.gov/pml/nanoscale-device-characterization-division/popular-links/hall-effect/hall-effect",
+        "why": "A voltmeter measures the transverse Hall voltage across opposite edges of the sample."
+      }
     ]
   },
   "voltage": {
@@ -49,7 +59,7 @@
     "label": "See the contact geometry at NIST",
     "aliases": [
       "voltmeter",
-      "voltage"
+      "voltmeters"
     ]
   },
   "clock": {
@@ -69,7 +79,8 @@
       "internal day",
       "circadian rhythm",
       "circadian rhythms"
-    ]
+    ],
+    "graphConceptId": "circadian-rhythms"
   },
   "scn-vip": {
     "title": "SCN and VIP · how clocks keep time together",
@@ -113,6 +124,7 @@
       "clock"
     ],
     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2657421/",
-    "label": "Read the original study"
+    "label": "Read the original study",
+    "graphConceptId": "leptin"
   }
 }

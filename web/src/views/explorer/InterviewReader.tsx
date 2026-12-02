@@ -33,7 +33,7 @@ export default function InterviewReader({videoId,start}:{videoId:string;start?:s
 }
 
 function Reading({video,cues,concepts,locus}:{video:Video;cues:Cue[];concepts:Concept[];locus?:string}) {
-  const terms=useTermReader("interviews/kruse/reading-terms.json");
+  const terms=useTermReader("interviews/kruse/reading-terms.json",sel=>href({view:"explore",slug:"jack-kruse",sel}));
   const [query,setQuery]=useState("");
   const [offset,setOffset]=useState<number>();
   const prefix=locus?.startsWith("yt:"+video.id+".") ? "yt:"+video.id+"." : "yt:"+video.order+".";

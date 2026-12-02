@@ -4,13 +4,23 @@ import { Failure, useLoad } from "./common";
 
 interface Candidate {
   term: string;
+  reviewedId?: string;
   reasons: string[];
   inExplanations?: {termId: string; paragraph: number; text: string}[];
   mentions: {videoId: string; start: number; text: string}[];
 }
 interface Props {
   file: string;
+  ontologyFile: string;
+  graphHref: (id:string) => string;
+  videoTitle: (id:string) => string;
   transcriptHref: (videoId: string, start: number) => string;
+}
+
+interface AtlasTerm {
+  title:string;
+  nodeId:string;
+  neighbors:{nodeId:string; title:string; relation:string}[];
 }
 
 function timestamp(start: number) {
@@ -19,24 +29,33 @@ function timestamp(start: number) {
   return (minutes >= 60 ? Math.floor(minutes/60)+":"+String(minutes%60).padStart(2,"0") : minutes)+":"+String(seconds%60).padStart(2,"0");
 }
 
-export default function TermCandidates({ file, transcriptHref }: Props) {
+export default function TermCandidates({ file, ontologyFile, graphHref, videoTitle, transcriptHref }: Props) {
   const data = useLoad(file, () => getJSON<{candidates: Candidate[]}>(file));
+  const ontology = useLoad(ontologyFile, () => getJSON<Record<string, AtlasTerm>>(ontologyFile));
+  const [scope,setScope] = useState<"atlas"|"all">("atlas");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(0);
   const [selected, setSelected] = useState("");
   const [mentionPage, setMentionPage] = useState(0);
   const results = useMemo(() => {
     const term = query.trim().toLowerCase();
-    return (data.data?.candidates ?? []).filter(c => c.term.toLowerCase().includes(term));
-  }, [data.data, query]);
+    const candidates = data.data?.candidates ?? [];
+    const detected = new Set(candidates.map(c=>c.reviewedId));
+    const curated:Candidate[] = Object.entries(ontology.data ?? {}).filter(([id])=>!detected.has(id)).map(([id,node])=>({
+      reviewedId:id, term:node.title, reasons:["Introduced as a follow-up in a reviewed explanation."], mentions:[]
+    }));
+    return [...candidates,...curated].filter(c => (scope==="all" || c.reviewedId) && c.term.toLowerCase().includes(term));
+  }, [data.data, ontology.data, query, scope]);
   if (data.error) return <Failure what="the unfamiliar-term index" error={data.error}/>;
   if (!data.data) return <p role="status">Finding unfamiliar terms…</p>;
   const chunk = results.slice(page * 8, (page + 1) * 8);
   const candidate = chunk.find(c => c.term === selected) ?? chunk[0];
+  const entry = candidate?.reviewedId ? ontology.data?.[candidate.reviewedId] : undefined;
   const pages = Math.ceil(results.length / 8);
   const changePage = (p:number) => {setPage(p); setSelected(""); setMentionPage(0);};
   return <section aria-label="Unfamiliar terms">
     <div className="research-tools"><label>Find a term <input type="search" value={query} onChange={e=>{setQuery(e.target.value);changePage(0);}}/></label>
+      <div className="research-modes" role="group" aria-label="Term scope">{(["atlas","all"] as const).map(value=><button className="btn" key={value} aria-pressed={scope===value} onClick={()=>{setScope(value);changePage(0);}}>{value==="atlas"?"In the graph":"All discoveries"}</button>)}</div>
       <span role="status">{results.length} {results.length === 1 ? "term" : "terms"}</span></div>
     {candidate && <div className="research-grid">
       <nav className="research-list" aria-label="Term candidates">
@@ -45,13 +64,18 @@ export default function TermCandidates({ file, transcriptHref }: Props) {
           <span>{page+1} / {pages}</span><button className="btn" disabled={page+1>=pages} onClick={()=>changePage(page+1)}>Next</button></div>}
       </nav>
       <article className="research-detail">
-        <h3>{candidate.term}</h3><h4>Why this term surfaced</h4>
+        <h3>{candidate.term}</h3>
+        {entry ? <section aria-label="Where in the atlas">
+          <a className="btn" href={graphHref(entry.nodeId)}>Locate {candidate.term} in the graph →</a>
+          {entry.neighbors.length>0 && <><h4>Connected in the atlas</h4><ul>{entry.neighbors.map(n=><li key={n.relation+n.nodeId}>{n.relation.replaceAll("_"," ").toLowerCase()} · <a href={graphHref(n.nodeId)}>{n.title}</a></li>)}</ul></>}
+        </section> : <p>{candidate.reviewedId ? ontology.error ? "Graph location unavailable." : "Loading graph location…" : "Awaiting review for inclusion in the graph."}</p>}
+        <h4>Why this term surfaced</h4>
         <ul>{candidate.reasons.map(reason=><li key={reason}>{reason}</li>)}</ul>
         {candidate.inExplanations?.map(origin=><section className="research-mention" key={origin.termId+"-"+origin.paragraph}>
-          <h4>From the explanation of {origin.termId} · paragraph {origin.paragraph+1}</h4><p>{origin.text}</p>
+          <h4>From the explanation of {ontology.data?.[origin.termId] ? <a href={graphHref(ontology.data[origin.termId].nodeId)}>{ontology.data[origin.termId].title}</a> : origin.termId} · paragraph {origin.paragraph+1}</h4><p>{origin.text}</p>
         </section>)}
         {candidate.mentions.slice(mentionPage*4,(mentionPage+1)*4).map((m,i)=><section className="research-mention" key={i}>
-          <p>{m.text}</p><a href={transcriptHref(m.videoId,m.start)}>Read the transcript at {timestamp(m.start)} →</a></section>)}
+          <p>{m.text}</p><a href={transcriptHref(m.videoId,m.start)}>{videoTitle(m.videoId)} · {timestamp(m.start)} →</a></section>)}
         {candidate.mentions.length > 4 && <nav className="research-pages" aria-label="Term passages">
           <button className="btn" disabled={mentionPage===0} onClick={()=>setMentionPage(mentionPage-1)}>Earlier passages</button>
           <button className="btn" disabled={(mentionPage+1)*4>=candidate.mentions.length} onClick={()=>setMentionPage(mentionPage+1)}>More passages</button></nav>}

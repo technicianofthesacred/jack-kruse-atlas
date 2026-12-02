@@ -19,7 +19,8 @@ export function ReadingTerms({text,onTerm,matcher}:{text:string;onTerm:(id:strin
   if(!matcher)return <>{text}</>;
   return <>{text.split(matcher.pattern).map((word,i)=>i%2?<button className="reading-term" key={i} onClick={()=>onTerm(matcher.ids.get(word.toLowerCase())!)}>{word}</button>:word)}</>;
 }
-export function useTermReader(file:string){
+export function useTermReader(file:string, graphHref?:(id:string)=>string){
+  const places=useLoad(graphHref?file.replace(/[^/]+$/,"term-ontology.json"):null,()=>getJSON<Record<string,{nodeId:string}>>(file.replace(/[^/]+$/,"term-ontology.json")));
   const {data:entries}=useLoad(file,()=>getJSON<Entries>(file));
   const matcher=useMemo(()=>makeMatcher(entries),[entries]);
   const [trail,setTrail]=useState<string[]>([]);
@@ -28,6 +29,6 @@ export function useTermReader(file:string){
   useEffect(()=>{if(key && !ref.current?.open)ref.current?.showModal();},[key]);
   const entry=key && entries?.[key];
   return {matcher,open:(k:string)=>setTrail([k]),dialog:<dialog className="term-reader" ref={ref} aria-label="Concept explanation" onClose={()=>setTrail([])}>
-    {entry && entries && <><nav><button className="btn" onClick={()=>ref.current?.close()}>Return to passage</button>{trail.length>1 && <button className="btn" onClick={()=>setTrail(trail.slice(0,-1))}>Previous concept</button>}</nav><h2>{entry.title}</h2>{entry.paragraphs.map(p=><p key={p}>{p}</p>)}<a href={entry.source} target="_blank" rel="noreferrer">{entry.label} ↗</a><h3>Follow the idea</h3>{entry.next.map(k=><button key={k} className="btn" onClick={()=>{setTrail([...trail,k]);ref.current?.scrollTo(0,0)}}>{entries[k].title} →</button>)}</>}
+    {entry && entries && <><nav><button className="btn" onClick={()=>ref.current?.close()}>Return to passage</button>{trail.length>1 && <button className="btn" onClick={()=>setTrail(trail.slice(0,-1))}>Previous concept</button>}</nav><h2>{entry.title}</h2>{key && places.data?.[key] && graphHref && <a onClick={()=>ref.current?.close()} href={graphHref(places.data[key].nodeId)}>Locate in graph →</a>}{entry.paragraphs.map(p=><p key={p}>{p}</p>)}<a href={entry.source} target="_blank" rel="noreferrer">{entry.label} ↗</a><h3>Follow the idea</h3>{entry.next.map(k=><button key={k} className="btn" onClick={()=>{setTrail([...trail,k]);ref.current?.scrollTo(0,0)}}>{entries[k].title} →</button>)}</>}
   </dialog>};
 }

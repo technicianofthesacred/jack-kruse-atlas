@@ -89,11 +89,82 @@ for (const dossier of read('research.json')) {
     edges.push({s:id, p:'EXPLORES_CONCEPT', t, why:dossier.explanation, basis:'editorial', status:'approved', prov});
   }
 }
+// Reviewed definitions form a separate editorial corpus. A learning link cites
+// its written entry; it never inherits a transcript timestamp as evidence.
+const dictionary = read('reading-terms.json');
+const reviewed = new Map(read('term-candidates.json').candidates.filter(c => c.reviewedId).map(c => [c.reviewedId,c]));
+const termGraph = {}, glossaryUnits = [], glossaryPassages = [], editorial = new Map();
+const recordingSources = sources.map(s => s.id);
+const glossarySource = 'src:reader-glossary';
+sources.push({id:glossarySource, role:'gloss', lang:'en', title:'Atlas reader explanations',
+  licence:'Atlas editorial text', redistribute:true});
+const titleOf = id => nodes.find(n => n.id === id)?.label;
+for (const [termId, entry] of Object.entries(dictionary)) {
+  const nodeId = entry.graphConceptId ? conceptId(entry.graphConceptId) : 'kruse:term/' + termId;
+  const unit = termId.replaceAll('-','');
+  assert.ok(/^[a-z][a-z0-9]*$/.test(unit) && !glossaryUnits.some(u=>u.path===unit), 'Invalid glossary unit '+unit);
+  assert.ok(entry.paragraphs.length && entry.source);
+  glossaryUnits.push({path:unit,n:entry.paragraphs.length,name:entry.title});
+  entry.paragraphs.forEach((en,i)=>glossaryPassages.push({locus:'gl:'+unit+'.'+(i+1),en,props:{termId,paragraph:i}}));
+  const prov = [{locus:'gl:'+unit+'.1',src:glossarySource,cite:entry.source}];
+  editorial.set(termId,prov);
+  if (entry.graphConceptId) assert.ok(titleOf(nodeId),'Unknown canonical concept '+nodeId);
+  else nodes.push({id:nodeId,kind:'term',label:entry.title,desc:entry.paragraphs[0],basis:'editorial',status:'approved',prov});
+  const graph = termGraph[termId] = {termId,nodeId,title:entry.title,neighbors:[],mentions:[]};
+  const records = new Map();
+  for (const mention of reviewed.get(termId)?.mentions ?? []) {
+    const video = videos.get(mention.videoId);
+    const cue = video?.track[video.times.get(mention.start)];
+    assert.ok(cue,'Missing term mention anchor '+termId);
+    const item = evidence({...mention,end:cue.end});
+    graph.mentions.push({videoId:mention.videoId,start:mention.start,locus:item.locus,videoTitle:titleOf(video.id)});
+    if (!records.has(video.id)) records.set(video.id,[]);
+    records.get(video.id).push(item);
+  }
+  for (const [record,prov] of records) {
+    edges.push({s:record,p:'MENTIONS_TERM',t:nodeId,basis:'adapter',status:'auto',why:'Caption matches a reviewed spelling.',prov});
+    graph.neighbors.push({nodeId:record,title:titleOf(record),relation:'Mentioned in'});
+  }
+}
+for (const [id,entry] of Object.entries(dictionary)) {
+  const from = termGraph[id];
+  for (const next of entry.next) {
+    const to = termGraph[next];
+    assert.ok(to,'Dangling glossary branch '+next);
+    edges.push({s:from.nodeId,p:'FOLLOW_UP_READING',t:to.nodeId,why:'The reviewed explanation lists this follow-up reading.',
+      prov:editorial.get(id),basis:'editorial',status:'approved'});
+    from.neighbors.push({nodeId:to.nodeId,title:to.title,relation:'Follow-up reading'});
+    to.neighbors.push({nodeId:from.nodeId,title:from.title,relation:'Introduced from'});
+  }
+  for (const claim of entry.semanticRelations ?? []) {
+    const to = termGraph[claim.target];
+    assert.ok(to && claim.predicate === 'MEASURED_WITH' && claim.why && /^https:\/\//.test(claim.source),'Invalid measurement relation '+id);
+    const prov = editorial.get(id).map(p=>({...p,cite:claim.source}));
+    edges.push({s:from.nodeId,p:claim.predicate,t:to.nodeId,why:claim.why,prov,basis:'editorial',status:'approved'});
+    const attribution = {source:claim.source,why:claim.why};
+    from.neighbors.push({nodeId:to.nodeId,title:to.title,relation:'Measured with',...attribution});
+    to.neighbors.push({nodeId:from.nodeId,title:from.title,relation:'Used to measure',...attribution});
+  }
+  if (entry.topicConceptId) {
+    const topic = conceptId(entry.topicConceptId);
+    assert.ok(titleOf(topic),'Unknown essay topic '+topic);
+    edges.push({s:from.nodeId,p:'ESSAY_ON',t:topic,why:entry.paragraphs[0],prov:editorial.get(id),basis:'editorial',status:'approved'});
+    from.neighbors.push({nodeId:topic,title:titleOf(topic),relation:'Essay in this topic'});
+  }
+}
+writeFileSync(join(input,'term-ontology.json'),JSON.stringify(termGraph)+'\n');
+write('corpus/gl.structure.json',{corpus:'gl',levels:['entry','paragraph'],units:glossaryUnits});
+write('corpus/gl/passages.jsonl',glossaryPassages,true);
 write('manifest.json', {contract:'visvarupa.pack/1',id:'kruse',slug:'jack-kruse',version:'1',title:{en:'Dr. Jack Kruse'},
   tradition:'interviews',thesis:'Explore the concepts, cited works and recordings in Jack Kruse’s interviews.',
-  corpora:[{id:'yt',title:'Interview recordings',edition:'YouTube editions',levels:['recording','cue'],structure:'corpus/yt.structure.json',passages:'corpus/yt',sources:sources.map(s=>s.id)}],
+  corpora:[{id:'yt',title:'Interview recordings',edition:'YouTube editions',levels:['recording','cue'],structure:'corpus/yt.structure.json',passages:'corpus/yt',sources:recordingSources},
+    {id:'gl',title:'Reviewed term explanations',edition:'Atlas glossary',levels:['entry','paragraph'],structure:'corpus/gl.structure.json',passages:'corpus/gl',sources:[glossarySource]}],
   sources,licence:{data:'Original contributors retain their rights'},ui:{short:'Jack Kruse',order:10,accent:'#71BDAE',accent_light:'#246C63'}});
-write('ontology.json',{extends:'core',kinds:{recording:{},research:{}},predicates:{
+write('ontology.json',{extends:'core',kinds:{recording:{},research:{},term:{}},predicates:{
+  MEASURED_WITH:{domain:['term','concept'],range:['term','concept'],group:'semantic'},
+  MENTIONS_TERM:{domain:['recording'],range:['concept','term'],group:'semantic'},
+  FOLLOW_UP_READING:{domain:['concept','term'],range:['concept','term'],group:'semantic'},
+  ESSAY_ON:{domain:['term'],range:['concept'],group:'semantic'},
   DISCUSSES:{domain:['recording','verse'],range:['concept'],group:'semantic'},
   REVIEWS_PASSAGE_FROM:{domain:['research'],range:['recording'],group:'semantic'},
   EXPLORES_CONCEPT:{domain:['research'],range:['concept'],group:'semantic'},

@@ -7,6 +7,7 @@ import { loadIndex } from "../lib/data";
 import type { Route } from "../lib/router";
 import NotFound, { nearestIn } from "../pages/NotFound";
 import "./explorer.css";
+import {GlossaryPassage} from "./explorer/TermLocation";
 import InterviewReader from "./explorer/InterviewReader";
 import BookView from "./explorer/Book";
 import Canon from "./explorer/Canon";
@@ -20,6 +21,7 @@ export default function Explorer({ route }: { route: Route }) {
   if (route.view !== "explore") return null;
   const { slug, book, focus, read, locus } = route;
   if (!slug) return <Canon />;
+  if (slug === "jack-kruse" && read && locus?.startsWith("gl:")) return <GlossaryPassage locus={locus}/>;
   if (slug === "jack-kruse" && read) return <InterviewReader key={read+"|"+locus} videoId={read} start={locus} />;
   if (slug === "jack-kruse" && focus && !focus.startsWith("kruse:")) return <LegacyConcept id={focus} />;
   // a Sacred Text the canon does not hold is a 404 (with the nearest texts), not a raw "could not load" error

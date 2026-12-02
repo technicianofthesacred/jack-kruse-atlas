@@ -1,4 +1,5 @@
 import { getJSON } from "../../lib/data";
+import {TermLocation} from "./TermLocation";
 import TopicReading from "./TopicReading";
 import { href } from "../../lib/router";
 import { useLoad } from "./common";
@@ -39,13 +40,14 @@ export default function InterviewEvidence({ id }: { id: string }) {
   );
 
   const concept = data.concepts.find(item => "kruse:concept/" + item.id === id);
-  if (!concept) return null;
+  if (!concept) return id.startsWith("kruse:term/") ? <TermLocation node={id}/> : null;
   const dossiers = research.data?.filter(r=>r.relatedConceptIds?.some(key=>key === concept.id || key === id));
 
 
   return (
     <div className="stack">
       <p>{concept.definition}</p>
+      <TermLocation node={id}/>
       <TopicReading key={concept.id} id={concept.id}/>
       {!!dossiers?.length && <section><h4>Research dossiers</h4><ul>{dossiers.map(d=><li key={d.id}>
         <a className="ex-linkbtn" href={href({view:"explore",slug,tab:"research",sel:"research:"+d.id})}>{d.title} →</a>

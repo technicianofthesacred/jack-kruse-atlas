@@ -105,7 +105,7 @@ export default function InterviewResearch({dossierId}:{dossierId?:string}) {
       <button className="btn" aria-pressed={mode==="leads"} onClick={()=>{setMode("leads");reset();setQuery("");}}>Research leads ({discovery.candidates.length})</button>
       <button className="btn" aria-pressed={mode==="terms"} onClick={()=>setMode("terms")}>Unfamiliar terms</button></div>
       {mode!=="terms" && <input aria-label={inChecks?"Search source checks":"Search research leads"} type="search" placeholder={inChecks?"Search claims and sources":"Search terms and references"} value={query} onChange={e=>{setQuery(e.target.value);reset();}}/>}</div>
-    {mode==="terms" ? <TermCandidates file={base+"term-candidates.json"} transcriptHref={(videoId,start)=>href({...pack,read:videoId,locus:String(start)})}/> : <>
+    {mode==="terms" ? <TermCandidates file={base+"term-candidates.json"} ontologyFile={base+"term-ontology.json"} graphHref={sel=>href({...pack,sel})} videoTitle={id=>videos.get(id)?.title ?? id} transcriptHref={(videoId,start)=>href({...pack,read:videoId,locus:String(start)})}/> : <>
     {!inChecks && <p className="small muted">Automatically identified across {discovery.coverage.videos} recordings. Use the surrounding speech to verify names and meanings.</p>}
     {slice.length===0 ? <p role="status">No matching entries.</p> : <div className="research-grid">
       <nav className="research-list" aria-label={inChecks?"Source checks":"Research leads"}>{slice.map(item=><button key={item.id} aria-current={item.id===id?"true":undefined} onClick={()=>{setSelected(item.id);setMentionPage(0);}}><strong>{item.title}</strong><small>{item.meta}</small></button>)}

@@ -22,7 +22,7 @@ test('the index, search API, layout, and universe share the compiled interview e
   assert.equal(matches.length, 1);
   assert.equal(matches[0].hash, hash);
   const graph = packFile('fullgraph.json'), entities = packFile('entities.json').rows;
-  assert.equal(graph.nodes.length, source.videos.length + source.concepts.length + dossiers.length);
+  assert.equal(graph.nodes.length, source.videos.length + source.concepts.length + dossiers.length + Object.values(read('interviews/kruse/term-ontology.json')).filter(t=>t.nodeId.startsWith('kruse:term/')).length);
   for (const d of dossiers) assert.ok(entities.some(row => row[0] === 'kruse:research/' + d.id && row[1] === d.title));
   assert.deepEqual(graph.labels, entities.map(r => r[1]));
   const universe = read('universe-3d.json');
@@ -33,7 +33,7 @@ test('the index, search API, layout, and universe share the compiled interview e
   const apiPack = api.packs.find(p => p.slug === slug);
   assert.deepEqual(api.ents.slice(apiPack.offset,apiPack.offset+apiPack.n).map(r=>r[0]), entities.map(r=>r[0]));
   const register = read('atelier.json').packs.find(p => p.slug === slug);
-  assert.equal(register.sources.length, source.videos.length);
+  assert.equal(register.sources.length, source.videos.length + 1);
 });
 
 test('graph evidence and source moments resolve to the original recording cues', () => {
@@ -69,6 +69,7 @@ test('graph evidence and source moments resolve to the original recording cues',
   for(let i=0;i<manifest.prov_buckets;i++) for (const edge of Object.values(packFile('prov/' + i + '.json'))) {
     assert.ok(edge.prov.length);
     for(const p of edge.prov) {
+      if (p.locus.startsWith('gl:')) {assert.equal(p.src,'src:reader-glossary');continue;}
       const [unit,n] = p.locus.slice(3).split('.');
       assert.ok(tracks.get(unit)[Number(n)-1].text);
     }
@@ -105,5 +106,22 @@ test('a reviewed attribution retains its original cue, papers, methods, inferenc
       assert.ok(assessment.method && assessment.result && assessment.scope);
     }
     assert.ok(graph.nodes.some(n=>n.id==='youtube:'+dossier.videoId+'@'+dossier.start));
+  }
+});
+
+test('reviewed terms reuse canonical nodes and distinguish transcript from editorial provenance',()=>{
+  const terms=read('interviews/kruse/term-ontology.json');
+  assert.equal(terms.hall.nodeId,'kruse:concept/hall-effect');
+  assert.equal(terms.ct7.nodeId,'kruse:term/ct7');
+  const native=join(root,'build/interview-packs',slug);
+  const rows=file=>readFileSync(join(native,file),'utf8').trim().split('\n').map(line=>JSON.parse(line));
+  const edges=rows('edges/relationships.jsonl');
+  const loci=new Set(rows('corpus/gl/passages.jsonl').map(p=>p.locus));
+  const measurement=edges.find(e=>e.s===terms.hall.nodeId && e.p==='MEASURED_WITH' && e.t===terms.voltage.nodeId);
+  assert.ok(measurement?.prov.some(p=>loci.has(p.locus) && p.cite.includes('nist.gov')));
+  for(const term of Object.values(terms)) {
+    assert.ok(packFile('entities.json').rows.some(row=>row[0]===term.nodeId));
+    for(const m of term.mentions) assert.ok(edges.some(e=>e.p==='MENTIONS_TERM' && e.t===term.nodeId && e.prov.some(p=>p.locus===m.locus)));
+    for(const n of term.neighbors.filter(n=>n.relation==='Follow-up reading')) assert.ok(edges.some(e=>e.s===term.nodeId && e.t===n.nodeId && e.p==='FOLLOW_UP_READING' && e.prov.every(p=>loci.has(p.locus))));
   }
 });
