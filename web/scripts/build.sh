@@ -17,7 +17,8 @@ export PYTHONUTF8=1
 echo "› compiling packs + bridges → web/public/data"
 node atelier/interviews.mjs
 node atelier/topic-readings.mjs
-cp collections/kruse/{thermogenesis-account,ct7-essay}.json web/public/data/interviews/kruse/
+cp collections/kruse/{thermogenesis-account,ct7-essay,reading-terms}.json web/public/data/interviews/kruse/
+node atelier/term-discovery.mjs web/public/data/interviews/kruse/index.json collections/kruse/reading-terms.json web/public/data/interviews/kruse/term-candidates.json
 node atelier/research.mjs
 node atelier/interview-pack.mjs
 uv run --frozen visvarupa validate build/interview-packs/jack-kruse
@@ -38,7 +39,7 @@ cp build/interview-packs/jack-kruse/interview-loci.json web/public/data/jack-kru
 # Project the source manifests through Atelier before packaging the site.
 if [[ ! -d node_modules/@mnstry/atelier ]]; then npm ci --include=dev; fi
 npm run build:atelier
-node --test atelier/interview-pack.test.mjs
+node --test atelier/interview-pack.test.mjs atelier/term-discovery.test.mjs
 
 cd web
 # Run the pnpm pinned in web/package.json "packageManager" (the lockfile needs it), not whatever pnpm the host

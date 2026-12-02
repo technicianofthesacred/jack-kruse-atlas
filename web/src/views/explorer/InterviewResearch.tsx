@@ -3,6 +3,7 @@ import { getJSON } from "../../lib/data";
 import { href } from "../../lib/router";
 import { Failure, useLoad } from "./common";
 import "./research.css";
+import TermCandidates from "./TermCandidates";
 
 interface Mention {videoId: string; start: number; end: number; excerpt: string}
 interface Candidate {id: string; title: string; kind: string; status: string; mentionCount: number; mentions: Mention[]; dossierIds?:string[]}
@@ -73,7 +74,7 @@ export default function InterviewResearch({dossierId}:{dossierId?:string}) {
   const data=useLoad("kruse-research",()=>Promise.all([
     getJSON<Research[]>(base+"research.json"), getJSON<Discovery>(base+"discovery.json"), getJSON<{videos: Video[]}>(base+"index.json")
   ]));
-  const [mode,setMode]=useState<"checks"|"leads">("checks");
+  const [mode,setMode]=useState<"checks"|"leads"|"terms">(() => new URLSearchParams(location.search).get("sel")==="terms" ? "terms" : "checks");
   const [query,setQuery]=useState("");
   const [page,setPage]=useState(0);
   const [selected,setSelected]=useState("");
@@ -101,8 +102,10 @@ export default function InterviewResearch({dossierId}:{dossierId?:string}) {
       <p>Follow a claim to its original source, or investigate a reference from the transcript.</p></header>
     <div className="research-tools"><div role="group" aria-label="Research material" className="research-modes">
       <button className="btn" aria-pressed={inChecks} onClick={()=>{setMode("checks");reset();setQuery("");}}>Source checks ({checks.length})</button>
-      <button className="btn" aria-pressed={!inChecks} onClick={()=>{setMode("leads");reset();setQuery("");}}>Research leads ({discovery.candidates.length})</button></div>
-      <input aria-label={inChecks?"Search source checks":"Search research leads"} type="search" placeholder={inChecks?"Search claims and sources":"Search terms and references"} value={query} onChange={e=>{setQuery(e.target.value);reset();}}/></div>
+      <button className="btn" aria-pressed={mode==="leads"} onClick={()=>{setMode("leads");reset();setQuery("");}}>Research leads ({discovery.candidates.length})</button>
+      <button className="btn" aria-pressed={mode==="terms"} onClick={()=>setMode("terms")}>Unfamiliar terms</button></div>
+      {mode!=="terms" && <input aria-label={inChecks?"Search source checks":"Search research leads"} type="search" placeholder={inChecks?"Search claims and sources":"Search terms and references"} value={query} onChange={e=>{setQuery(e.target.value);reset();}}/>}</div>
+    {mode==="terms" ? <TermCandidates file={base+"term-candidates.json"} transcriptHref={(videoId,start)=>href({...pack,read:videoId,locus:String(start)})}/> : <>
     {!inChecks && <p className="small muted">Automatically identified across {discovery.coverage.videos} recordings. Use the surrounding speech to verify names and meanings.</p>}
     {slice.length===0 ? <p role="status">No matching entries.</p> : <div className="research-grid">
       <nav className="research-list" aria-label={inChecks?"Source checks":"Research leads"}>{slice.map(item=><button key={item.id} aria-current={item.id===id?"true":undefined} onClick={()=>{setSelected(item.id);setMentionPage(0);}}><strong>{item.title}</strong><small>{item.meta}</small></button>)}
@@ -115,6 +118,6 @@ export default function InterviewResearch({dossierId}:{dossierId?:string}) {
         <DossierLinks ids={candidate.dossierIds} checks={checks}/>
         {candidate.mentions.slice(mentionPage*perPage,(mentionPage+1)*perPage).map(m=><section className="research-mention" key={m.videoId+"-"+m.start}><p>{m.excerpt}</p>{videos.has(m.videoId) && <SourceCue video={videos.get(m.videoId)!} start={m.start}/>}</section>)}
         <Pager page={mentionPage} total={candidate.mentions.length} label="Mention pages" change={setMentionPage}/></>}</article>
-    </div>}
+    </div>}</>}
   </section>;
 }

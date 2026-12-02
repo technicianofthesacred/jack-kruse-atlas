@@ -15,8 +15,8 @@ const clock=(seconds:number)=>new Date(Math.floor(seconds)*1000).toISOString().s
 const watch=(id:string,start:number)=>"https://www.youtube.com/watch?v="+id+"&t="+Math.floor(start)+"s";
 
 export default function TopicReading({id}:{id:string}) {
-  const terms=useTermReader();
-  const explain=(text:string)=><ReadingTerms text={text} onTerm={terms.open}/>;
+  const terms=useTermReader("interviews/kruse/reading-terms.json");
+  const explain=(text:string)=><ReadingTerms text={text} onTerm={terms.open} matcher={terms.matcher}/>;
   const [tab,setTab]=useState<Tab>("Recordings");
   const [video,setVideo]=useState("");
   const topic=useLoad(id,()=>getJSON<Topic>("interviews/kruse/topics/"+id+".json"));

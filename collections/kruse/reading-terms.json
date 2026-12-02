@@ -1,0 +1,118 @@
+{
+  "ct7": {
+    "title": "CT7 · Cold Thermogenesis 7",
+    "paragraphs": [
+      "CT7 is shorthand for the seventh essay in Jack Kruse’s Cold Thermogenesis series. Thermogenesis means producing heat. Shivering on a cold day is one familiar example: contracting muscles release heat.",
+      "Kruse gives the essay a broader question. Imagine two people eating breakfast at the same wall-clock time. One has just woken after a normal night, while the other has worked overnight. The hour matches, but the meal can land at different points in their internal day. That is the kind of timing difference he wants readers to notice.",
+      "The essay follows light, meals and temperature through a day. Kruse then proposes that winter cold can change which signals dominate the body’s timing. In his introductory recording, he assigns the cold-exposure protocol and this essay separately."
+    ],
+    "next": [
+      "clock",
+      "hall",
+      "leptin"
+    ],
+    "source": "https://jackkruse.com/cold-thermogenesis-7/",
+    "label": "Kruse’s CT7 essay",
+    "aliases": [
+      "CT7",
+      "CT 7",
+      "Cold Thermogenesis 7"
+    ]
+  },
+  "hall": {
+    "title": "The Hall effect",
+    "paragraphs": [
+      "Picture a thin strip carrying electric current along its length. Put a magnet above it so the field passes through the strip. Moving electric charges feel a sideways force. A small imbalance develops between the two edges. A voltmeter connected across those edges can detect it.",
+      "Try a prediction: keep the current flowing the same way and flip the magnet. The sideways force reverses, so the voltage across the edges changes sign. That reversal is one way to recognize the effect in a measurement.",
+      "Kruse invokes this effect while discussing cold exposure. Cooling a body and detecting a Hall voltage are different observations. To connect them experimentally, you would need to identify the current and magnetic field in the proposed tissue, measure the sideways voltage, and show how changing it changes heat production. The cited interview passage supplies the proposed connection; those measurements remain open."
+    ],
+    "next": [
+      "voltage",
+      "ct7"
+    ],
+    "source": "https://www.nist.gov/pml/nanoscale-device-characterization-division/popular-links/hall-effect/hall-effect",
+    "label": "NIST’s illustrated Hall experiment",
+    "aliases": [
+      "Hall effect"
+    ]
+  },
+  "voltage": {
+    "title": "What does a voltmeter measure?",
+    "paragraphs": [
+      "Voltage is a difference in electrical potential: it tells you how much energy per unit charge is associated with moving between two points. A voltmeter uses two contacts because the difference depends on which points you compare.",
+      "In the Hall experiment, the current runs along the strip. Place the contacts on opposite side edges at the same distance along it. That sideways measurement is what lets you pick up the charge imbalance caused by the magnetic field."
+    ],
+    "next": [
+      "hall"
+    ],
+    "source": "https://www.nist.gov/pml/nanoscale-device-characterization-division/popular-links/hall-effect/hall-effect",
+    "label": "See the contact geometry at NIST",
+    "aliases": [
+      "voltmeter",
+      "voltage"
+    ]
+  },
+  "clock": {
+    "title": "What is an internal day?",
+    "paragraphs": [
+      "A circadian rhythm is a change that repeats roughly every 24 hours. Your internal day refers to the phase of that rhythm. Clock time on a wall cannot, by itself, tell you someone’s biological phase.",
+      "In a human experiment, researchers scheduled sleep and meals on repeating 28-hour days. The schedule moved out of step with participants’ internal rhythms. Hormone and glucose measurements then differed depending on how the schedule lined up. This gives the breakfast example a measurable meaning."
+    ],
+    "next": [
+      "ct7",
+      "scn-vip",
+      "entrainment"
+    ],
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2657421/",
+    "label": "Read the human timing experiment",
+    "aliases": [
+      "internal day",
+      "circadian rhythm",
+      "circadian rhythms"
+    ]
+  },
+  "scn-vip": {
+    "title": "SCN and VIP · how clocks keep time together",
+    "aliases": [
+      "suprachiasmatic nucleus",
+      "vasoactive intestinal peptide",
+      "SCN"
+    ],
+    "paragraphs": [
+      "The suprachiasmatic nucleus (SCN) is a cluster of clock cells in the brain. Vasoactive intestinal peptide (VIP) is one of the chemical messages those cells exchange. Sara Aton and colleagues recorded individual neurons from mice missing VIP or its receptor. Many cells lost their daily firing rhythm. Others still cycled but drifted apart. This explains why the essay gives a messenger between cells so much attention."
+    ],
+    "next": [
+      "entrainment"
+    ],
+    "source": "https://doi.org/10.1038/nn1419",
+    "label": "Read the original study"
+  },
+  "entrainment": {
+    "title": "Entrainment · which tissue follows the temperature?",
+    "aliases": [
+      "entrainment"
+    ],
+    "paragraphs": [
+      "Entrainment means that a repeating external signal brings a rhythm into step. Ethan Buhr and colleagues varied the temperature of cultured mouse tissues. Clocks in peripheral tissues followed the temperature cycle, while the intact adult SCN resisted it. Temperature can therefore carry timing information to an organ even when its effect on the brain’s central clock differs. This experiment used isolated tissues and leaves open Kruse’s question about skin cooling in people."
+    ],
+    "next": [
+      "clock"
+    ],
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3625727/",
+    "label": "Read the original study"
+  },
+  "leptin": {
+    "title": "Leptin and biological time · what meal timing changes",
+    "aliases": [
+      "leptin"
+    ],
+    "paragraphs": [
+      "Frank Scheer and colleagues scheduled ten adults to eat and sleep on recurring 28-hour days. This gradually moved their activities out of step with their internal clocks. When the mismatch was about twelve hours, average leptin was lower and glucose was higher despite an increase in insulin. This lets you follow the essay’s connection between appetite and timing back to a human experiment. The researchers manipulated schedules and measured hormones. They did not test cold exposure."
+    ],
+    "next": [
+      "clock"
+    ],
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2657421/",
+    "label": "Read the original study"
+  }
+}

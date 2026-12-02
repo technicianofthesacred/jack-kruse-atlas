@@ -1,3 +1,5 @@
+import {ReadingTerms,useTermReader} from "./ReadingTerms";
+import "./topic-reading.css";
 import { useState } from "react";
 import { href } from "../../lib/router";
 import { titled, useTitle } from "../../lib/title";
@@ -31,6 +33,7 @@ export default function InterviewReader({videoId,start}:{videoId:string;start?:s
 }
 
 function Reading({video,cues,concepts,locus}:{video:Video;cues:Cue[];concepts:Concept[];locus?:string}) {
+  const terms=useTermReader("interviews/kruse/reading-terms.json");
   const [query,setQuery]=useState("");
   const [offset,setOffset]=useState<number>();
   const prefix=locus?.startsWith("yt:"+video.id+".") ? "yt:"+video.id+"." : "yt:"+video.order+".";
@@ -49,6 +52,7 @@ function Reading({video,cues,concepts,locus}:{video:Video;cues:Cue[];concepts:Co
   const playback=(s:number)=>video.url+"&t="+Math.floor(s)+"s";
   const related=concepts.filter(c=>c.moments.some(m=>m.videoId===video.id));
   return <div className="page ex" style={pkStyle(route.slug)}>
+    {terms.dialog}
     <ExBar crumbs={[{label:"Recordings",to:{...route,tab:"shelf"}},{label:"Transcript"}]}/>
     <header className="ex-readhead"><div className="stack"><div className="eyebrow">{video.channel} · Recording</div>
       <h1 className="display-1">{video.title}</h1><div className="row"><span className="ex-stat">{clock(video.duration)}</span>
@@ -63,7 +67,7 @@ function Reading({video,cues,concepts,locus}:{video:Video;cues:Cue[];concepts:Co
         <p className="small muted" aria-live="polite">{matches.length ? (from+1)+"–"+Math.min(from+pageSize,matches.length)+" of "+matches.length+" cues" : "No matching cues"}</p>
         <div className="ex-verses">{matches.slice(from,from+pageSize).map(c=><article className={"ex-verse"+(c===selected?" on":"")} key={c.start} aria-current={c===selected?"location":undefined}>
           <div className="ex-verse-addr"><a className="mono ex-addr" href={playback(c.start)} aria-label={"Watch at "+clock(c.start)}>{clock(c.start)} ↗</a></div>
-          <div className="ex-verse-body"><p className="ex-en">{c.text}</p></div></article>)}</div>
+          <div className="ex-verse-body"><p className="ex-en"><ReadingTerms text={c.text} onTerm={terms.open} matcher={terms.matcher}/></p></div></article>)}</div>
         <div className="row"><button className="btn" disabled={!from} onClick={()=>setOffset(Math.max(0,from-pageSize))}>Previous cues</button>
           <button className="btn" disabled={from+pageSize>=matches.length} onClick={()=>setOffset(from+pageSize)}>Next cues</button></div>
         <p className="ex-licence ex-licence-after">{video.method}</p>
