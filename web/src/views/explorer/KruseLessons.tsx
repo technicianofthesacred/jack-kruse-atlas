@@ -1,3 +1,4 @@
+import {GlossaryScope,GlossaryText} from "./TermLocation";
 import KnowledgePaths from "./KnowledgePaths";
 import { useState } from "react";
 import { href } from "../../lib/router";
@@ -39,23 +40,23 @@ export default function KruseLessons() {
   if(new URLSearchParams(location.search).get("learn")!=="experiments"){
     return <section className="kruse-learning page" aria-label="Learn from the interviews"><KnowledgePaths/></section>;
   }
-  return <section className="kruse-learning page" aria-label="Learn from the interviews">
+  return <GlossaryScope><section className="kruse-learning page" aria-label="Learn from the interviews">
     <p><a href="/">← Reading paths</a> · <a href={href({view:"explore",slug:"jack-kruse",focus:"kruse:concept/thermogenesis"})}>Read Cold Thermogenesis 7 and the interviews →</a></p>
     <nav className="kl-topics" aria-label="Choose a lesson">{lessons.map((item, i) =>
       <button className="btn" key={item.topic} aria-pressed={selected === i} onClick={() => {setSelected(i); setAnswer(null);}}>{item.topic}</button>)}</nav>
     <article key={lesson.dossier}>
       <h1>{lesson.title}</h1>
-      <p className="kl-story">{lesson.story}</p>
+      <p className="kl-story"><GlossaryText text={lesson.story}/></p>
       <a href={"https://www.youtube.com/watch?v=" + lesson.video}>Hear the interview at {lesson.time} ↗</a>
-      <section className="kl-experiment"><h2>Inside the experiment</h2><p>{lesson.setup}</p>
-        <fieldset><legend>{lesson.prompt}</legend>{lesson.choices.map(([choice], i) =>
+      <section className="kl-experiment"><h2>Inside the experiment</h2><p><GlossaryText text={lesson.setup}/></p>
+        <fieldset><legend><GlossaryText text={lesson.prompt}/></legend>{lesson.choices.map(([choice], i) =>
           <button className="btn" key={choice} aria-pressed={answer === i} onClick={() => setAnswer(i)}>{choice}</button>)}</fieldset>
-        <div aria-live="polite">{answer !== null && <div className="kl-finding"><p><strong>{lesson.choices[answer][1]}</strong></p><p>{lesson.finding}</p></div>}</div>
+        <div aria-live="polite">{answer !== null && <div className="kl-finding"><p><strong><GlossaryText text={lesson.choices[answer][1]}/></strong></p><p><GlossaryText text={lesson.finding}/></p></div>}</div>
       </section>
       <nav className="kl-sources" aria-label="Evidence for the lesson">
         <a href={lesson.paper}>Read the experiment · {lesson.citation} ↗</a>
         <a href={href({view:"explore",slug:"jack-kruse",tab:"research",sel:"research:"+lesson.dossier})}>Trace the discovery →</a>
       </nav>
     </article>
-  </section>;
+  </section></GlossaryScope>;
 }

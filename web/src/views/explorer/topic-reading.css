@@ -14,3 +14,5 @@
 .term-reader::backdrop{background:#10182099}
 .term-reader nav,.term-reader .btn{margin-right:.4rem}
 .term-reader h2{line-height:1.1}
+
+.reader-figure{margin:1rem 0}.reader-figure img{display:block;max-width:100%;max-height:18rem;width:auto;background:white}.reader-figure figcaption{margin-top:.4rem;font-size:.9rem}

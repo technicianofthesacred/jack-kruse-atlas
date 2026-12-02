@@ -31,6 +31,8 @@ function timestamp(start: number) {
 
 export default function TermCandidates({ file, ontologyFile, graphHref, videoTitle, transcriptHref }: Props) {
   const data = useLoad(file, () => getJSON<{candidates: Candidate[]}>(file));
+  const coverageFile=file.replace(/[^/]+$/,"reader-coverage.json");
+  const coverage=useLoad(coverageFile,()=>getJSON<{concepts:number;coveredConcepts:number;illustratedTerms:number;unreviewedCandidates:number}>(coverageFile));
   const ontology = useLoad(ontologyFile, () => getJSON<Record<string, AtlasTerm>>(ontologyFile));
   const [scope,setScope] = useState<"atlas"|"all">("atlas");
   const [query, setQuery] = useState("");
@@ -54,6 +56,7 @@ export default function TermCandidates({ file, ontologyFile, graphHref, videoTit
   const pages = Math.ceil(results.length / 8);
   const changePage = (p:number) => {setPage(p); setSelected(""); setMentionPage(0);};
   return <section aria-label="Unfamiliar terms">
+    {coverage.data && <p>{coverage.data.coveredConcepts} of {coverage.data.concepts} topic concepts have reader explanations. {coverage.data.illustratedTerms} glossary entries include illustrations. {coverage.data.unreviewedCandidates} discoveries await review.</p>}
     <div className="research-tools"><label>Find a term <input type="search" value={query} onChange={e=>{setQuery(e.target.value);changePage(0);}}/></label>
       <div className="research-modes" role="group" aria-label="Term scope">{(["atlas","all"] as const).map(value=><button className="btn" key={value} aria-pressed={scope===value} onClick={()=>{setScope(value);changePage(0);}}>{value==="atlas"?"In the graph":"All discoveries"}</button>)}</div>
       <span role="status">{results.length} {results.length === 1 ? "term" : "terms"}</span></div>

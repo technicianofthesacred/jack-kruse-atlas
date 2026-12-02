@@ -13,3 +13,9 @@ To publish a reader entry, add a stable key to the reviewed terms file. Set its 
 The term reader accepts the reviewed dictionary’s data path. The research queue accepts a candidates path and a transcript-link builder for the collection. These components can be reused when wiring a new collection into an Atlas edition.
 
 The interview graph compiler promotes reviewed dictionary entries to graph entities when the edition builds. Use `graphConceptId` to reuse an existing concept with the same meaning. For an essay about a broader concept, use `topicConceptId` to attach the work to that topic. Keep the separate essay identity so a reader can distinguish the work from the phenomenon it discusses. The `next` array records editorial reading directions. A cue-level mention identifies where words appeared. Each relation answers a different question.
+
+## Illustrations and collection coverage
+
+Choose an illustration when locating a structure, following a process or distinguishing shapes would help the reader. In the collection's optional `term-figures.json`, map a reviewed term ID to an array of images. Each figure has a local `src` under `/assets/`, meaningful `alt`, a `caption` that tells readers what to look for, the creator's `credit`, a source `url`, and a `license` link when applicable. Check reuse rights before adding an asset. Several terms can point to the same figure with different captions.
+
+After term discovery, run `node atelier/publish-reader.mjs <collection> <output-directory> <web-public-root>`. The publisher checks the references and assets, adds figures to the shared dictionary, and writes `reader-coverage.json`. The report lists uncovered concepts and counts unreviewed candidates. Review those candidates against their original speech before adding meanings and graph relationships.

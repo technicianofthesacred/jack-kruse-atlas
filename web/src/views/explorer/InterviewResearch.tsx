@@ -1,3 +1,4 @@
+import {GlossaryScope,GlossaryText} from "./TermLocation";
 import { useMemo, useState } from "react";
 import { getJSON } from "../../lib/data";
 import { href } from "../../lib/router";
@@ -44,30 +45,30 @@ function DossierLinks({ids,checks}:{ids?:string[];checks:Research[]}) {
     <li key={record.id}><a href={dossierLink(record.id)}>{record.title} →</a></li>)}</ul></section> : null;
 }
 function Dossier({record,video,checks}:{record:Research;video?:Video;checks:Research[]}) {
-  return <article className="research-dossier">
+  return <GlossaryScope><article className="research-dossier">
     <nav className="research-modes" aria-label="Dossier navigation">
       <a className="research-back" href={href({...pack,tab:"research"})}>← All research</a>
       <a className="research-back" href={href({...pack,sel:"kruse:research/"+record.id})}>View dossier in graph →</a>
     </nav>
     <h2>{record.title}</h2>
     {(record.researcher || record.term) && <p className="eyebrow">{[record.researcher,record.term].filter(Boolean).join(" · ")}</p>}
-    {record.plainLanguage && <p className="research-summary">{record.plainLanguage}</p>}
-    <h3>What was said</h3><p>{record.claim}</p>{video && <SourceCue video={video} start={record.start}/>}
-    <h3>{record.assessment}</h3><p>{record.explanation}</p>
+    {record.plainLanguage && <p className="research-summary"><GlossaryText text={record.plainLanguage}/></p>}
+    <h3>What was said</h3><p><GlossaryText text={record.claim}/></p>{video && <SourceCue video={video} start={record.start}/>}
+    <h3>{record.assessment}</h3><p><GlossaryText text={record.explanation}/></p>
     {record.evidence?.map(paper=><section key={paper.url} className="research-paper">
       <h3><a href={paper.url}>{paper.sourceTitle} ↗</a></h3><span className="eyebrow">{paper.year}</span>
       <dl>{[["Research question",paper.question],["Method",paper.method],["Finding",paper.result],["Scope",paper.scope]].map(([label,text])=>
-        <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}</dl>
+        <div key={label}><dt>{label}</dt><dd><GlossaryText text={text}/></dd></div>)}</dl>
     </section>)}
-    {!!record.reasoning?.length && <section><h3>How the evidence fits</h3>{typeof record.reasoning === "string" ? <p>{record.reasoning}</p> : <ol>{record.reasoning.map(s=><li key={s}>{s}</li>)}</ol>}</section>}
+    {!!record.reasoning?.length && <section><h3>How the evidence fits</h3>{typeof record.reasoning === "string" ? <p><GlossaryText text={record.reasoning}/></p> : <ol>{record.reasoning.map(s=><li key={s}><GlossaryText text={s}/></li>)}</ol>}</section>}
     <h3>Original sources</h3><ul>{record.sources.map(s=><li key={s.url}><a href={s.url}>{s.title} ↗</a></li>)}</ul>
-    <h3>Questions to follow</h3><ul>{Array.from(new Set([record.nextQuestion,...record.openQuestions??[]].filter(Boolean))).map(s=><li key={s}>{s}</li>)}</ul>
+    <h3>Questions to follow</h3><ul>{Array.from(new Set([record.nextQuestion,...record.openQuestions??[]].filter(Boolean))).map(s=><li key={s}><GlossaryText text={s}/></li>)}</ul>
     <DossierLinks ids={record.relatedDossierIds} checks={checks}/>
     {!!record.relatedConceptIds?.length && <nav aria-label="Related graph concepts" className="research-modes">{record.relatedConceptIds.map(id=>{
       const key=id.replace(/^kruse:concept\//,"");
       return <a className="btn" key={id} href={href({...pack,sel:"kruse:concept/"+key})}>{key.replaceAll("-"," ")} in the graph →</a>;
     })}</nav>}
-  </article>;
+  </article></GlossaryScope>;
 }
 
 export default function InterviewResearch({dossierId}:{dossierId?:string}) {

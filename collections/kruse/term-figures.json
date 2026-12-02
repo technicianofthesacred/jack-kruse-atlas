@@ -1,0 +1,66 @@
+{
+  "hall": [
+    {
+      "src": "/assets/hall-measurement-nist.webp",
+      "alt": "Current I passes along a thin bar. Magnetic field B passes through it. Voltage contacts are on opposite edges.",
+      "caption": "Follow the current I along the bar. The Hall voltage is measured across the bar, between the contacts labeled V = 0 and V = Vₕ. The large arrows show the magnetic field B through the sample.",
+      "credit": "NIST Physical Measurement Laboratory, Figure 1",
+      "url": "https://www.nist.gov/pml/nanoscale-device-characterization-division/popular-links/hall-effect/hall-effect-figure-1"
+    }
+  ],
+  "voltage": [
+    {
+      "src": "/assets/hall-measurement-nist.webp",
+      "alt": "Current I passes along a thin bar. Magnetic field B passes through it. Voltage contacts are on opposite edges.",
+      "caption": "Follow the current I along the bar. The Hall voltage is measured across the bar, between the contacts labeled V = 0 and V = Vₕ. The large arrows show the magnetic field B through the sample.",
+      "credit": "NIST Physical Measurement Laboratory, Figure 1",
+      "url": "https://www.nist.gov/pml/nanoscale-device-characterization-division/popular-links/hall-effect/hall-effect-figure-1"
+    }
+  ],
+  "polarization": [
+    {
+      "src": "/assets/light-polarisation-wjh31.png",
+      "alt": "Red and blue electric-field components approach a polarizer. One component continues to a second filter at right angles to the first.",
+      "caption": "Read from lower left to upper right. The two colors show perpendicular components of the electric field. The first ideal filter passes the blue component. Rotating the second filter a quarter turn relative to the first blocks that remaining component.",
+      "credit": "Wjh31, Wikimedia Commons · public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Polarisation.svg"
+    }
+  ],
+  "cochlea": [
+    {
+      "src": "/assets/hearing-ear-nidcd.jpg",
+      "alt": "Labeled anatomy of the outer, middle and inner ear, showing the coiled cochlea.",
+      "caption": "Find the snail-shaped cochlea in the inner ear. The next image takes you inside it.",
+      "credit": "NIH/NIDCD",
+      "url": "https://www.nidcd.nih.gov/health/how-do-we-hear"
+    },
+    {
+      "src": "/assets/cochlea-mouse-taylor.png",
+      "alt": "Electron microscope views of a mouse cochlea with bm marking the basilar membrane and IHC and OHC marking inner and outer hair cells.",
+      "caption": "Inside a mouse cochlea, look for bm along the bottom of the cross-section. That is the basilar membrane. Above it, IHC and OHC label two kinds of hair cell.",
+      "credit": "Taylor, Jagger & Forge (2012), Fig. 1",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0030577",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "basilar-membrane": [
+    {
+      "src": "/assets/cochlea-mouse-taylor.png",
+      "alt": "Electron microscope views of a mouse cochlea with bm marking the basilar membrane and IHC and OHC marking inner and outer hair cells.",
+      "caption": "Inside a mouse cochlea, look for bm along the bottom of the cross-section. That is the basilar membrane. Above it, IHC and OHC label two kinds of hair cell.",
+      "credit": "Taylor, Jagger & Forge (2012), Fig. 1",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0030577",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "hair-cell": [
+    {
+      "src": "/assets/cochlea-mouse-taylor.png",
+      "alt": "Electron microscope views of a mouse cochlea with bm marking the basilar membrane and IHC and OHC marking inner and outer hair cells.",
+      "caption": "Inside a mouse cochlea, look for bm along the bottom of the cross-section. That is the basilar membrane. Above it, IHC and OHC label two kinds of hair cell.",
+      "credit": "Taylor, Jagger & Forge (2012), Fig. 1",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0030577",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ]
+}

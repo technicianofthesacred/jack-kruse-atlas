@@ -19,6 +19,7 @@ node atelier/interviews.mjs
 node atelier/topic-readings.mjs
 cp collections/kruse/{thermogenesis-account,ct7-essay,reading-terms,knowledge-paths}.json web/public/data/interviews/kruse/
 node atelier/term-discovery.mjs web/public/data/interviews/kruse/index.json collections/kruse/reading-terms.json web/public/data/interviews/kruse/term-candidates.json
+node atelier/publish-reader.mjs collections/kruse web/public/data/interviews/kruse web/public
 node atelier/research.mjs
 node atelier/interview-pack.mjs
 uv run --frozen visvarupa validate build/interview-packs/jack-kruse

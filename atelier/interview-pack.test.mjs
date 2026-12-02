@@ -153,3 +153,17 @@ test('every learning step opens a compiled graph entity and any linked transcrip
     if(step.videoId) assert.ok(tracks.get(step.videoId)?.some(c=>c.start===step.start),step.title);
   }
 });
+
+test('reader coverage agrees with the compiled glossary and its local illustrations',()=>{
+  const prefix='interviews/kruse/';
+  const glossary=read(prefix+'reading-terms.json');
+  const report=read(prefix+'reader-coverage.json');
+  const nodes=read(prefix+'term-ontology.json');
+  const covered=new Set(Object.values(glossary).map(term=>term.graphConceptId));
+  assert.deepEqual(report.missingConcepts,source.concepts.filter(c=>!covered.has(c.id)).map(c=>c.id));
+  assert.equal(report.reviewedTerms,Object.keys(glossary).length);
+  for(const [id,term] of Object.entries(glossary)){
+    assert.ok(nodes[id]?.nodeId,id);
+    for(const figure of term.figures??[])assert.ok(readFileSync(join(root,'web/public',figure.src)).length>0,figure.src);
+  }
+});

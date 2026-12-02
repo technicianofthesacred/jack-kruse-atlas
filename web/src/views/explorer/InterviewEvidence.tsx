@@ -1,5 +1,5 @@
 import { getJSON } from "../../lib/data";
-import {TermLocation} from "./TermLocation";
+import {TermLocation,GlossaryScope,GlossaryText} from "./TermLocation";
 import {RelatedPaths,EvidenceConnections} from "./EvidenceConnections";
 import TopicReading from "./TopicReading";
 import { href } from "../../lib/router";
@@ -19,7 +19,7 @@ function timestamp(time: number) {
 }
 
 export default function InterviewEvidence({ id }: { id: string }) {
-  return <><RelatedPaths id={id}/><NodeEvidence id={id}/></>;
+  return <GlossaryScope><RelatedPaths id={id}/><NodeEvidence id={id}/></GlossaryScope>;
 }
 
 function NodeEvidence({id}:{id:string}) {
@@ -33,8 +33,8 @@ function NodeEvidence({id}:{id:string}) {
     const dossier = research.data?.find(record => id === "kruse:research/" + record.id);
     if (!dossier) return <p role="status">{research.loading ? "Loading dossier…" : "Dossier unavailable."}</p>;
     return <section className="stack">
-      <h4>What was said</h4><p>{dossier.claim}</p>
-      <h4>Source assessment</h4><p>{dossier.assessment}</p>
+      <h4>What was said</h4><p><GlossaryText text={dossier.claim}/></p>
+      <h4>Source assessment</h4><p><GlossaryText text={dossier.assessment}/></p>
       <a className="btn" href={href({view:"explore", slug, tab:"research", sel:"research:"+dossier.id})}>Read research dossier →</a>
       <EvidenceConnections id={id}/>
     </section>;
@@ -56,12 +56,12 @@ function NodeEvidence({id}:{id:string}) {
 
   return (
     <div className="stack">
-      <p>{concept.definition}</p>
+      <p><GlossaryText text={concept.definition}/></p>
       <TermLocation node={id}/>
       {adjacent.length>0 && <section><h4>How this connects</h4>{adjacent.map(edge=>{
         const other=data.concepts.find(c=>c.id===(edge.source===concept.id?edge.target:edge.source));
         const cue=clips.get(edge.passages[0]);
-        return other && <p key={edge.source+edge.target}><a href={href({view:"explore",slug,focus:"kruse:concept/"+other.id})}>{other.title}</a> · {edge.reason} {cue && <a href={href({view:"explore",slug,read:cue.videoId,locus:String(cue.start)})}>Read at {timestamp(cue.start)} →</a>}</p>;
+        return other && <p key={edge.source+edge.target}><a href={href({view:"explore",slug,focus:"kruse:concept/"+other.id})}>{other.title}</a> · <GlossaryText text={edge.reason}/> {cue && <a href={href({view:"explore",slug,read:cue.videoId,locus:String(cue.start)})}>Read at {timestamp(cue.start)} →</a>}</p>;
       })}</section>}
       <TopicReading key={concept.id} id={concept.id}/>
       {!!dossiers?.length && <section><h4>Research dossiers</h4><ul>{dossiers.map(d=><li key={d.id}>

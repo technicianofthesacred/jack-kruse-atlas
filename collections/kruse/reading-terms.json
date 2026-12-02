@@ -175,5 +175,255 @@
     ],
     "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0030577",
     "label": "See the original microscopy study"
+  },
+  "brain-gut-11": {
+    "title": "Brain Gut 11",
+    "aliases": [
+      "Brain Gut 11",
+      "brain got 11",
+      "Brain Gut Eleven"
+    ],
+    "paragraphs": [
+      "The third entry in Kruse’s recommended reading sequence is an essay about technology and artificial light. The automatic captions render its title as “brain got 11.” The title on his website resolves that transcription error and gives the reader the work he meant. Snippets retain YouTube’s original wording."
+    ],
+    "next": [
+      "melatonin"
+    ],
+    "source": "https://jackkruse.com/brain-gut-11-is-technology-your-achilles-heel/",
+    "label": "Brain Gut 11: Is Technology Our Achilles Heel?",
+    "graphConceptId": "brain-gut-11"
+  },
+  "thermogenesis": {
+    "title": "Cold thermogenesis",
+    "aliases": [
+      "thermogenesis",
+      "cold thermogenesis"
+    ],
+    "paragraphs": [
+      "Thermogenesis means heat production. In cold conditions, the body can generate heat by shivering and through tissues such as brown fat. Kruse uses the term for a wider protocol. A human imaging study addresses the narrower question of whether cold activates brown fat."
+    ],
+    "next": [
+      "hall",
+      "leptin"
+    ],
+    "source": "https://pubmed.ncbi.nlm.nih.gov/19357405/",
+    "label": "Cold-activated brown adipose tissue in healthy men (2009)",
+    "graphConceptId": "thermogenesis"
+  },
+  "energy-epigenetics": {
+    "title": "Energy and Epigenetics 4",
+    "aliases": [
+      "Energy and Epigenetics 4",
+      "Energy and Epigenetics Four"
+    ],
+    "paragraphs": [
+      "Kruse’s fifth reading recommendation is an essay that groups light, water, and magnetism. He names the photoelectric effect in the recording. Readers can use the essay to follow how he connects the subjects and the physics entry to study one term separately."
+    ],
+    "next": [
+      "photoelectric-effect"
+    ],
+    "source": "https://jackkruse.com/energy-and-epigenetics-4-light-water-magnetism/",
+    "label": "Energy and Epigenetics 4: Light, Water, Magnetism",
+    "graphConceptId": "energy-epigenetics"
+  },
+  "rf-shielding": {
+    "title": "Faraday cages and radio shielding",
+    "aliases": [
+      "Faraday cage",
+      "Faraday cages",
+      "radio shielding",
+      "RF shielding"
+    ],
+    "paragraphs": [
+      "A conductive enclosure can attenuate an electromagnetic field. How much gets through depends on the enclosure, the frequency and the measurement setup. The two interviews discuss shielding in everyday settings. The NIST measurement paper provides an engineering benchmark for the term. Its measurements concern enclosures, while the speakers also express views about health."
+    ],
+    "next": [],
+    "source": "https://www.nist.gov/publications/measurement-shielding-effectiveness-electrically-small-enclosures",
+    "label": "NIST, Measurement of Shielding Effectiveness of Electrically-Small Enclosures",
+    "graphConceptId": "rf-shielding"
+  },
+  "learning-routes": {
+    "title": "Finding your way through the talks",
+    "aliases": [
+      "Finding your way through the talks",
+      "Kruse’s reading sequence"
+    ],
+    "paragraphs": [
+      "The speakers offer two practical ways into this collection. Kruse points readers to a written index, while a guest describes finding recorded conversations easier to follow. Together these passages explain why this atlas links the transcript, the recording, and the works mentioned."
+    ],
+    "next": [
+      "vermont-2017",
+      "leptin",
+      "energy-epigenetics"
+    ],
+    "source": "https://jackkruse.com/getting-started/",
+    "label": "Getting Started",
+    "graphConceptId": "learning-routes"
+  },
+  "lamp-spectra": {
+    "title": "Lamp spectra and household lighting",
+    "aliases": [
+      "lamp spectrum",
+      "lamp spectra",
+      "spectral power distribution"
+    ],
+    "paragraphs": [
+      "A lamp’s spectral power distribution shows how much light it emits at each wavelength. Two sources that look white can have different distributions. The U.S. Department of Energy plots examples from incandescent and LED technologies. In these conversations Kruse discusses color, perceived effects and the trade-offs he sees in changing bulbs."
+    ],
+    "next": [
+      "melatonin"
+    ],
+    "source": "https://www1.eere.energy.gov/buildings/publications/pdfs/ssl/led-color-characteristics-factsheet.pdf",
+    "label": "U.S. Department of Energy, LED Color Characteristics",
+    "graphConceptId": "lamp-spectra"
+  },
+  "lobbying": {
+    "title": "Lobbying and public affairs",
+    "aliases": [
+      "lobbying",
+      "lobbying filings"
+    ],
+    "paragraphs": [
+      "Calley Means discusses his own work in political campaigns and public affairs. For a separate documentary record, federal lobbying filings identify registrants, clients and reported issues. A speaker’s recollection and a filed disclosure answer different questions about an individual or firm."
+    ],
+    "next": [],
+    "source": "https://lda.gov/system/public/",
+    "label": "U.S. Senate and House, Lobbying Disclosure Act public filings",
+    "graphConceptId": "lobbying"
+  },
+  "melatonin": {
+    "title": "Melatonin and evening light",
+    "aliases": [
+      "melatonin"
+    ],
+    "paragraphs": [
+      "Melatonin is a hormone whose nightly rise helps mark biological night. In a controlled human study, evening room light delayed its rise compared with dim light. Kruse mentions melatonin while directing listeners to his essay on artificial light. The study addresses light exposure and hormone timing under specific conditions."
+    ],
+    "next": [
+      "clock"
+    ],
+    "source": "https://pubmed.ncbi.nlm.nih.gov/21193540/",
+    "label": "Gooley et al., room light before bedtime (2011)",
+    "graphConceptId": "melatonin"
+  },
+  "vermont-2017": {
+    "title": "Nourish Vermont 2017",
+    "aliases": [
+      "Nourish Vermont",
+      "Nourish Vermont 2017"
+    ],
+    "paragraphs": [
+      "In his testimonial, P. Escott recommends a long talk in Vermont in 2017. The linked recording is titled “Dr. Jack Kruse – Nourish Vermont – June 3, 2017.” The lecture is a separate source for further viewing."
+    ],
+    "next": [],
+    "source": "https://www.youtube.com/watch?v=oWwUXEAx_sQ",
+    "label": "Nourish Vermont, June 3, 2017",
+    "graphConceptId": "vermont-2017"
+  },
+  "photoelectric-effect": {
+    "title": "Photoelectric effect",
+    "aliases": [
+      "photoelectric effect",
+      "photo-electric effect"
+    ],
+    "paragraphs": [
+      "Light of sufficiently high frequency can eject electrons from a material. Frequency helps determine the energy available to each emitted electron. Kruse names this effect in a list alongside magnetism and water chemistry. The physics reference explains the term itself."
+    ],
+    "next": [],
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/6-2-photoelectric-effect",
+    "label": "OpenStax, Photoelectric Effect",
+    "graphConceptId": "photoelectric-effect"
+  },
+  "polarization": {
+    "title": "Polarization of light",
+    "aliases": [
+      "polarization of light",
+      "polarized light",
+      "polarizing filter"
+    ],
+    "paragraphs": [
+      "Polarization describes the direction in which the electric field of a light wave oscillates. A polarizing filter selects a direction, and reflection from a surface can partly polarize light. These optical properties give readers a way to test Kruse’s distinction between sunlight and manufactured light. His health interpretation is a separate claim."
+    ],
+    "next": [
+      "lamp-spectra"
+    ],
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization",
+    "label": "OpenStax, Polarization",
+    "graphConceptId": "polarization"
+  },
+  "flexner-report": {
+    "title": "The Flexner Report",
+    "aliases": [
+      "Flexner Report",
+      "Flexner’s report"
+    ],
+    "paragraphs": [
+      "Abraham Flexner surveyed medical education in the United States and Canada for the Carnegie Foundation for the Advancement of Teaching. Its 1910 report describes admissions, laboratories, hospitals and individual medical schools. The original is available here to compare Flexner’s documented recommendations with Kruse’s account of their motives."
+    ],
+    "next": [],
+    "source": "https://archive.carnegiefoundation.org/publications/pdfs/elibrary/Carnegie_Flexner_Report.pdf",
+    "label": "Abraham Flexner, Medical Education in the United States and Canada (1910)",
+    "graphConceptId": "flexner-report"
+  },
+  "sharma-fable": {
+    "title": "The Monk Who Sold His Ferrari",
+    "aliases": [
+      "The Monk Who Sold His Ferrari"
+    ],
+    "paragraphs": [
+      "Robin Sharma’s fable follows a lawyer who reconsiders how he lives. Kruse remembers receiving the book alongside papers about leptin. It supplies a narrative frame for his account of discovering the hormone. The linked edition identifies the author and the book."
+    ],
+    "next": [
+      "leptin"
+    ],
+    "source": "https://books.google.com/books/about/The_Monk_Who_Sold_his_Ferrari.html?id=jeSQNXk4ug8C",
+    "label": "Robin Sharma, The Monk Who Sold His Ferrari",
+    "graphConceptId": "sharma-fable"
+  },
+  "quilt": {
+    "title": "The Quilt",
+    "aliases": [
+      "The Quilt"
+    ],
+    "paragraphs": [
+      "Kruse calls this document an anchor for navigating his writing. Its numbered topics supply an order in which he suggests readers approach his material. It is a useful starting point when a blog post assumes knowledge of an earlier one."
+    ],
+    "next": [
+      "learning-routes"
+    ],
+    "source": "https://jackkruse.com/quilt/",
+    "label": "The Quilt",
+    "graphConceptId": "quilt"
+  },
+  "industry-documents": {
+    "title": "Tracing industry public relations",
+    "aliases": [
+      "Industry Documents Library",
+      "UCSF Industry Documents Library"
+    ],
+    "paragraphs": [
+      "The UCSF Industry Documents Library preserves internal company records, including material made public in tobacco litigation. Company correspondence, advertisements and campaign plans can date a specific practice. Means argues that public-relations strategies moved between industries. The archive offers a way to investigate examples of that claim."
+    ],
+    "next": [
+      "lobbying"
+    ],
+    "source": "https://www.industrydocuments.ucsf.edu/tobacco/about/overview/",
+    "label": "UCSF Industry Documents Library, tobacco collection",
+    "graphConceptId": "industry-documents"
+  },
+  "patriot-act": {
+    "title": "USA PATRIOT Act of 2001",
+    "aliases": [
+      "Patriot Act",
+      "USA PATRIOT Act",
+      "Public Law 107-56"
+    ],
+    "paragraphs": [
+      "The USA PATRIOT Act became Public Law 107-56 on October 26, 2001. The Danny Jones and Aaron Alexander conversations invoke it in different historical arguments. The official record identifies what Congress enacted and when. Claims about earlier drafts or the relocation of research require separate documentary evidence."
+    ],
+    "next": [],
+    "source": "https://www.govinfo.gov/app/details/PLAW-107publ56",
+    "label": "U.S. Government Publishing Office, Public Law 107-56",
+    "graphConceptId": "patriot-act"
   }
 }
