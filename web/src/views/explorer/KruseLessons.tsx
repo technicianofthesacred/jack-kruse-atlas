@@ -36,6 +36,7 @@ export default function KruseLessons() {
   const [answer, setAnswer] = useState<number | null>(null);
   const lesson = lessons[selected];
   return <section className="kruse-learning page" aria-label="Learn from the interviews">
+    <p><a href={href({view:"explore",slug:"jack-kruse",focus:"kruse:concept/thermogenesis"})}>Read Cold Thermogenesis 7 and the interviews →</a></p>
     <nav className="kl-topics" aria-label="Choose a lesson">{lessons.map((item, i) =>
       <button className="btn" key={item.topic} aria-pressed={selected === i} onClick={() => {setSelected(i); setAnswer(null);}}>{item.topic}</button>)}</nav>
     <article key={lesson.dossier}>

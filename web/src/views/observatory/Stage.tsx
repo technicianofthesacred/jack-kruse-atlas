@@ -447,7 +447,7 @@ export default function Stage({ slug, focus, onSelect, variant, height, onRoute,
   );
   const header: ReactNode = interviews && info?.type === "node" ? (
     <div className="row obs-actions">
-      <a className="btn gilt" href={href({view:"explore",slug:info.slug,sel:info.id})}>Explore this connection →</a>
+      <a className="btn gilt" href={href(info.id.startsWith("kruse:concept/") ? {view:"explore",slug:info.slug,focus:info.id} : {view:"explore",slug:info.slug,sel:info.id})}>{info.id.startsWith("kruse:concept/") ? "Open full reader" : "Explore this connection"} →</a>
       {info.id.startsWith("kruse:research/") && <a className="btn" href={href({view:"explore",slug:info.slug,tab:"research",sel:"research:"+info.id.slice(15)})}>Read the research →</a>}
     </div>
   ) : info?.type === "node" ? (

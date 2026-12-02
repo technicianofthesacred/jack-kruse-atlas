@@ -1,0 +1,35 @@
+{
+  "title": "Cold Thermogenesis 7 · Environment Trumps Nuclear Genome",
+  "url": "https://jackkruse.com/cold-thermogenesis-7/",
+  "sections": [
+    {
+      "title": "Why a cold essay begins at breakfast",
+      "text": "Kruse opens his account at an imagined 6 a.m. Wakefulness, hunger and the first meal give him a way to introduce three signals. Cortisol rises around waking, ghrelin helps signal hunger, and leptin carries information about energy stored in fat. He asks what happens when a meal arrives at a different time on the body’s internal clock. His example begins at six by choice. The sequence is the point."
+    },
+    {
+      "title": "How does a cell know when it is night?",
+      "text": "Follow his proposed route from the eye inward. Light reaches the retina. A signal travels to a group of clock cells in the brain. Those cells communicate with each other, and organs elsewhere in the body keep daily rhythms of their own. Kruse brings sleep, melatonin and the nighttime fall in body temperature into the story because each gives the reader a different way to observe biological time."
+    },
+    {
+      "title": "Where winter enters his argument",
+      "text": "Kruse proposes that prolonged cold and shorter days change which cues set the clock. In his “Ancient Pathway” model, cold sensed at the skin gains influence over the brain’s timing through nitric oxide signaling. He extends that idea to seasonal appetite and food availability. The proposed switch from light to cold as the dominant cue is Kruse’s interpretation."
+    }
+  ],
+  "terms": [
+    {
+      "title": "SCN and VIP · how clocks keep time together",
+      "text": "The suprachiasmatic nucleus (SCN) is a cluster of clock cells in the brain. Vasoactive intestinal peptide (VIP) is one of the chemical messages those cells exchange. Sara Aton and colleagues recorded individual neurons from mice missing VIP or its receptor. Many cells lost their daily firing rhythm. Others still cycled but drifted apart. This explains why the essay gives a messenger between cells so much attention.",
+      "url": "https://doi.org/10.1038/nn1419"
+    },
+    {
+      "title": "Entrainment · which tissue follows the temperature?",
+      "text": "Entrainment means that a repeating external signal brings a rhythm into step. Ethan Buhr and colleagues varied the temperature of cultured mouse tissues. Clocks in peripheral tissues followed the temperature cycle, while the intact adult SCN resisted it. Temperature can therefore carry timing information to an organ even when its effect on the brain’s central clock differs. This experiment used isolated tissues and leaves open Kruse’s question about skin cooling in people.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3625727/"
+    },
+    {
+      "title": "Leptin and biological time · what meal timing changes",
+      "text": "Frank Scheer and colleagues scheduled ten adults to eat and sleep on recurring 28-hour days. This gradually moved their activities out of step with their internal clocks. When the mismatch was about twelve hours, average leptin was lower and glucose was higher despite an increase in insulin. This lets you follow the essay’s connection between appetite and timing back to a human experiment. The researchers manipulated schedules and measured hormones. They did not test cold exposure.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2657421/"
+    }
+  ]
+}

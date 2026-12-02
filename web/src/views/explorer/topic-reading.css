@@ -1,0 +1,11 @@
+.topic-reading{max-width:72ch;min-width:0}
+.topic-reading nav{display:flex;flex-wrap:wrap;gap:.4rem}
+.topic-reading button[aria-pressed=true]{border-color:currentColor}
+.topic-reading section,.topic-reading article{margin-block:1.1rem}
+.topic-reading p,.topic-reading blockquote{line-height:1.6;white-space:pre-line}
+.topic-reading h4,.topic-reading h5{font-size:1.1rem;line-height:1.25;margin:.75rem 0 .4rem}
+.topic-reading blockquote{margin:.5rem 0;padding-inline-start:.85rem;border-inline-start:2px solid var(--line-2)}
+.topic-reading select{display:block;max-width:100%;font:inherit}
+.topic-reading a{overflow-wrap:anywhere}
+.topic-related{margin-inline-start:.65rem}
+.topic-reading small{display:block}

@@ -1,0 +1,99 @@
+[
+  {
+    "title": "Why he gives the protocol and CT7 different jobs",
+    "text": "In his introduction to the blog, Kruse gives readers two assignments about cold. The protocol comes second in his sequence. He presents it as a way to change health through cold exposure and invokes the Hall effect as his explanation. In physics, the Hall effect is a voltage that appears across a current-carrying material in a magnetic field. The passage tells us which physical idea he is borrowing. He gives no measurement here of that voltage in a cold-exposed cell.",
+    "videoId": "ucebefPfnNw",
+    "start": 174.739,
+    "relatedConceptIds": [
+      "hall-effect",
+      "learning-routes"
+    ]
+  },
+  {
+    "title": "Read CT7 as a day, hour by hour",
+    "text": "CT7 is his fourth reading assignment. He says it should help the reader picture a whole 24-hour day, ask what could go wrong at different hours, and think about when exercise has the greatest effect. This is why an essay titled Cold Thermogenesis appears next to material on light and sleep. The question he wants readers to carry into it is how the timing of ordinary activities changes their biological meaning. The short recording gives that question, without specifying an exercise hour.",
+    "videoId": "ucebefPfnNw",
+    "start": 226.28,
+    "relatedConceptIds": [
+      "circadian-rhythms",
+      "learning-routes"
+    ]
+  },
+  {
+    "title": "Where leptin enters the discussion",
+    "text": "Opening the conversation with Rick Rubin and Andrew Huberman, Kruse calls the leptin–melanocortin pathway his turning point and immediately names CT7. Leptin is a signal from fat tissue about stored energy. Melanocortin signaling is part of the brain circuitry involved in regulating eating and energy use. Kruse uses this pathway to connect an environmental event, getting cold, to a metabolic question, what happens to stored fuel. He then explicitly switches to telling the origin story of CT6, the previous essay in the series.",
+    "videoId": "oK9_j6fa2P4",
+    "start": 173.92,
+    "relatedConceptIds": [
+      "leptin"
+    ]
+  },
+  {
+    "title": "Why the mountain example mattered to him",
+    "text": "Kruse describes thinking about altitude, sunlight, the cold and the butter he says Sherpas ate while climbing. What interested him was their coexistence. A person could be in a cold place, receive strong ultraviolet exposure and draw energy from fat. He presents this combination as a clue that made him look for a common pathway. The anecdote does not isolate a variable. It cannot tell the reader which of those conditions produced a given outcome.",
+    "videoId": "oK9_j6fa2P4",
+    "start": 822.76,
+    "relatedConceptIds": [
+      "leptin"
+    ]
+  },
+  {
+    "title": "From cold skin to stored fuel",
+    "text": "When an interviewer asks how chilling the body could help, Kruse compares it to cooling an overheated phone. Then he gives his proposed chain of events. Cold activates the sympathetic nervous system, the branch involved in rapid bodily responses. He says this engages the leptin–melanocortin pathway and makes fat beneath the skin available to mitochondria, the structures where cells transform fuel. His last step is a further claim that these processes generate substantial light, which he attributes to Fritz Popp. A phone illustrates his analogy. It cannot measure light from a human mitochondrion.",
+    "videoId": "SiBFtwbyv44",
+    "start": 13114,
+    "relatedConceptIds": [
+      "leptin"
+    ]
+  },
+  {
+    "title": "Heat production and the claim about internal light",
+    "text": "Thermogenesis means producing heat. In the Rubin interview, Kruse makes a more specific claim about light. Looking back on his own weight loss, he says he came to believe cold increases ultraviolet emission inside the body and describes biological material as a semiconductor. Those are different quantities. Measuring body temperature or a change in weight does not reveal the wavelength or intensity of emitted light. That distinction lets a reader follow his reasoning and identify the measurement his explanation would require.",
+    "videoId": "oK9_j6fa2P4",
+    "start": 4920,
+    "relatedConceptIds": [
+      "leptin"
+    ]
+  },
+  {
+    "title": "Why he keeps returning to the season",
+    "text": "Speaking about life at UK latitudes, Kruse pairs summer sunlight with winter cold water. He argues that cold water offers an electrical advantage and describes health in terms of charge. These are his explanations for preferring cold exposure in winter. The interview gives examples from particular places and seasons. It supplies no measurement of a swimmer’s net charge, so the reader can distinguish his seasonal framework from his proposed electrical mechanism.",
+    "videoId": "luMHcGTAhA8",
+    "start": 2329.599,
+    "relatedConceptIds": [
+      "circadian-rhythms"
+    ]
+  },
+  {
+    "title": "The dive reflex as a clue",
+    "text": "Asked how he reached his view, Kruse points to the mammalian dive reflex, an involuntary response to immersion, and then returns to temperature as a timing cue alongside light and dark. The two ideas answer different questions. A reflex concerns the body’s immediate response to an event. A timing cue concerns when a repeating biological process occurs. Kruse invokes the first to motivate looking for the second.",
+    "videoId": "SiBFtwbyv44",
+    "start": 12931.88,
+    "relatedConceptIds": [
+      "circadian-rhythms"
+    ]
+  },
+  {
+    "title": "What he credits in cold-plunge routines",
+    "text": "In a discussion of Wim Hof, Kruse distinguishes the cold outdoor setting from the breathing exercise that often accompanies it. He says he values the former and disagrees with the latter. This gives a reader a concrete way to parse his position. An experience that combines cold, being outdoors and a breathing routine has several ingredients. A report of feeling better after the whole routine cannot on its own tell which ingredient made the difference.",
+    "videoId": "luMHcGTAhA8",
+    "start": 4849.76,
+    "relatedConceptIds": []
+  },
+  {
+    "title": "How far he extends the idea",
+    "text": "Later in the Rubin conversation, Kruse says cold might change sensitivity to testosterone, so that a concentration measured in blood would give an incomplete picture of the response. Concentration means how much hormone is present. Sensitivity means how strongly a target responds to it. The distinction explains the claim he is making. He offers his clinical experience here without presenting paired measurements of concentration and receptor response.",
+    "videoId": "oK9_j6fa2P4",
+    "start": 8825,
+    "relatedConceptIds": []
+  },
+  {
+    "title": "Temperature as a clock cue and a chemical cue",
+    "text": "The Rubin discussion returns to light, food and temperature as inputs to the body clock. Kruse again proposes internal ultraviolet light as the missing explanation. Still later he uses tryptophan as another example. He argues that cold and season influence how the body breaks down this amino acid. This extends his argument from the timing of activity to the chemical fate of a nutrient. The discussion raises that connection without reporting a seasonal experiment that tracked tryptophan through those routes.",
+    "videoId": "oK9_j6fa2P4",
+    "start": 11293,
+    "relatedConceptIds": [
+      "circadian-rhythms"
+    ]
+  }
+]
