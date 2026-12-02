@@ -22,7 +22,7 @@ test('the index, search API, layout, and universe share the compiled interview e
   assert.equal(matches.length, 1);
   assert.equal(matches[0].hash, hash);
   const graph = packFile('fullgraph.json'), entities = packFile('entities.json').rows;
-  assert.equal(graph.nodes.length, source.videos.length + source.concepts.length + dossiers.length + Object.values(read('interviews/kruse/term-ontology.json')).filter(t=>t.nodeId.startsWith('kruse:term/')).length);
+  assert.equal(graph.nodes.length, Object.values(read('interviews/kruse/evidence-entities.json')).filter(n=>n.kind!=='research').length + source.videos.length + source.concepts.length + dossiers.length + Object.values(read('interviews/kruse/term-ontology.json')).filter(t=>t.nodeId.startsWith('kruse:term/')).length);
   for (const d of dossiers) assert.ok(entities.some(row => row[0] === 'kruse:research/' + d.id && row[1] === d.title));
   assert.deepEqual(graph.labels, entities.map(r => r[1]));
   const universe = read('universe-3d.json');
@@ -33,7 +33,7 @@ test('the index, search API, layout, and universe share the compiled interview e
   const apiPack = api.packs.find(p => p.slug === slug);
   assert.deepEqual(api.ents.slice(apiPack.offset,apiPack.offset+apiPack.n).map(r=>r[0]), entities.map(r=>r[0]));
   const register = read('atelier.json').packs.find(p => p.slug === slug);
-  assert.equal(register.sources.length, source.videos.length + 1);
+  assert.equal(register.sources.length, source.videos.length + 2);
 });
 
 test('graph evidence and source moments resolve to the original recording cues', () => {
@@ -53,7 +53,7 @@ test('graph evidence and source moments resolve to the original recording cues',
     assert.ok(cueIndex >= 0);
     const locus = 'yt:' + unit + '.' + (cueIndex + 1);
     assert.equal(loci[d.videoId][d.start], locus);
-    const links = nativeEdges.filter(edge => edge.s === 'kruse:research/' + d.id);
+    const links = nativeEdges.filter(edge => edge.s === 'kruse:research/' + d.id && edge.p !== 'ASSESSED_WITH');
     const expected = [
       ['REVIEWS_PASSAGE_FROM', 'kruse:recording/' + unit],
       ...d.relatedConceptIds.map(id => ['EXPLORES_CONCEPT', 'kruse:concept/' + id]),
@@ -69,6 +69,7 @@ test('graph evidence and source moments resolve to the original recording cues',
   for(let i=0;i<manifest.prov_buckets;i++) for (const edge of Object.values(packFile('prov/' + i + '.json'))) {
     assert.ok(edge.prov.length);
     for(const p of edge.prov) {
+      if (p.locus.startsWith('ev:')) {assert.equal(p.src,'src:research-assessments');assert.ok(p.cite.startsWith('https://'));continue;}
       if (p.locus.startsWith('gl:')) {assert.equal(p.src,'src:reader-glossary');continue;}
       const [unit,n] = p.locus.slice(3).split('.');
       assert.ok(tracks.get(unit)[Number(n)-1].text);
@@ -123,5 +124,32 @@ test('reviewed terms reuse canonical nodes and distinguish transcript from edito
     assert.ok(packFile('entities.json').rows.some(row=>row[0]===term.nodeId));
     for(const m of term.mentions) assert.ok(edges.some(e=>e.p==='MENTIONS_TERM' && e.t===term.nodeId && e.prov.some(p=>p.locus===m.locus)));
     for(const n of term.neighbors.filter(n=>n.relation==='Follow-up reading')) assert.ok(edges.some(e=>e.s===term.nodeId && e.t===n.nodeId && e.p==='FOLLOW_UP_READING' && e.prov.every(p=>loci.has(p.locus))));
+  }
+});
+
+test('each dossier connects to its findings, source works and documented authors in the native pack',()=>{
+  const index=read('interviews/kruse/evidence-entities.json');
+  const ids=new Set(packFile('entities.json').rows.map(r=>r[0]));
+  const authored=id=>index[id].neighbors.filter(n=>n.relation==='Written by').map(n=>n.title).sort();
+  for(const dossier of dossiers) {
+    const findings=index['kruse:research/'+dossier.id].neighbors.filter(n=>n.relation==='Examines finding');
+    assert.equal(findings.length,dossier.evidence.length);
+    for(const [i,f] of findings.entries()) {
+      const paper=dossier.evidence[i], finding=index[f.nodeId];
+      const work=finding.neighbors.find(n=>n.relation==='Drawn from');
+      assert.ok(ids.has(f.nodeId) && ids.has(work.nodeId));
+      assert.equal(finding.scope,paper.scope);
+      assert.equal(index[work.nodeId].source,paper.url);
+      assert.deepEqual(authored(work.nodeId),[...(paper.namedAuthors ?? [])].sort());
+    }
+  }
+});
+
+test('every learning step opens a compiled graph entity and any linked transcript cue exists', () => {
+  const ids=new Set(packFile('entities.json').rows.map(row=>row[0]));
+  const tracks=new Map(source.videos.map(v=>[v.id,read('interviews/kruse/'+v.transcript)]));
+  for(const path of read('interviews/kruse/knowledge-paths.json')) for(const step of path.steps){
+    assert.ok(ids.has(step.nodeId),path.id+' → '+step.nodeId);
+    if(step.videoId) assert.ok(tracks.get(step.videoId)?.some(c=>c.start===step.start),step.title);
   }
 });

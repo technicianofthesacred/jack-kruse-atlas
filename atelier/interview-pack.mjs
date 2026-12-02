@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -155,12 +156,60 @@ for (const [id,entry] of Object.entries(dictionary)) {
 writeFileSync(join(input,'term-ontology.json'),JSON.stringify(termGraph)+'\n');
 write('corpus/gl.structure.json',{corpus:'gl',levels:['entry','paragraph'],units:glossaryUnits});
 write('corpus/gl/passages.jsonl',glossaryPassages,true);
+// Preserve a separate citation locus for each research assessment. The locus is
+// the editorial reading of a source; the source URL identifies the original work.
+const assessments = {}, assessmentUnits = [], assessmentPassages = [];
+const assessmentSource = 'src:research-assessments';
+sources.push({id:assessmentSource,role:'gloss',lang:'en',title:'Atlas source assessments',
+  licence:'Atlas editorial text',redistribute:true});
+const sourceKey = text => createHash('sha256').update(text).digest('hex').slice(0,24);
+function addEvidenceNode(id,kind,title,description,prov,extra) {
+  if (!assessments[id]) {
+    assessments[id] = {title,description,kind,neighbors:[],loci:[],...extra};
+    nodes.push({id,kind,label:title,desc:description,basis:'editorial',status:'approved',prov:[prov]});
+  }
+  if (!assessments[id].loci.includes(prov.locus)) assessments[id].loci.push(prov.locus);
+}
+function linkEvidence(s,p,t,relation,inverse,why,prov) {
+  if (assessments[s].neighbors.some(n=>n.nodeId===t && n.relation===relation)) return;
+  assessments[s].neighbors.push({nodeId:t,title:assessments[t].title,relation});
+  assessments[t].neighbors.push({nodeId:s,title:assessments[s].title,relation:inverse});
+  edges.push({s,p,t,why,prov:[prov],basis:'editorial',status:'approved'});
+}
+for(const dossier of read('research.json')) {
+  const unit=dossier.id.replaceAll('-',''), id='kruse:research/'+dossier.id;
+  assert.ok(!assessmentUnits.some(u=>u.path===unit));
+  assessmentUnits.push({path:unit,n:dossier.evidence.length,name:dossier.title});
+  assessments[id]={title:dossier.title,description:dossier.explanation,kind:'research',neighbors:[]};
+  for(const [i,paper] of dossier.evidence.entries()) {
+    const locus='ev:'+unit+'.'+(i+1), prov={locus,src:assessmentSource,cite:paper.url};
+    const finding='kruse:finding/'+dossier.id+'-'+i, work='kruse:work/'+sourceKey(paper.url);
+    assessmentPassages.push({locus,en:[paper.question,paper.method,paper.result,paper.scope].join(' '),props:{finding,source:paper.url}});
+    const fields={source:paper.url,year:paper.year,method:paper.method,scope:paper.scope,result:paper.result,question:paper.question};
+    addEvidenceNode(finding,'finding',paper.question,paper.result,prov,fields);
+    addEvidenceNode(work,'work',paper.sourceTitle,paper.method,prov,{source:paper.url,year:paper.year});
+    linkEvidence(id,'ASSESSED_WITH',finding,'Examines finding','Reviewed in',paper.question,prov);
+    linkEvidence(finding,'DRAWN_FROM',work,'Drawn from','Examined for',paper.result,prov);
+    for(const name of paper.namedAuthors ?? []) {
+      const author='kruse:researcher/'+sourceKey(name);
+      addEvidenceNode(author,'researcher',name,'Named contributor to '+paper.sourceTitle,prov,{source:paper.url});
+      linkEvidence(author,'AUTHORED_SOURCE',work,'Named author of','Written by',name+' is a named author of '+paper.sourceTitle,prov);
+    }
+  }
+}
+writeFileSync(join(input,'evidence-entities.json'),JSON.stringify(assessments)+'\n');
+write('corpus/ev.structure.json',{corpus:'ev',levels:['review','assessment'],units:assessmentUnits});
+write('corpus/ev/passages.jsonl',assessmentPassages,true);
 write('manifest.json', {contract:'visvarupa.pack/1',id:'kruse',slug:'jack-kruse',version:'1',title:{en:'Dr. Jack Kruse'},
   tradition:'interviews',thesis:'Explore the concepts, cited works and recordings in Jack Kruse’s interviews.',
   corpora:[{id:'yt',title:'Interview recordings',edition:'YouTube editions',levels:['recording','cue'],structure:'corpus/yt.structure.json',passages:'corpus/yt',sources:recordingSources},
-    {id:'gl',title:'Reviewed term explanations',edition:'Atlas glossary',levels:['entry','paragraph'],structure:'corpus/gl.structure.json',passages:'corpus/gl',sources:[glossarySource]}],
+    {id:'gl',title:'Reviewed term explanations',edition:'Atlas glossary',levels:['entry','paragraph'],structure:'corpus/gl.structure.json',passages:'corpus/gl',sources:[glossarySource]},
+    {id:'ev',title:'Research assessments',edition:'Atlas source checks',levels:['review','assessment'],structure:'corpus/ev.structure.json',passages:'corpus/ev',sources:[assessmentSource]}],
   sources,licence:{data:'Original contributors retain their rights'},ui:{short:'Jack Kruse',order:10,accent:'#71BDAE',accent_light:'#246C63'}});
-write('ontology.json',{extends:'core',kinds:{recording:{},research:{},term:{}},predicates:{
+write('ontology.json',{extends:'core',kinds:{recording:{},research:{},term:{},finding:{},work:{},researcher:{}},predicates:{
+  ASSESSED_WITH:{domain:['research'],range:['finding'],group:'semantic'},
+  DRAWN_FROM:{domain:['finding'],range:['work'],group:'semantic'},
+  AUTHORED_SOURCE:{domain:['researcher'],range:['work'],group:'semantic'},
   MEASURED_WITH:{domain:['term','concept'],range:['term','concept'],group:'semantic'},
   MENTIONS_TERM:{domain:['recording'],range:['concept','term'],group:'semantic'},
   FOLLOW_UP_READING:{domain:['concept','term'],range:['concept','term'],group:'semantic'},

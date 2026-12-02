@@ -1,0 +1,91 @@
+[
+  {
+    "id": "light-and-time",
+    "title": "How does the eye tell the body what time it is?",
+    "intro": "A recollection about a pigment opens three questions. Where is the pigment? What changes when an animal lacks it? Which part of the response can researchers measure in a person?",
+    "steps": [
+      {
+        "title": "Start with the name in the conversation",
+        "text": "In the Rubin conversation, a speaker remembers a researcher as “Iggy Provencio.” Ignacio Provencio’s team identified a light-sensitive pigment called melanopsin in frogs. Finding a candidate molecule gave researchers something specific to look for in other animals. It left open which cells would use it and what the animal could do with the signal.",
+        "nodeId": "kruse:research/provencio-melanopsin",
+        "videoId": "oK9_j6fa2P4",
+        "start": 3700,
+        "source": "https://pubmed.ncbi.nlm.nih.gov/9419377/"
+      },
+      {
+        "title": "Locate the signal before assigning it a job",
+        "text": "A later study located melanopsin expression in the inner retina of mammals. That finding put the candidate in the eye and identified cells to investigate. A location alone cannot tell you whether the pigment is essential for a clock to tick or helps the clock adjust to a change in light. Those possibilities predict different behavior in darkness.",
+        "nodeId": "kruse:work/095877161b00cdd7191d8983",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/10632589/"
+      },
+      {
+        "title": "Separate keeping time from resetting the clock",
+        "text": "Researchers compared ordinary mice with mice lacking melanopsin. In constant darkness both groups had an average activity cycle of 23.7 hours. After a brief pulse of light, the animals lacking melanopsin shifted their timing much less. Measuring both outcomes showed that the mice could sustain a rhythm even when a light cue had less power to reset it.",
+        "nodeId": "kruse:concept/circadian-rhythms",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/12481141/"
+      },
+      {
+        "title": "Follow the signal to a measurable human response",
+        "text": "Another interview connects light and melatonin. One human experiment exposed volunteers’ eyes to different wavelengths at night and sampled plasma melatonin. Short wavelengths were particularly effective at lowering the measured hormone level. To follow Kruse’s further claims about mitochondria, ask where the hormone was measured. Blood concentration and production inside a particular tissue answer different questions.",
+        "nodeId": "kruse:research/light-mitochondrial-melatonin",
+        "videoId": "luMHcGTAhA8",
+        "start": 446.8,
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6763155/"
+      }
+    ]
+  },
+  {
+    "id": "leptin-and-timing",
+    "title": "How do we know what leptin tells the body?",
+    "intro": "Kruse ties a discovery about body weight to a much broader argument about daily timing. Follow the evidence from a gene sequence to a hormone experiment, then to the separate question of what happens when sleep and meals move around the clock.",
+    "steps": [
+      {
+        "title": "Find the discovery behind “Rockefeller”",
+        "text": "In the interview, Rockefeller is a clue to a specific research group. In 1994 Yiying Zhang and colleagues identified the mouse ob gene and its human counterpart. The sequence suggested that fat tissue could produce a signaling protein. To learn what effect the protein had on an animal, investigators needed a different experiment.",
+        "nodeId": "kruse:research/leptin-gene-1994",
+        "videoId": "rcX4zLNY2J4",
+        "start": 1390.799,
+        "source": "https://www.nature.com/articles/372425a0"
+      },
+      {
+        "title": "Compare two animals with the same outward trait",
+        "text": "Two mouse strains developed obesity for different inherited reasons. Researchers supplied the protein to both. The ob/ob mice lost around 30 percent of their weight in two weeks; the db/db mice did not respond. That contrast matters more than the headline percentage. Supplying a missing signal can change an outcome only if the animal can respond to it.",
+        "nodeId": "kruse:concept/leptin",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/7624777/"
+      },
+      {
+        "title": "Put a meal on an internal clock",
+        "text": "In Cold Thermogenesis 7, Kruse follows events across a day. The connection to leptin raises a testable question: could the same scheduled meal fall at different biological times? In a human study, ten adults lived on repeating 28-hour schedules. As activity drifted out of step with internal timing, researchers observed changes that included lower leptin. The manipulated condition was the schedule. Applying the finding to cold exposure would require an experiment that actually changed cold exposure.",
+        "nodeId": "kruse:term/ct7",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2657421/"
+      }
+    ]
+  },
+  {
+    "id": "sound-to-signal",
+    "title": "How does a vibration become an electrical signal?",
+    "intro": "A name in a conversation about hearing can stand for several discoveries made decades apart. Trace the signal through two physical scales: motion inside the cochlea, then the response of an individual sensory cell.",
+    "steps": [
+      {
+        "title": "Recover the researcher behind the caption",
+        "text": "Near 1:08:44 in the Rubin conversation, the caption renders a name as “Van Bekasi.” The discussion of inner-ear mechanics points to Georg von Békésy. Keep the identification tied to that passage: the name is inferred from the subject and the sound of the caption. His own lecture gives a way to check which observations fit the reference.",
+        "nodeId": "kruse:recording/6",
+        "videoId": "oK9_j6fa2P4",
+        "start": 4124,
+        "source": "https://www.nobelprize.org/uploads/2018/06/bekesy-lecture.pdf"
+      },
+      {
+        "title": "Follow the wave along the cochlea",
+        "text": "Békésy investigated how vibration travels along the basilar membrane inside the cochlea. Different sound frequencies produced different patterns of vibration along it. Imagine being able to watch where the membrane moves most as the pitch changes. That observation helps explain how the ear sorts frequencies. The next question is how motion at one location becomes a signal a cell can transmit.",
+        "nodeId": "kruse:work/8886ce315269ce61586fc94b",
+        "source": "https://www.nobelprize.org/uploads/2018/06/bekesy-lecture.pdf"
+      },
+      {
+        "title": "Change the direction of motion and read the cell",
+        "text": "Hudspeth and Corey displaced hair bundles in isolated bullfrog inner-ear tissue and recorded changes in the cells’ voltage and conductance. The response depended on which way the bundle moved. This supplies a distinct piece of the explanation: a mechanical input could alter a sensory cell electrically. The study used the bullfrog sacculus. It is a follow-up source for understanding the mechanism, rather than a paper the speakers identified.",
+        "nodeId": "kruse:work/d1db5ec1482e187cefb47883",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/329282/"
+      }
+    ]
+  }
+]

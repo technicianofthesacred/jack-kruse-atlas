@@ -1,0 +1,15 @@
+.kruse-learning:has(.knowledge-paths){max-width:78rem}
+.knowledge-paths{display:grid;grid-template-columns:minmax(13rem,1fr) minmax(0,3fr);gap:clamp(1.5rem,4vw,4rem);align-items:start}
+.knowledge-paths aside{border-inline-start:1px solid var(--line-2);padding-inline-start:1rem}
+.knowledge-paths aside h2{font-size:1.05rem;margin:0 0 .4rem}
+.knowledge-paths aside nav{display:grid}
+.knowledge-paths aside nav a{padding:.5rem 0;line-height:1.35;text-decoration:none}
+.knowledge-paths aside nav a[aria-current=page]{font-weight:700;text-decoration:underline}
+.knowledge-paths aside .kp-experiment{display:block;margin-top:1rem;font-size:.9rem}
+.knowledge-paths article{min-width:0;max-width:69ch}
+.knowledge-paths article h1{margin-top:0}
+.knowledge-paths article section{padding:1.1rem 0;border-top:1px solid var(--line-2)}
+.knowledge-paths article section h2{margin:0;font-size:clamp(1.35rem,2.4vw,1.85rem);line-height:1.18}
+.knowledge-paths article section p{white-space:pre-line}
+.knowledge-paths article nav{display:flex;flex-wrap:wrap;gap:.25rem 1rem;font-size:.9rem}
+@media(max-width:720px){.knowledge-paths{grid-template-columns:1fr;gap:1.25rem}.knowledge-paths aside{padding:0;border:0}.knowledge-paths aside nav a{padding:.3rem 0}.knowledge-paths aside .kp-experiment{margin-top:.4rem}}
