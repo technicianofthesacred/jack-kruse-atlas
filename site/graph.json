@@ -1,6 +1,6 @@
 {
   "schema": "mnstry.atelier-knowledge-graph@v1",
-  "compiler": "@mnstry/atelier@0.4.0",
+  "compiler": "@mnstry/atelier@0.5.2",
   "nodes": [
     {
       "id": "kruse:concepts/brain-gut-11",
