@@ -101,5 +101,5 @@ for (const file of fs.readdirSync(path.join(root, 'site', 'transcripts'))) {
   assert.ok(videoIndex.some(video => video.transcript === 'transcripts/' + file), 'Stale generated transcript: ' + file);
 }
 write('data.json',{videos:videoIndex,concepts,edges});
-write('graph.json',{schema:graph.schema,compiler:'@mnstry/atelier@0.4.0',nodes:graph.nodes.map(n=>({id:n.id,title:n.title,type:n.type,file:'records/'+n.path})),edges:declared.map(e=>({source:e.source,type:e.type,target:e.target}))});
+write('graph.json',{schema:graph.schema,compiler:'@mnstry/atelier@0.5.2',nodes:graph.nodes.map(n=>({id:n.id,title:n.title,type:n.type,file:'records/'+n.path})),edges:declared.map(e=>({source:e.source,type:e.type,target:e.target}))});
 console.log(`Verified ${videos.length} videos, ${videos.reduce((n,v)=>n+v.segments.length,0)} cues, ${concepts.length} concepts and works, ${passages.length} passages, ${references.length} reading references, ${edges.length} annotated concept links and ${declared.length} Atelier relationships.`);
